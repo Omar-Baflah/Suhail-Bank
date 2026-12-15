@@ -6,8 +6,10 @@ import re
 def main(query: str) -> dict:
     terms = []
     for pattern, words in [
+        ("cancel|prorat|refund", "إلغاء البطاقة تحصيل الرسوم السنوية الفترة المتبقية"),
+        ("احتيال|fraud complaint", "الاحتيال المدد الزمنية لمعالجة الشكاوى المدة القصوى"),
         (
-            "cardholder|dispute.*transaction|الاعتراض علي عملي",
+            "cardholder.*dispute|dispute.*transaction|الاعتراض علي عملي",
             "الاعتراض على العمليات اعتراض خلال تاريخ الكشف",
         ),
         ("minimum.*payment", "الحد الأدنى للسداد الشهري"),

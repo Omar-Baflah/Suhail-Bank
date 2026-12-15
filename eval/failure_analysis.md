@@ -1,5 +1,28 @@
 # Failure analysis
 
+## Installed Dify 1.21.0 API, December 15
+
+| Suite | Passed | Median / p95 seconds |
+| --- | ---: | ---: |
+| [Original](dify_sample.json) | 10/10 | 1.83 / 3.52 |
+| [Development](dify_development.json) | 42/42 | 1.66 / 3.36 |
+| [Internal held-out](dify_heldout.json) | 46/50 | 1.68 / 4.52 |
+
+No transport errors. These sequential localhost measurements include inference. The API omitted route and retrieval traces. Empty resource arrays and derived zero recall cannot establish retrieval quality. Inspect the actual answers alongside the automated scores. The suites ran around a minor query expansion revision restoring explicit cardholder dispute matching. These are development measurements across revisions.
+
+During remote debugging R4 confused over-limit amounts with charges. Added source-specific terminology and a payment regression test. Installed development initially scored 40/42. D33 and D35 cited irrelevant clauses from the right filenames. Expanding fraud and cancellation terms with policy headings and narrowing the cardholder trigger recovered both. The same four internal failures persisted across installed runs.
+
+| Case | Observed failure | Next investigation |
+| --- | --- | --- |
+| H36 | Vehicle financing returned INVALID_FILTER | Compare raw product spans with canonical filters at the adapter. |
+| H39 | Historical policy question received a dataset coverage refusal | Separate document validity from transaction coverage before tool selection. |
+| H40 | Answer gave 10 days instead of 15 despite citing the right section | Highest risk. Validate the event and deadline together. A permitted number and citation alone cannot ensure correctness. |
+| H46 | GBP conversion response cited unrelated passages and declined | Measure bilingual currency retrieval independently of generation. |
+
+No per-question overrides were added. Preserve these failures and use a fresh blind set after further development.
+
+## Earlier offline replay
+
 These are local replays with Qwen2.5 14B, glossary retrieval and the real Python analytics implementation. No Dify network call contributed to these scores. The original file was never edited. The production path only gets the question. The evaluator reads the reference answers separately.
 
 | Set | Pass | Numeric cases | Required citations | Refusals | Median / p95 ms |
@@ -20,4 +43,4 @@ The original and development prompts were used for debugging. Additional cases c
 
 ## Next checks
 
-Run the API suites against a published private test app. Inspect retrieval resources, tool inputs, source references and the rendered answer for every failure. Add independently authored paraphrases and multilingual prompts that do not reuse quarter templates. Re-evaluate temporal grounding and unsupported location detection before relying on any new score.
+Add independently authored multilingual paraphrases and inspect Studio traces for temporal grounding, unsupported locations and confusion between deadlines.

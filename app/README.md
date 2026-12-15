@@ -1,6 +1,6 @@
 # Chatflow binding and deployment
 
-[suhail.yml](suhail.yml) is generated from the source nodes. It is an unbound import candidate. A workspace export, plugin installation and public URL are outstanding. The local runner substitutes Ollama's chat API and glossary BM25 for Dify nodes. The real provider, graph import, variable assignment and retrieval results can differ.
+[suhail-export.yml](suhail-export.yml) is the Studio export with secrets excluded. Rebind its workspace-specific KB reference after import. [suhail.yml](suhail.yml) is the generated portable graph.
 
 ## Hosting decision
 
@@ -8,10 +8,22 @@ Select self-hosted Dify for private Ollama access. [Cloud pricing](https://www.d
 
 ## Local setup and release gates
 
-These are integration instructions, still to be exercised against a running instance.
+Local configuration used Docker Desktop, Compose 5.5.1 and Dify 1.21.0. Start from the repository root on a fresh host.
 
-1. Use an isolated directory outside this checkout. Obtain the [official release](https://github.com/langgenius/dify/releases) and read its migration and Compose instructions. Target v1.21.0, subject to confirming the release and SDK compatibility on the host. Record the actual tag and image digests. Check Docker Desktop runs Linux containers and `docker info` works.
-2. From the release's docker directory copy its example environment and replace all sample passwords, signing secrets and inter-service credentials with independently generated values. Preserve matching credentials across services. Never store this file in the submission. Review the release-specific Compose files. Bind the web gateway only to 127.0.0.1:8080 and debug listener only to 127.0.0.1:5003. Remove any other published ports. A port mapping without an explicit loopback address is unsafe. Inspect `docker compose config` privately, including overrides and profiles, before `docker compose up -d`. Verify effective listeners with `docker compose ps`. Keep signature enforcement enabled. If unsigned local uploads are blocked, use the instance's approved signing process. Do not weaken verification.
+1. Review plugin/suhail.pub before trusting this signer (SHA256 677e59444f42fadbad7eef960e291237099a5839255073dd5e2de2180694ecc6).
+
+```powershell
+git -c core.autocrlf=false clone --depth 1 --branch 1.21.0 --filter=blob:none --sparse https://github.com/langgenius/dify.git .local/dify
+git -C .local/dify sparse-checkout set docker
+.dify-venv/Scripts/python.exe scripts/setup_dify.py
+if ($LASTEXITCODE -ne 0) { throw "Check local configuration" }
+Push-Location .local/dify/docker
+docker compose -p suhail up -d
+docker compose -p suhail ps
+Pop-Location
+```
+
+2. The helper generates local secrets once and checks the rendered port bindings without printing credentials. Keep the debug port numeric in .env and bind via the override. Plugin initialization allows 900 seconds for downloads. Port 8443 is reserved, TLS is disabled locally. Signature verification stays enabled with an additional read-only public key. Keep .local private.
 3. Finish local initialization at http://127.0.0.1:8080/install. Install the official Ollama provider. Test private connectivity from the plugin runtime to the host via host.docker.internal:11434. A loopback-only listener may be unreachable from Docker. In that case provision a private, authenticated, network-restricted bridge compatible with the provider before proceeding. Never bind a public Ollama listener. Use qwen2.5:14b, chat mode, temperature 0, 4096 context. Verify JSON mode and output limit in the provider UI. The rehearsal uses 350 generated tokens. Configure nomic-embed-text as a separate embedding model, 768 dimensions, for high-quality indexing.
 4. Create an empty private knowledge base. Follow [the KB runbook](../docs/rag.md). Use General mode, full-text retrieval, top five, no reranker and no score cutoff to start. Verify all 53 segments through the importer. If Dify alters whitespace, the passage hash gate will fail closed. Compare the retrieved text with the approved source before changing normalization. Keep the seven original filenames.
 5. Follow the root debug steps before installing the packaged build. In Studio import the YAML, bind both LLM nodes, the knowledge dataset and four tool nodes. If missing dependencies block import, install the providers first. Re-select the debugging provider while developing and the installed provider for release. Check the string parameter payload receives the Route node payload, tool text is JSON, and conversation.last_request is a string. The generator accepts an optional dataset UUID via `python -m app.build --dataset <UUID>` and writes .local/bound.yml. Prefer UI rebinding where IDs are workspace-specific.

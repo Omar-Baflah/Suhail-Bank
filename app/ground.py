@@ -33,6 +33,17 @@ def main(context: str, draft: str, language: str) -> dict:
             return fallback
         if language == "en" and not re.search("[a-zA-Z]", answer):
             return fallback
+        # In the minimum payment clause the excess is part of the debt.
+        # Calling it a fee would conflict with the fee schedule.
+        if language == "en" and any(
+            "الشروط_والأحكام_البطاقات_الائتمانية.pdf §4 " in refs[i - 1] for i in ids
+        ):
+            answer = re.sub(
+                r"\bover[ -](?:the[ -])?limit (?:charges?|fees?|amounts?)\b",
+                "over-limit amounts",
+                answer,
+                flags=re.IGNORECASE,
+            )
         # Prefer the reviewed translation if generation could turn a total
         # deadline into an incremental duration.
         if "سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 " in context and re.search(

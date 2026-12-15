@@ -1035,8 +1035,10 @@ workflow:
         selected: false
         code_language: python3
         code: "\"\"\"Bilingual query expansion for cross-language policy retrieval.\"\"\"\n\nimport re\n\n\ndef main(query:\
-          \ str) -> dict:\n    terms = []\n    for pattern, words in [\n        (\n            \"cardholder|dispute.*transaction|الاعتراض\
-          \ علي عملي\",\n            \"الاعتراض على العمليات اعتراض خلال تاريخ الكشف\",\n        ),\n        (\"minimum.*payment\"\
+          \ str) -> dict:\n    terms = []\n    for pattern, words in [\n        (\"cancel|prorat|refund\", \"إلغاء البطاقة\
+          \ تحصيل الرسوم السنوية الفترة المتبقية\"),\n        (\"احتيال|fraud complaint\", \"الاحتيال المدد الزمنية لمعالجة\
+          \ الشكاوى المدة القصوى\"),\n        (\n            \"cardholder.*dispute|dispute.*transaction|الاعتراض علي\
+          \ عملي\",\n            \"الاعتراض على العمليات اعتراض خلال تاريخ الكشف\",\n        ),\n        (\"minimum.*payment\"\
           , \"الحد الأدنى للسداد الشهري\"),\n        (\"grace\", \"فترة السماح\"),\n        (\"stolen|lost\", \"فقدان\
           \ البطاقة سرقتها\"),\n        (\"extend|تمديد|مدد|ممدد\", \"تمديد المدة extended deadline SLA complaints\"\
           ),\n        (\"escalat\", \"التصعيد\"),\n        (\"fraud\", \"الاحتيال\"),\n        (\"complaint\", \"معالجة\
@@ -1231,8 +1233,13 @@ workflow:
           \   ):\n            return fallback\n        if not isinstance(ids, list) or any(\n            type(i) != int\
           \ or i < 1 or i > len(refs) for i in ids\n        ):\n            return fallback\n        if language == \"\
           ar\" and not re.search(\"[ء-ي]\", answer):\n            return fallback\n        if language == \"en\" and\
-          \ not re.search(\"[a-zA-Z]\", answer):\n            return fallback\n        # Prefer the reviewed translation\
-          \ if generation could turn a total\n        # deadline into an incremental duration.\n        if \"سياسة_معالجة_الشكاوى_الإصدار_2.pdf\
+          \ not re.search(\"[a-zA-Z]\", answer):\n            return fallback\n        # In the minimum payment clause\
+          \ the excess is part of the debt.\n        # Calling it a fee would conflict with the fee schedule.\n     \
+          \   if language == \"en\" and any(\n            \"الشروط_والأحكام_البطاقات_الائتمانية.pdf §4 \" in refs[i -\
+          \ 1] for i in ids\n        ):\n            answer = re.sub(\n                r\"\\bover[ -](?:the[ -])?limit\
+          \ (?:charges?|fees?|amounts?)\\b\",\n                \"over-limit amounts\",\n                answer,\n   \
+          \             flags=re.IGNORECASE,\n            )\n        # Prefer the reviewed translation if generation\
+          \ could turn a total\n        # deadline into an incremental duration.\n        if \"سياسة_معالجة_الشكاوى_الإصدار_2.pdf\
           \ §5.1 \" in context and re.search(\n            r\"additional|extra|longer|plus|اضافي|إضافي\", answer, re.IGNORECASE\n\
           \        ):\n            for i in ids:\n                passage = re.split(r\"(?m)^\\[[^\\]\\n]+\\]\", context)[i]\n\
           \                if language == \"en\" and \"\\nEnglish gloss. \" in passage:\n                    return {\n\

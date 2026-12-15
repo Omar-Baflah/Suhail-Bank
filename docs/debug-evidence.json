@@ -1,0 +1,268 @@
+{
+  "debug-first": [
+    {
+      "request_id": "4e9c7c6a71cd422f830a5ba8c8529bf9",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "dispute_rate",
+        "period": "2025-Q3"
+      },
+      "filters": {},
+      "n": 7608,
+      "value": 0.7,
+      "policy": {
+        "effective": "2025-07-01",
+        "warning": 0.5,
+        "maximum": 0.6,
+        "source": "RMD_Memo_2025-031.pdf §2",
+        "warning_crossed": true,
+        "breach": true
+      },
+      "ok": true,
+      "error": null,
+      "ms": 676.45
+    },
+    {
+      "request_id": "cec1b083edb344c9b5c636fdd677e6d5",
+      "tool": "aggregate",
+      "ok": false,
+      "error": "UNKNOWN_REGION",
+      "ms": 23.18
+    }
+  ],
+  "debug-second": [
+    {
+      "request_id": "112c207c3221463a977da4d5b7879801",
+      "tool": "aggregate",
+      "params": {
+        "dataset": "complaints",
+        "operation": "count",
+        "filters": {
+          "region": [
+            "Tabouk Province"
+          ]
+        }
+      },
+      "filters": {
+        "region": [
+          "تبوك"
+        ]
+      },
+      "n": 307,
+      "value": 307,
+      "policy": null,
+      "ok": true,
+      "error": null,
+      "ms": 25.94
+    }
+  ],
+  "clean-remote": [
+    {
+      "request_id": "1e6f1287004d4bc1897da5b1d51c1a10",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "dispute_rate",
+        "period": "2025-Q3"
+      },
+      "filters": {},
+      "n": 7608,
+      "value": 0.7,
+      "policy": {
+        "effective": "2025-07-01",
+        "warning": 0.5,
+        "maximum": 0.6,
+        "source": "RMD_Memo_2025-031.pdf §2",
+        "warning_crossed": true,
+        "breach": true
+      },
+      "ok": true,
+      "error": null,
+      "ms": 752.74
+    },
+    {
+      "request_id": "62ebf66334804ad1b51ce84004d59890",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "dispute_rate",
+        "period": "2025-Q3"
+      },
+      "filters": {},
+      "n": 7608,
+      "value": 0.7,
+      "policy": {
+        "effective": "2025-07-01",
+        "warning": 0.5,
+        "maximum": 0.6,
+        "source": "RMD_Memo_2025-031.pdf §2",
+        "warning_crossed": true,
+        "breach": true
+      },
+      "ok": true,
+      "error": null,
+      "ms": 8.9
+    },
+    {
+      "request_id": "130d3f84eed84bb9927e6df258d5f7b8",
+      "tool": "aggregate",
+      "params": {
+        "dataset": "transactions",
+        "operation": "count",
+        "period": "2026-Q1",
+        "filters": {
+          "product": [
+            "credit card"
+          ],
+          "status": [
+            "completed"
+          ]
+        }
+      },
+      "filters": {
+        "product": [
+          "بطاقة ائتمانية"
+        ],
+        "status": [
+          "COMPLETED"
+        ]
+      },
+      "n": 7362,
+      "value": 7362,
+      "policy": null,
+      "ok": true,
+      "error": null,
+      "ms": 8.5
+    },
+    {
+      "request_id": "44a1873c36d547f8934e08401b94f755",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "resolution_days",
+        "filters": {
+          "category": "fees"
+        },
+        "period": "2025-Q2"
+      },
+      "filters": {
+        "category": [
+          "رسوم"
+        ]
+      },
+      "n": 299,
+      "value": 4.06,
+      "policy": null,
+      "ok": true,
+      "error": null,
+      "ms": 25.78
+    },
+    {
+      "request_id": "875e9ba5986a4a23af27d3fff42bef81",
+      "tool": "aggregate",
+      "params": {
+        "dataset": "financing",
+        "operation": "count",
+        "filters": {
+          "days_past_due": {
+            "gt": 90
+          },
+          "product": "personal",
+          "status": "active"
+        }
+      },
+      "filters": {
+        "days_past_due": {
+          "gt": 90
+        },
+        "product": [
+          "تمويل شخصي"
+        ],
+        "status": [
+          "قائم"
+        ]
+      },
+      "n": 133,
+      "value": 133,
+      "policy": null,
+      "ok": true,
+      "error": null,
+      "ms": 53.91
+    },
+    {
+      "request_id": "f34c890d890b4fd3865838b343b040d2",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "dispute_rate",
+        "period": "2025-Q2"
+      },
+      "filters": {},
+      "n": 7622,
+      "value": 0.46,
+      "policy": {
+        "effective": "2025-01-01",
+        "until": "2025-06-30",
+        "warning": 0.65,
+        "maximum": 0.8,
+        "source": "بيان_الرغبة_في_المخاطر_2025.docx §2",
+        "warning_crossed": false,
+        "breach": false
+      },
+      "ok": true,
+      "error": null,
+      "ms": 8.48
+    },
+    {
+      "request_id": "a5ef2305ebd242399a71b10d42a3269d",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "sla_compliance",
+        "period": "2025"
+      },
+      "filters": {},
+      "n": 4096,
+      "value": 90.43,
+      "policy": {
+        "effective": "2025-01-01",
+        "warning": 92,
+        "minimum": 90,
+        "source": "بيان_الرغبة_في_المخاطر_2025.docx §4",
+        "warning_crossed": true,
+        "breach": false
+      },
+      "ok": true,
+      "error": null,
+      "ms": 3.75
+    },
+    {
+      "request_id": "360789497dd741719206d286e887bb4a",
+      "tool": "compute_kpi",
+      "params": {
+        "metric": "international_fee",
+        "period": "2026-Q1",
+        "filters": {
+          "is_international": 1,
+          "status": "completed"
+        }
+      },
+      "filters": {
+        "is_international": {
+          "eq": 1
+        },
+        "status": [
+          "COMPLETED"
+        ]
+      },
+      "n": 723,
+      "value": 22413.8,
+      "policy": null,
+      "ok": true,
+      "error": null,
+      "ms": 8.26
+    },
+    {
+      "request_id": "87784b789c8a495d8d84b683fd2de518",
+      "tool": "aggregate",
+      "ok": false,
+      "error": "OUT_OF_COVERAGE",
+      "ms": 0.4
+    }
+  ]
+}

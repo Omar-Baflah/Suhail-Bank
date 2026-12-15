@@ -38,7 +38,7 @@ def payloads() -> list[dict]:
                         ],
                         "segmentation": {
                             "separator": SEPARATOR,
-                            "max_tokens": 1000,
+                            "max_tokens": 2000,
                             "chunk_overlap": 0,
                         },
                     },

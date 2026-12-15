@@ -1,0 +1,10 @@
+services:
+  plugin_daemon:
+    ports: !override
+      - "127.0.0.1:5003:5003"
+    environment:
+      THIRD_PARTY_SIGNATURE_VERIFICATION_ENABLED: "true"
+      THIRD_PARTY_SIGNATURE_VERIFICATION_PUBLIC_KEYS: /app/keys/suhail.pub
+      ENFORCE_LANGGENIUS_PLUGIN_SIGNATURES: "true"
+    volumes:
+      - ../../../plugin/suhail.pub:/app/keys/suhail.pub:ro

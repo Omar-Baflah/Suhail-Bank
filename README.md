@@ -2,7 +2,7 @@
 
 An Arabic and English assistant for seven banking documents and three synthetic retail datasets. The Python engine computes amounts and ratios. Qwen interprets questions and explains retrieved clauses. Source files are preserved under `documents/` and `data/`.
 
-**Integration status** — Local inference, retrieval, analytics, package content and evaluation have been exercised. [Chatflow YAML](app/suhail.yml) is generated and unbound. [The package](plugin/suhail_analytics.difypkg) is an unsigned ZIP candidate. Neither has been installed in Dify. A Studio export, live debugging, API measurements and public URL remain outstanding. See [release review](docs/review.md).
+**Verified locally** on Dify 1.21.0 with Ollama and the signed plugin. See the [Studio export](app/suhail-export.yml), [live API results](eval/failure_analysis.md), [debug logs](docs/debug-evidence.json) and [traceability matrix](docs/review.md). Public HTTPS access awaits approval.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Windows setup
 
-Use Python 3.12, uv, Git, Ollama and Docker Desktop with Compose. These PowerShell examples start at the repository root. The local core was tested with CPython 3.12.13. The [SDK](https://pypi.org/project/dify-plugin/0.11.1/) requires Python 3.12 or later. The SDK and CLI were unavailable for the local run. Use separate environments if their dependencies differ.
+Use Python 3.12, uv, Git, Ollama and Docker Desktop with Compose. Tested with CPython 3.12.13 and Dify SDK 0.11.1. Start PowerShell at the repository root.
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -46,7 +46,7 @@ ollama list
 .venv/Scripts/python.exe -m app.local "Did the credit card dispute rate breach the limit in Q3 2025?"
 ```
 
-On a new host, pull `qwen2.5:14b` and `nomic-embed-text` through Ollama if missing. No paid service is needed. Keep Ollama private. The core environment suffices for offline replay and tests. For the complete development dependencies run the following on a networked machine. Top-level versions are pinned. Full dependency resolution remains unverified.
+Pull qwen2.5:14b and nomic-embed-text via Ollama if missing. Keep Ollama private. The full environment also supports the core commands by substituting .dify-venv for .venv.
 
 ```powershell
 uv venv --python 3.12 .dify-venv
@@ -67,7 +67,7 @@ Extraction was separately exercised with the versions in [extraction.json](inges
 .venv/Scripts/python.exe -m pytest plugin/tests -q
 ```
 
-**Remote debug, pending live verification.** Start the private instance and install the SDK as above. In Dify Plugins open remote debugging. Use the exact listener and temporary key shown there. The example assumes a local listener on 5003. Avoid exposing that port to the network. From the root run the following, saving the edited file before starting Python.
+**Remote debug, verified.** Use a development workspace before installing the release package to avoid a duplicate provider. In Plugins open remote debugging. Use the temporary key and the local listener on 127.0.0.1 port 5003. Save plugin/.env before launching Python.
 
 ```powershell
 Set-Location plugin
@@ -80,7 +80,14 @@ Check the [SDK settings](https://github.com/langgenius/dify-plugin-sdks/blob/mai
 
 ## Packaging and release
 
-Download and verify the [official CLI](https://github.com/langgenius/dify-plugin-daemon/releases) and make its executable available as dify. Run `.venv/Scripts/python.exe scripts/package.py` from the root. It stages the SDK layout with an explicit file allowlist and the three CSVs, invokes `dify plugin package suhail_analytics` and checks archive contents. The included candidate was built with `scripts/package.py --archive` because CLI access was blocked. This mode does not perform official validation or signing.
+The [signed package](plugin/suhail_analytics.difypkg) was built with the [official Windows amd64 CLI 0.6.17](https://github.com/langgenius/dify-plugin-daemon/releases/tag/0.6.17). Verify CLI SHA256 cfab52931ec4bf8265f50c48b9a9a922870445db16479ba1b103083591f2744c and save as .local/dify.exe.
+
+```powershell
+.local/dify.exe signature verify plugin/suhail_analytics.difypkg -p plugin/suhail.pub
+.dify-venv/Scripts/python.exe scripts/package.py --sdk-check
+```
+
+For a new build use `.dify-venv/Scripts/python.exe scripts/package.py --cli .local/dify.exe --sign-key .private/suhail.private.pem` with your own key. Generate a fresh pair in an empty private folder with `dify signature generate -f suhail`. Update the trusted public key mount and rebind the new version before exporting again.
 
 After official packaging, use Plugins → Install from local package on an instance that accepts the package's trust chain. Compare an installed query and an error with debug mode. Never disable signature checks for convenience. Import and re-export the bound DSL and complete the [private hosting checklist](app/README.md) before requesting public access.
 
@@ -98,8 +105,8 @@ New-Item -ItemType Directory -Force .local | Out-Null
 
 For live scoring set DIFY_API_BASE including /v1 and DIFY_APP_KEY through secure process configuration. Run `.venv/Scripts/python.exe eval/evaluate.py`. Repeat with `--suite development` or `--suite heldout`. Each item uses a fresh user ID. The [chat API](https://docs.dify.ai/api-reference/chat-messages/send-chat-message) receives only the question and request metadata. Results go to eval/dify_*.json. Nonzero exit indicates a failure. Keep all evaluation materials outside the knowledge base.
 
-**Local evidence** — 150 tests passed, 83% statement coverage across bank, bridge and app. The original suite scored 10/10 locally, development 42/42 and internal held-out 45/50. Repeated evaluation and template overlap limit generalization. Read [failure analysis](eval/failure_analysis.md) before interpreting these results. No live Dify score exists.
+**Local tests** reached 83% statement coverage across bank, bridge and app. See [failure analysis](eval/failure_analysis.md) for installed API measurements and separate earlier offline results.
 
 [Performance](docs/performance.json) for Q3 dispute rate was 432 ms on first load and 8.09 ms median, 8.80 ms p95 on 40 repeated calls. DataFrames occupied approximately 35 MB combined, excluding interpreter overhead. Ollama reported Qwen at 9.5 GB and 100% GPU with 4,096 context. A cold extraction took 7.69 s including 7.04 s load. Three subsequent extractions took 0.47–0.68 s. Another reload took 172 s during GPU saturation, so cold starts can exceed request timeouts. The original local question replay had 722 ms median and 1.63 s p95. These figures exclude Dify, browser transport and multiple concurrent users.
 
-Future work should prioritize live provider parity, broader time and location interpretation, semantic checks for table values, and testing multilingual embeddings against an independently authored corpus.
+Prioritize broader time and location interpretation, semantic checks for table values and multilingual embedding trials on independently authored prompts.
