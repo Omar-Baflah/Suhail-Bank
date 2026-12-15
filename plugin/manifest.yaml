@@ -1,0 +1,25 @@
+version: 0.1.0
+type: plugin
+author: suhailbank
+name: suhail_analytics
+label:
+  en_US: Suhail Analytics
+created_at: "2026-12-15T00:00:00Z"
+icon: icon.svg
+description:
+  en_US: Bounded retail banking metrics on synthetic Suhail Bank data
+resource:
+  memory: 536870912
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/suhail_analytics.yaml
+meta:
+  version: 0.0.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main

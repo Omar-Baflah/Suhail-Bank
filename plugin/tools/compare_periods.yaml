@@ -1,0 +1,22 @@
+identity:
+  name: compare_periods
+  author: suhailbank
+  label:
+    en_US: compare periods
+description:
+  human:
+    en_US: Compare a metric for period and period2 with common filters.
+  llm: Compare a metric for period and period2 with common filters.
+parameters:
+  - name: payload
+    type: string
+    required: true
+    label:
+      en_US: JSON request
+    human_description:
+      en_US: Compare a metric for period and period2 with common filters.
+    llm_description: One JSON object without markdown. Compare a metric for period and period2 with common filters.
+    form: llm
+extra:
+  python:
+    source: tools/compare_periods.py

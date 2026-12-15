@@ -1,0 +1,22 @@
+identity:
+  name: describe_dataset
+  author: suhailbank
+  label:
+    en_US: describe dataset
+description:
+  human:
+    en_US: Inspect dataset schema, coverage, filters and categories. Optional dataset.
+  llm: Inspect dataset schema, coverage, filters and categories. Optional dataset.
+parameters:
+  - name: payload
+    type: string
+    required: true
+    label:
+      en_US: JSON request
+    human_description:
+      en_US: Inspect dataset schema, coverage, filters and categories. Optional dataset.
+    llm_description: One JSON object without markdown. Inspect dataset schema, coverage, filters and categories. Optional dataset.
+    form: llm
+extra:
+  python:
+    source: tools/describe_dataset.py

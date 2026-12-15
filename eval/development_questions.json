@@ -1,0 +1,542 @@
+[
+  {
+    "id": "D01",
+    "language": "en",
+    "type": "tool",
+    "question": "How many declined card transactions were there in Q1 2025?",
+    "gold_answer": "971 records",
+    "key_values": {
+      "count": 971
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D02",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عملية مكتملة ببطاقة مدى في Q1 2025؟",
+    "gold_answer": "10217 records",
+    "key_values": {
+      "count": 10217
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D03",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q1 2025؟",
+    "gold_answer": "9396107.19 SAR",
+    "key_values": {
+      "sar": 9396107.19
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D04",
+    "language": "en",
+    "type": "tool",
+    "question": "Compute the fraud rate across card products in Q1 2025.",
+    "gold_answer": "0.09 %",
+    "key_values": {
+      "pct": 0.09
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D05",
+    "language": "ar",
+    "type": "both",
+    "question": "كم بلغت إيرادات رسوم العمليات الدولية المكتملة للبطاقات الائتمانية قبل الضريبة في Q1 2025؟",
+    "gold_answer": "28889.48 SAR",
+    "key_values": {
+      "sar": 28889.48
+    },
+    "expected_sources": [
+      "transactions.csv",
+      "Fee_Schedule_2026_جدول_الرسوم.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "D06",
+    "language": "en",
+    "type": "tool",
+    "question": "What was the credit card dispute rate for Q1 2025?",
+    "gold_answer": "0.42 %",
+    "key_values": {
+      "pct": 0.42
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D07",
+    "language": "en",
+    "type": "tool",
+    "question": "How many declined card transactions were there in Q2 2025?",
+    "gold_answer": "851 records",
+    "key_values": {
+      "count": 851
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D08",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عملية مكتملة ببطاقة مدى في Q2 2025؟",
+    "gold_answer": "9772 records",
+    "key_values": {
+      "count": 9772
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D09",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q2 2025؟",
+    "gold_answer": "8771992.57 SAR",
+    "key_values": {
+      "sar": 8771992.57
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D10",
+    "language": "en",
+    "type": "tool",
+    "question": "Compute the fraud rate across card products in Q2 2025.",
+    "gold_answer": "0.14 %",
+    "key_values": {
+      "pct": 0.14
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D11",
+    "language": "ar",
+    "type": "both",
+    "question": "كم بلغت إيرادات رسوم العمليات الدولية المكتملة للبطاقات الائتمانية قبل الضريبة في Q2 2025؟",
+    "gold_answer": "21662.77 SAR",
+    "key_values": {
+      "sar": 21662.77
+    },
+    "expected_sources": [
+      "transactions.csv",
+      "Fee_Schedule_2026_جدول_الرسوم.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "D12",
+    "language": "en",
+    "type": "tool",
+    "question": "How many declined card transactions were there in Q3 2025?",
+    "gold_answer": "886 records",
+    "key_values": {
+      "count": 886
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D13",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عملية مكتملة ببطاقة مدى في Q3 2025؟",
+    "gold_answer": "10012 records",
+    "key_values": {
+      "count": 10012
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D14",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q3 2025؟",
+    "gold_answer": "8804770.78 SAR",
+    "key_values": {
+      "sar": 8804770.78
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D15",
+    "language": "en",
+    "type": "tool",
+    "question": "Compute the fraud rate across card products in Q3 2025.",
+    "gold_answer": "0.23 %",
+    "key_values": {
+      "pct": 0.23
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D16",
+    "language": "ar",
+    "type": "both",
+    "question": "كم بلغت إيرادات رسوم العمليات الدولية المكتملة للبطاقات الائتمانية قبل الضريبة في Q3 2025؟",
+    "gold_answer": "24764.87 SAR",
+    "key_values": {
+      "sar": 24764.87
+    },
+    "expected_sources": [
+      "transactions.csv",
+      "Fee_Schedule_2026_جدول_الرسوم.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "D17",
+    "language": "en",
+    "type": "tool",
+    "question": "What was the credit card dispute rate for Q3 2025?",
+    "gold_answer": "0.7 %",
+    "key_values": {
+      "pct": 0.7
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D18",
+    "language": "en",
+    "type": "tool",
+    "question": "Count complaints opened during 2025 in Tabuk.",
+    "gold_answer": "191 records",
+    "key_values": {
+      "count": 191
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D19",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد الشكاوى في Tabuk خلال النصف الأول من ٢٠٢٦؟",
+    "gold_answer": "116 records",
+    "key_values": {
+      "count": 116
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D20",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد عقود التمويل العقاري القائمة في تبوك؟",
+    "gold_answer": "107 records",
+    "key_values": {
+      "count": 107
+    },
+    "expected_sources": [
+      "financing.csv"
+    ]
+  },
+  {
+    "id": "D21",
+    "language": "en",
+    "type": "tool",
+    "question": "How many completed POS transactions occurred in تبوك in 2025?",
+    "gold_answer": "2211 records",
+    "key_values": {
+      "count": 2211
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D22",
+    "language": "en",
+    "type": "tool",
+    "question": "Count complaints opened during 2025 in Makkah.",
+    "gold_answer": "875 records",
+    "key_values": {
+      "count": 875
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D23",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد الشكاوى في Makkah خلال النصف الأول من ٢٠٢٦؟",
+    "gold_answer": "449 records",
+    "key_values": {
+      "count": 449
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D24",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد عقود التمويل العقاري القائمة في مكة المكرمة؟",
+    "gold_answer": "418 records",
+    "key_values": {
+      "count": 418
+    },
+    "expected_sources": [
+      "financing.csv"
+    ]
+  },
+  {
+    "id": "D25",
+    "language": "en",
+    "type": "tool",
+    "question": "How many completed POS transactions occurred in مكة المكرمة in 2025?",
+    "gold_answer": "9642 records",
+    "key_values": {
+      "count": 9642
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D26",
+    "language": "en",
+    "type": "tool",
+    "question": "Count complaints opened during 2025 in Qassim.",
+    "gold_answer": "333 records",
+    "key_values": {
+      "count": 333
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D27",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد الشكاوى في Qassim خلال النصف الأول من ٢٠٢٦؟",
+    "gold_answer": "155 records",
+    "key_values": {
+      "count": 155
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D28",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم عدد عقود التمويل العقاري القائمة في القصيم؟",
+    "gold_answer": "144 records",
+    "key_values": {
+      "count": 144
+    },
+    "expected_sources": [
+      "financing.csv"
+    ]
+  },
+  {
+    "id": "D29",
+    "language": "en",
+    "type": "tool",
+    "question": "How many completed POS transactions occurred in القصيم in 2025?",
+    "gold_answer": "3570 records",
+    "key_values": {
+      "count": 3570
+    },
+    "expected_sources": [
+      "transactions.csv"
+    ]
+  },
+  {
+    "id": "D30",
+    "language": "en",
+    "type": "tool",
+    "question": "How many complaints were still open on 30 June 2026?",
+    "gold_answer": "32 records",
+    "key_values": {
+      "count": 32
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D31",
+    "language": "ar",
+    "type": "tool",
+    "question": "كم شكوى فتحت في عسير وتبوك معا خلال عام 2025؟",
+    "gold_answer": "499 records",
+    "key_values": {
+      "count": 499
+    },
+    "expected_sources": [
+      "complaints.csv"
+    ]
+  },
+  {
+    "id": "D32",
+    "language": "en",
+    "type": "rag",
+    "question": "What was the deadline for a fraud complaint in December 2024?",
+    "gold_answer": "5 days",
+    "key_values": {
+      "days": 5
+    },
+    "expected_sources": [
+      "Complaints_Policy_2023.pdf"
+    ]
+  },
+  {
+    "id": "D33",
+    "language": "ar",
+    "type": "rag",
+    "question": "ما مهلة معالجة شكوى احتيال في 2025 بالأيام؟",
+    "gold_answer": "3 days",
+    "key_values": {
+      "days": 3
+    },
+    "expected_sources": [
+      "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
+    ]
+  },
+  {
+    "id": "D34",
+    "language": "en",
+    "type": "rag",
+    "question": "How many days from opening can a complex complaint take with an extension under v2?",
+    "gold_answer": "10 days",
+    "key_values": {
+      "days": 10
+    },
+    "expected_sources": [
+      "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
+    ]
+  },
+  {
+    "id": "D35",
+    "language": "en",
+    "type": "rag",
+    "question": "How many days after the annual fee is collected can a cardholder cancel for a prorated refund?",
+    "gold_answer": "30 days",
+    "key_values": {
+      "days": 30
+    },
+    "expected_sources": [
+      "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
+    ]
+  },
+  {
+    "id": "D36",
+    "language": "en",
+    "type": "rag",
+    "question": "What is the international purchase fee percentage on a Mada card in 2026?",
+    "gold_answer": "2 %",
+    "key_values": {
+      "pct": 2
+    },
+    "expected_sources": [
+      "Fee_Schedule_2026_جدول_الرسوم.pdf"
+    ]
+  },
+  {
+    "id": "D37",
+    "language": "en",
+    "type": "rag",
+    "question": "What does a paper current account statement cost before VAT?",
+    "gold_answer": "10 SAR",
+    "key_values": {
+      "sar": 10
+    },
+    "expected_sources": [
+      "Fee_Schedule_2026_جدول_الرسوم.pdf"
+    ]
+  },
+  {
+    "id": "D38",
+    "language": "ar",
+    "type": "rag",
+    "question": "ما حد الإنذار المبكر لنسبة الاحتيال على البطاقات؟",
+    "gold_answer": "0.12 %",
+    "key_values": {
+      "pct": 0.12
+    },
+    "expected_sources": [
+      "بيان_الرغبة_في_المخاطر_2025.docx"
+    ]
+  },
+  {
+    "id": "D39",
+    "language": "en",
+    "type": "rag",
+    "question": "How many SAR per USD does the KPI handbook specify?",
+    "gold_answer": "3.75 SAR",
+    "key_values": {
+      "sar": 3.75
+    },
+    "expected_sources": [
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "D40",
+    "language": "en",
+    "type": "unanswerable",
+    "question": "How many transactions were declined in Q4 2024?",
+    "gold_answer": "Insufficient evidence",
+    "key_values": {},
+    "expected_sources": []
+  },
+  {
+    "id": "D41",
+    "language": "ar",
+    "type": "unanswerable",
+    "question": "ما نسبة تعثر التمويل العقاري في نهاية 2025؟",
+    "gold_answer": "Insufficient evidence",
+    "key_values": {},
+    "expected_sources": []
+  },
+  {
+    "id": "D42",
+    "language": "ar",
+    "type": "unanswerable",
+    "question": "كم عدد الشكاوى الممددة فعليا في 2025؟",
+    "gold_answer": "Insufficient evidence",
+    "key_values": {},
+    "expected_sources": []
+  }
+]

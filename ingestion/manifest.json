@@ -1,0 +1,37 @@
+{
+  "card": {
+    "source": "الشروط_والأحكام_البطاقات_الائتمانية.pdf",
+    "sha256": "20437eb7d365ff814c4f934f901cd94d450fff927fa692fb374744bd45c1e1b5",
+    "review_sha256": "52759bfdc1f27ab0734f0d57c351ce053a347cefa6a8da7d16d18b6915f54285"
+  },
+  "memo": {
+    "source": "RMD_Memo_2025-031.pdf",
+    "sha256": "c39425e7c5eac330ef7f2defae037162d4011520658a4104d825896fc3dbe9dc",
+    "review_sha256": "3948c7c847b6c05a5669a197a5556494de406b3504cd653c1545deca7cb7fd06"
+  },
+  "fee": {
+    "source": "Fee_Schedule_2026_جدول_الرسوم.pdf",
+    "sha256": "5dd054782ea0a26f43e4508151ff14f71b6da535361d357343ebf17e8ff24077",
+    "review_sha256": "0fa9e9ef8704c89bc42b53e985a73833a6c729aa2c2a42126e46171651f566e2"
+  },
+  "v1": {
+    "source": "Complaints_Policy_2023.pdf",
+    "sha256": "a4093aec026c544ef1fa89210b0537f15ca6539f6a31934b8341805a03731c76",
+    "review_sha256": "1a4a4333c4138f29eeadee3daf0e153ba898ea76dc85abe3ed04ea9b243cf3bd"
+  },
+  "v2": {
+    "source": "سياسة_معالجة_الشكاوى_الإصدار_2.pdf",
+    "sha256": "c083fe54cfc45c008ceefa2f7a9e1cd432ff1aa5060f4300074f7485c4664ea4",
+    "review_sha256": "b6866161966c1934dae072aeba8d6110aabe97698cc72a4b31b6256d9b4e7010"
+  },
+  "handbook": {
+    "source": "KPI_Definitions_Handbook_v3.1.docx",
+    "sha256": "901911b5cc9c1d03cf79fc9dbd16342ccf40f7debacd22514bc659bd3f60abc6",
+    "review_sha256": "57a37cb4302ae18507d4c615ffbbb99dc1e5335a47b1a2126eef8670d1c658e9"
+  },
+  "risk": {
+    "source": "بيان_الرغبة_في_المخاطر_2025.docx",
+    "sha256": "4216ec8c45c0416e14677d756d2c02d4ccbac845615f2d7221b1614cefc08306",
+    "review_sha256": "1c075d066ee4491d328ecc2d22d581c6b3b0f2aeca55008c1c5dcd9b9afef2fb"
+  }
+}

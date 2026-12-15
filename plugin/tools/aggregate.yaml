@@ -1,0 +1,22 @@
+identity:
+  name: aggregate
+  author: suhailbank
+  label:
+    en_US: aggregate
+description:
+  human:
+    en_US: Aggregate a dataset by operation, optional field, group_by, period and filters.
+  llm: Aggregate a dataset by operation, optional field, group_by, period and filters.
+parameters:
+  - name: payload
+    type: string
+    required: true
+    label:
+      en_US: JSON request
+    human_description:
+      en_US: Aggregate a dataset by operation, optional field, group_by, period and filters.
+    llm_description: One JSON object without markdown. Aggregate a dataset by operation, optional field, group_by, period and filters.
+    form: llm
+extra:
+  python:
+    source: tools/aggregate.py

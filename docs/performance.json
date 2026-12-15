@@ -1,0 +1,11 @@
+{
+  "first_ms": 432.102,
+  "repeats": 40,
+  "median_ms": 8.09,
+  "p95_ms": 8.797,
+  "dataframe_bytes": {
+    "transactions": 31131798,
+    "complaints": 1452328,
+    "financing": 2581854
+  }
+}

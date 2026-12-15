@@ -1,0 +1,16 @@
+identity:
+  author: suhailbank
+  name: suhail_analytics
+  label:
+    en_US: Suhail Analytics
+  description:
+    en_US: Validated banking queries on local synthetic CSV files
+  icon: icon.svg
+tools:
+  - tools/describe_dataset.yaml
+  - tools/aggregate.yaml
+  - tools/compute_kpi.yaml
+  - tools/compare_periods.yaml
+extra:
+  python:
+    source: provider/suhail_analytics.py

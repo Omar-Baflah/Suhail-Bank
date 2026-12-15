@@ -1,0 +1,100 @@
+{
+  "Q1 2025": {
+    "disputes": 33,
+    "completed_credit": 7898,
+    "rate": 0.42,
+    "fraud": 17,
+    "eligible": 19958,
+    "fraud_rate": 0.09,
+    "international": 796,
+    "base": 1050526.64,
+    "fee": 28889.48,
+    "spend": 9396107.19
+  },
+  "Q1 2026": {
+    "disputes": 26,
+    "completed_credit": 7362,
+    "rate": 0.35,
+    "fraud": 17,
+    "eligible": 18785,
+    "fraud_rate": 0.09,
+    "international": 723,
+    "base": 896552.14,
+    "fee": 22413.8,
+    "spend": 8514329.24
+  },
+  "Q2 2025": {
+    "disputes": 35,
+    "completed_credit": 7622,
+    "rate": 0.46,
+    "fraud": 27,
+    "eligible": 19140,
+    "fraud_rate": 0.14,
+    "international": 726,
+    "base": 787736.94,
+    "fee": 21662.77,
+    "spend": 8771992.57
+  },
+  "Q2 2026": {
+    "disputes": 34,
+    "completed_credit": 7726,
+    "rate": 0.44,
+    "fraud": 15,
+    "eligible": 19178,
+    "fraud_rate": 0.08,
+    "international": 713,
+    "base": 954179.8,
+    "fee": 23854.5,
+    "spend": 8644104.03
+  },
+  "Q3 2025": {
+    "disputes": 53,
+    "completed_credit": 7608,
+    "rate": 0.7,
+    "fraud": 45,
+    "eligible": 19479,
+    "fraud_rate": 0.23,
+    "international": 706,
+    "base": 900540.56,
+    "fee": 24764.87,
+    "spend": 8804770.78
+  },
+  "Q4 2025": {
+    "disputes": 28,
+    "completed_credit": 7610,
+    "rate": 0.37,
+    "fraud": 18,
+    "eligible": 19308,
+    "fraud_rate": 0.09,
+    "international": 673,
+    "base": 795560.08,
+    "fee": 21877.9,
+    "spend": 8496630.96
+  },
+  "checks": {
+    "complaints": 6140,
+    "closed": 6108,
+    "total_days": 21353,
+    "fee_days": 1214,
+    "fee_closed": 299,
+    "sla_numerator": 3704,
+    "sla_denominator": 4096,
+    "closed_by_year_end": 4054,
+    "overdue_personal": 133
+  },
+  "تمويل سيارات": {
+    "overdue_sar": "2636100.33",
+    "active_sar": "107408711.75",
+    "pct": 2.45
+  },
+  "تمويل شخصي": {
+    "overdue_sar": "12065812.16",
+    "active_sar": "261362283.88",
+    "pct": 4.62
+  },
+  "تمويل عقاري": {
+    "overdue_sar": "15379982.18",
+    "active_sar": "1410486598.24",
+    "pct": 1.09
+  }
+}

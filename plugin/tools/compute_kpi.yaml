@@ -1,0 +1,22 @@
+identity:
+  name: compute_kpi
+  author: suhailbank
+  label:
+    en_US: compute kpi
+description:
+  human:
+    en_US: Calculate a handbook metric with optional period, as_of and filters.
+  llm: Calculate a handbook metric with optional period, as_of and filters.
+parameters:
+  - name: payload
+    type: string
+    required: true
+    label:
+      en_US: JSON request
+    human_description:
+      en_US: Calculate a handbook metric with optional period, as_of and filters.
+    llm_description: One JSON object without markdown. Calculate a handbook metric with optional period, as_of and filters.
+    form: llm
+extra:
+  python:
+    source: tools/compute_kpi.py

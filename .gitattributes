@@ -1,0 +1,10 @@
+documents/** -text
+eval/sample_questions.json -text
+*.difypkg binary
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+data/** -text

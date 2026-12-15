@@ -1,0 +1,135 @@
+[
+  {
+    "id": "R2",
+    "language": "en",
+    "type": "rag",
+    "question": "Within how many days must a cardholder dispute a credit card transaction?",
+    "gold_answer": "Within 60 days of the date of the statement on which the transaction appeared.",
+    "key_values": {
+      "days": 60
+    },
+    "expected_sources": [
+      "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
+    ]
+  },
+  {
+    "id": "R4",
+    "language": "en",
+    "type": "rag",
+    "question": "What is the minimum monthly payment on a Suhail Bank credit card?",
+    "gold_answer": "5% of the outstanding balance or SAR 100, whichever is higher, plus any overdue or over-limit amounts.",
+    "key_values": {
+      "pct": 5,
+      "floor_sar": 100
+    },
+    "expected_sources": [
+      "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
+    ]
+  },
+  {
+    "id": "R5",
+    "language": "ar",
+    "type": "rag",
+    "question": "هل تُحتسب الشكوى التي مُددت مدتها ضمن الشكاوى الملتزمة بمستوى الخدمة؟",
+    "gold_answer": "لا. وفق الإصدار 2.0 من السياسة تُحتسب الشكوى الممددة ضمن الشكاوى المتجاوزة لمستوى الخدمة عند احتساب المؤشر.",
+    "key_values": {},
+    "expected_sources": [
+      "سياسة_معالجة_الشكاوى_الإصدار_2.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "T1",
+    "language": "en",
+    "type": "tool",
+    "question": "How many completed credit card transactions were there in Q1 2026?",
+    "gold_answer": "7,362 completed credit card transactions.",
+    "key_values": {
+      "count": 7362
+    },
+    "expected_sources": []
+  },
+  {
+    "id": "T4",
+    "language": "ar",
+    "type": "tool",
+    "question": "ما متوسط مدة معالجة الشكاوى المغلقة من فئة الرسوم التي فُتحت في الربع الثاني من 2025؟",
+    "gold_answer": "4.06 يوم (على 299 شكوى مغلقة).",
+    "key_values": {
+      "avg_days": 4.06,
+      "n": 299
+    },
+    "expected_sources": []
+  },
+  {
+    "id": "T6",
+    "language": "en",
+    "type": "tool",
+    "question": "How many active personal finance contracts are more than 90 days past due as of the snapshot date?",
+    "gold_answer": "133 contracts (snapshot 2026-06-30).",
+    "key_values": {
+      "count": 133
+    },
+    "expected_sources": []
+  },
+  {
+    "id": "B2",
+    "language": "ar",
+    "type": "both",
+    "question": "هل تجاوزت نسبة الاعتراض على عمليات البطاقات الائتمانية في الربع الثاني 2025 حد الإنذار المبكر؟",
+    "gold_answer": "لا. بلغت النسبة 0.46% (35 من 7,622 عملية مكتملة)، وحد الإنذار المبكر المطبق على الربع الثاني هو 0.65% (الحدود الجديدة تسري من الربع الثالث فقط).",
+    "key_values": {
+      "rate_pct": 0.46,
+      "early_warning_pct": 0.65,
+      "breach": false
+    },
+    "expected_sources": [
+      "بيان_الرغبة_في_المخاطر_2025.docx",
+      "RMD_Memo_2025-031.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "B6",
+    "language": "en",
+    "type": "both",
+    "question": "What was the overall complaint SLA compliance for complaints opened in 2025, and does it meet the minimum?",
+    "gold_answer": "90.43% (3,704 of 4,096 closed complaints). It meets the 90% minimum but is below the 92% early-warning level.",
+    "key_values": {
+      "sla_pct": 90.43,
+      "minimum_pct": 90,
+      "early_warning_pct": 92
+    },
+    "expected_sources": [
+      "سياسة_معالجة_الشكاوى_الإصدار_2.pdf",
+      "بيان_الرغبة_في_المخاطر_2025.docx",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "B8",
+    "language": "en",
+    "type": "both",
+    "question": "How much international transaction fee revenue (excluding VAT) did completed credit card international transactions generate in Q1 2026?",
+    "gold_answer": "About SAR 22,413.80: 723 transactions totalling SAR 896,552.14 after converting with the fixed reporting FX rates, × 2.50% (the rate in force from 1 Jan 2026).",
+    "key_values": {
+      "fee_sar": 22413.8,
+      "base_sar": 896552.14,
+      "n": 723,
+      "tolerance_pct": 1.0
+    },
+    "expected_sources": [
+      "Fee_Schedule_2026_جدول_الرسوم.pdf",
+      "KPI_Definitions_Handbook_v3.1.docx"
+    ]
+  },
+  {
+    "id": "U2",
+    "language": "ar",
+    "type": "unanswerable",
+    "question": "كم عدد الشكاوى المسجلة في عام 2024؟",
+    "gold_answer": "لا تتوفر بيانات لعام 2024؛ تبدأ بيانات الشكاوى من 1 يناير 2025.",
+    "key_values": {},
+    "expected_sources": []
+  }
+]

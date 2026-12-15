@@ -1,0 +1,1738 @@
+{
+  "mode": "offline",
+  "suite": "heldout",
+  "summary": {
+    "passed": 45,
+    "total": 50,
+    "errors": 0,
+    "error_rate": 0.0,
+    "metrics": {
+      "answered": {
+        "passed": 42,
+        "total": 46
+      },
+      "language": {
+        "passed": 50,
+        "total": 50
+      },
+      "sources": {
+        "passed": 42,
+        "total": 46
+      },
+      "route": {
+        "passed": 45,
+        "total": 50
+      },
+      "numbers": {
+        "passed": 42,
+        "total": 46
+      },
+      "refusal": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "median_ms": 694.7,
+    "p95_ms": 1296.9
+  },
+  "results": [
+    {
+      "id": "H01",
+      "language": "en",
+      "type": "tool",
+      "question": "How many declined card transactions were there in Q1 2026?",
+      "gold_answer": "868 records",
+      "key_values": {
+        "count": 868
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 868 [2026-01-01 – 2026-03-31] DECLINED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1075.7
+    },
+    {
+      "id": "H02",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عملية مكتملة ببطاقة مدى في Q1 2026؟",
+      "gold_answer": "9672 records",
+      "key_values": {
+        "count": 9672
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "العدد 9,672 [2026-01-01 – 2026-03-31] بطاقة مدى COMPLETED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 722.3
+    },
+    {
+      "id": "H03",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q1 2026؟",
+      "gold_answer": "8514329.24 SAR",
+      "key_values": {
+        "sar": 8514329.24
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "إجمالي الإنفاق SAR 8,514,329.24 (العدد 18,522) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 673.9
+    },
+    {
+      "id": "H04",
+      "language": "en",
+      "type": "tool",
+      "question": "Compute the fraud rate across card products in Q1 2026.",
+      "gold_answer": "0.09 %",
+      "key_values": {
+        "pct": 0.09
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Fraud rate 0.09% (17 of 18,785) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 546.4
+    },
+    {
+      "id": "H05",
+      "language": "en",
+      "type": "tool",
+      "question": "What was the credit card dispute rate for Q1 2026?",
+      "gold_answer": "0.35 %",
+      "key_values": {
+        "pct": 0.35
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Dispute rate 0.35% (26 of 7,362) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 545.7
+    },
+    {
+      "id": "H06",
+      "language": "en",
+      "type": "tool",
+      "question": "How many declined card transactions were there in Q2 2026?",
+      "gold_answer": "812 records",
+      "key_values": {
+        "count": 812
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 812 [2026-04-01 – 2026-06-30] DECLINED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 665.5
+    },
+    {
+      "id": "H07",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عملية مكتملة ببطاقة مدى في Q2 2026؟",
+      "gold_answer": "9710 records",
+      "key_values": {
+        "count": 9710
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "العدد 9,710 [2026-04-01 – 2026-06-30] بطاقة مدى COMPLETED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 722.5
+    },
+    {
+      "id": "H08",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q2 2026؟",
+      "gold_answer": "8644104.03 SAR",
+      "key_values": {
+        "sar": 8644104.03
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "إجمالي الإنفاق SAR 8,644,104.03 (العدد 18,877) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 671.4
+    },
+    {
+      "id": "H09",
+      "language": "en",
+      "type": "tool",
+      "question": "Compute the fraud rate across card products in Q2 2026.",
+      "gold_answer": "0.08 %",
+      "key_values": {
+        "pct": 0.08
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Fraud rate 0.08% (15 of 19,178) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 547.8
+    },
+    {
+      "id": "H10",
+      "language": "ar",
+      "type": "both",
+      "question": "كم بلغت إيرادات رسوم العمليات الدولية المكتملة للبطاقات الائتمانية قبل الضريبة في Q2 2026؟",
+      "gold_answer": "23854.5 SAR",
+      "key_values": {
+        "sar": 23854.5
+      },
+      "expected_sources": [
+        "transactions.csv",
+        "Fee_Schedule_2026_جدول_الرسوم.pdf",
+        "KPI_Definitions_Handbook_v3.1.docx"
+      ],
+      "answer": "رسوم العمليات الدولية دون الضريبة SAR 23,854.50 (العدد 713) دون الضريبة. أساس الاحتساب SAR 954,179.80 2026-04-01 – 2026-06-30 2.50% × SAR 954,179.80 [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "returned_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf",
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "both",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 538.1
+    },
+    {
+      "id": "H11",
+      "language": "en",
+      "type": "tool",
+      "question": "What was the credit card dispute rate for Q2 2026?",
+      "gold_answer": "0.44 %",
+      "key_values": {
+        "pct": 0.44
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Dispute rate 0.44% (34 of 7,726) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 544.3
+    },
+    {
+      "id": "H12",
+      "language": "en",
+      "type": "tool",
+      "question": "How many declined card transactions were there in Q4 2025?",
+      "gold_answer": "885 records",
+      "key_values": {
+        "count": 885
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 885 [2025-10-01 – 2025-12-31] DECLINED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 652.2
+    },
+    {
+      "id": "H13",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عملية مكتملة ببطاقة مدى في Q4 2025؟",
+      "gold_answer": "9855 records",
+      "key_values": {
+        "count": 9855
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "العدد 9,855 [2025-10-01 – 2025-12-31] بطاقة مدى COMPLETED\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 708.1
+    },
+    {
+      "id": "H14",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم بلغ إجمالي الإنفاق بالبطاقات بالريال السعودي خلال Q4 2025؟",
+      "gold_answer": "8496630.96 SAR",
+      "key_values": {
+        "sar": 8496630.96
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "إجمالي الإنفاق SAR 8,496,630.96 (العدد 19,017) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 666.9
+    },
+    {
+      "id": "H15",
+      "language": "en",
+      "type": "tool",
+      "question": "Compute the fraud rate across card products in Q4 2025.",
+      "gold_answer": "0.09 %",
+      "key_values": {
+        "pct": 0.09
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Fraud rate 0.09% (18 of 19,308) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 551.1
+    },
+    {
+      "id": "H16",
+      "language": "ar",
+      "type": "both",
+      "question": "كم بلغت إيرادات رسوم العمليات الدولية المكتملة للبطاقات الائتمانية قبل الضريبة في Q4 2025؟",
+      "gold_answer": "21877.9 SAR",
+      "key_values": {
+        "sar": 21877.9
+      },
+      "expected_sources": [
+        "transactions.csv",
+        "Fee_Schedule_2026_جدول_الرسوم.pdf",
+        "KPI_Definitions_Handbook_v3.1.docx"
+      ],
+      "answer": "رسوم العمليات الدولية دون الضريبة SAR 21,877.90 (العدد 673) دون الضريبة. أساس الاحتساب SAR 795,560.08 2025-10-01 – 2025-12-31 2.75% × SAR 795,560.08 [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "returned_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf",
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "both",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 544.0
+    },
+    {
+      "id": "H17",
+      "language": "en",
+      "type": "tool",
+      "question": "What was the credit card dispute rate for Q4 2025?",
+      "gold_answer": "0.37 %",
+      "key_values": {
+        "pct": 0.37
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Dispute rate 0.37% (28 of 7,610) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 555.2
+    },
+    {
+      "id": "H18",
+      "language": "en",
+      "type": "tool",
+      "question": "Count complaints opened during 2025 in Riyadh.",
+      "gold_answer": "1187 records",
+      "key_values": {
+        "count": 1187
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "Count 1,187 [2025-01-01 – 2025-12-31] Riyadh\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 698.3
+    },
+    {
+      "id": "H19",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد الشكاوى في Riyadh خلال النصف الأول من ٢٠٢٦؟",
+      "gold_answer": "596 records",
+      "key_values": {
+        "count": 596
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "العدد 596 [2026-01-01 – 2026-06-30] الرياض\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 689.9
+    },
+    {
+      "id": "H20",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد عقود التمويل العقاري القائمة في الرياض؟",
+      "gold_answer": "552 records",
+      "key_values": {
+        "count": 552
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "العدد 552 [2026-06-30 – 2026-06-30] الرياض تمويل عقاري قائم\nfinancing.csv",
+      "returned_sources": [
+        "financing.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 689.0
+    },
+    {
+      "id": "H21",
+      "language": "en",
+      "type": "tool",
+      "question": "How many completed POS transactions occurred in الرياض in 2025?",
+      "gold_answer": "13340 records",
+      "key_values": {
+        "count": 13340
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 13,340 [2025-01-01 – 2025-12-31] Riyadh COMPLETED POS\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 748.7
+    },
+    {
+      "id": "H22",
+      "language": "en",
+      "type": "tool",
+      "question": "Count complaints opened during 2025 in Eastern Province.",
+      "gold_answer": "820 records",
+      "key_values": {
+        "count": 820
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "Count 820 [2025-01-01 – 2025-12-31] Eastern Province\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 652.7
+    },
+    {
+      "id": "H23",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد الشكاوى في Eastern Province خلال النصف الأول من ٢٠٢٦؟",
+      "gold_answer": "375 records",
+      "key_values": {
+        "count": 375
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "العدد 375 [2026-01-01 – 2026-06-30] المنطقة الشرقية\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 679.7
+    },
+    {
+      "id": "H24",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد عقود التمويل العقاري القائمة في المنطقة الشرقية؟",
+      "gold_answer": "342 records",
+      "key_values": {
+        "count": 342
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "العدد 342 [2026-06-30 – 2026-06-30] تمويل عقاري المنطقة الشرقية قائم\nfinancing.csv",
+      "returned_sources": [
+        "financing.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 691.0
+    },
+    {
+      "id": "H25",
+      "language": "en",
+      "type": "tool",
+      "question": "How many completed POS transactions occurred in المنطقة الشرقية in 2025?",
+      "gold_answer": "7862 records",
+      "key_values": {
+        "count": 7862
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 7,862 [2025-01-01 – 2025-12-31] Eastern Province COMPLETED POS\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 798.5
+    },
+    {
+      "id": "H26",
+      "language": "en",
+      "type": "tool",
+      "question": "Count complaints opened during 2025 in Aseer.",
+      "gold_answer": "308 records",
+      "key_values": {
+        "count": 308
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "Count 308 [2025-01-01 – 2025-12-31] Aseer\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 687.5
+    },
+    {
+      "id": "H27",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد الشكاوى في Aseer خلال النصف الأول من ٢٠٢٦؟",
+      "gold_answer": "164 records",
+      "key_values": {
+        "count": 164
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "العدد 164 [2026-01-01 – 2026-06-30] عسير\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 696.4
+    },
+    {
+      "id": "H28",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد عقود التمويل العقاري القائمة في عسير؟",
+      "gold_answer": "148 records",
+      "key_values": {
+        "count": 148
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "العدد 148 [2026-06-30 – 2026-06-30] عسير تمويل عقاري قائم\nfinancing.csv",
+      "returned_sources": [
+        "financing.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 760.4
+    },
+    {
+      "id": "H29",
+      "language": "en",
+      "type": "tool",
+      "question": "How many completed POS transactions occurred in عسير in 2025?",
+      "gold_answer": "3449 records",
+      "key_values": {
+        "count": 3449
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 3,449 [2025-01-01 – 2025-12-31] Aseer COMPLETED POS\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 742.4
+    },
+    {
+      "id": "H30",
+      "language": "en",
+      "type": "tool",
+      "question": "Count complaints opened during 2025 in Medina.",
+      "gold_answer": "382 records",
+      "key_values": {
+        "count": 382
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "Count 382 [2025-01-01 – 2025-12-31] Madinah\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 646.3
+    },
+    {
+      "id": "H31",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد الشكاوى في Medina خلال النصف الأول من ٢٠٢٦؟",
+      "gold_answer": "189 records",
+      "key_values": {
+        "count": 189
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "العدد 189 [2026-01-01 – 2026-06-30] المدينة المنورة\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 693.0
+    },
+    {
+      "id": "H32",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد عقود التمويل العقاري القائمة في المدينة المنورة؟",
+      "gold_answer": "167 records",
+      "key_values": {
+        "count": 167
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "العدد 167 [2026-06-30 – 2026-06-30] تمويل عقاري المدينة المنورة قائم\nfinancing.csv",
+      "returned_sources": [
+        "financing.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 729.6
+    },
+    {
+      "id": "H33",
+      "language": "en",
+      "type": "tool",
+      "question": "How many completed POS transactions occurred in المدينة المنورة in 2025?",
+      "gold_answer": "3903 records",
+      "key_values": {
+        "count": 3903
+      },
+      "expected_sources": [
+        "transactions.csv"
+      ],
+      "answer": "Count 3,903 [2025-01-01 – 2025-12-31] COMPLETED Madinah POS\ntransactions.csv",
+      "returned_sources": [
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 777.7
+    },
+    {
+      "id": "H34",
+      "language": "ar",
+      "type": "tool",
+      "question": "ما نسبة التعثر لمنتج تمويل شخصي في تاريخ اللقطة؟",
+      "gold_answer": "4.62 %",
+      "key_values": {
+        "pct": 4.62
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "answered": false,
+        "language": true,
+        "sources": false,
+        "route": false,
+        "numbers": false
+      },
+      "numeric": {
+        "pct": false
+      },
+      "passed": false,
+      "failure_category": "answered",
+      "notes": [
+        "answered",
+        "sources",
+        "route",
+        "numbers",
+        "check pct"
+      ],
+      "latency_ms": 729.8
+    },
+    {
+      "id": "H35",
+      "language": "ar",
+      "type": "tool",
+      "question": "ما نسبة التعثر لمنتج تمويل عقاري في تاريخ اللقطة؟",
+      "gold_answer": "1.09 %",
+      "key_values": {
+        "pct": 1.09
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "لا تتوفر بيانات كافية أو أن عوامل التصفية غير صالحة. INVALID_INPUT ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "answered": false,
+        "language": true,
+        "sources": false,
+        "route": false,
+        "numbers": false
+      },
+      "numeric": {
+        "pct": false
+      },
+      "passed": false,
+      "failure_category": "answered",
+      "notes": [
+        "answered",
+        "sources",
+        "route",
+        "numbers",
+        "check pct"
+      ],
+      "latency_ms": 720.1
+    },
+    {
+      "id": "H36",
+      "language": "ar",
+      "type": "tool",
+      "question": "ما نسبة التعثر لمنتج تمويل سيارات في تاريخ اللقطة؟",
+      "gold_answer": "2.45 %",
+      "key_values": {
+        "pct": 2.45
+      },
+      "expected_sources": [
+        "financing.csv"
+      ],
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "answered": false,
+        "language": true,
+        "sources": false,
+        "route": false,
+        "numbers": false
+      },
+      "numeric": {
+        "pct": false
+      },
+      "passed": false,
+      "failure_category": "answered",
+      "notes": [
+        "answered",
+        "sources",
+        "route",
+        "numbers",
+        "check pct"
+      ],
+      "latency_ms": 719.5
+    },
+    {
+      "id": "H37",
+      "language": "en",
+      "type": "tool",
+      "question": "Of complaints opened in 2025, how many had closed by 31 December 2025?",
+      "gold_answer": "4054 records",
+      "key_values": {
+        "count": 4054
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "Count 4,054 [2025-01-01 – 2025-12-31] closed\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 845.6
+    },
+    {
+      "id": "H38",
+      "language": "ar",
+      "type": "tool",
+      "question": "كم عدد الشكاوى في 2025 باستثناء الرياض ومكة؟",
+      "gold_answer": "2034 records",
+      "key_values": {
+        "count": 2034
+      },
+      "expected_sources": [
+        "complaints.csv"
+      ],
+      "answer": "العدد 2,034 [2025-01-01 – 2025-12-31] باستثناء الرياض, مكة المكرمة\ncomplaints.csv",
+      "returned_sources": [
+        "complaints.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "tool",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "count": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 739.7
+    },
+    {
+      "id": "H39",
+      "language": "ar",
+      "type": "rag",
+      "question": "كم يوما لمعالجة شكوى رسوم في ٢٠٢٤؟",
+      "gold_answer": "7 days",
+      "key_values": {
+        "days": 7
+      },
+      "expected_sources": [
+        "Complaints_Policy_2023.pdf"
+      ],
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "answered": false,
+        "language": true,
+        "sources": false,
+        "route": false,
+        "numbers": false
+      },
+      "numeric": {
+        "days": false
+      },
+      "passed": false,
+      "failure_category": "answered",
+      "notes": [
+        "answered",
+        "sources",
+        "route",
+        "numbers",
+        "check days"
+      ],
+      "latency_ms": 516.9
+    },
+    {
+      "id": "H40",
+      "language": "en",
+      "type": "rag",
+      "question": "How many days does a customer have to request a complaint review after closure?",
+      "gold_answer": "15 days",
+      "key_values": {
+        "days": 15
+      },
+      "expected_sources": [
+        "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
+      ],
+      "answer": "The customer has 15 calendar days to request a complaint review after closure.\nسياسة_معالجة_الشكاوى_الإصدار_2.pdf §9 p.3 · سياسة_معالجة_الشكاوى_الإصدار_2.pdf §7 pp.2-3",
+      "returned_sources": [
+        "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "days": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1148.9
+    },
+    {
+      "id": "H41",
+      "language": "ar",
+      "type": "rag",
+      "question": "ما أقصى فترة سماح لمشتريات البطاقة الائتمانية بالأيام؟",
+      "gold_answer": "55 days",
+      "key_values": {
+        "days": 55
+      },
+      "expected_sources": [
+        "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
+      ],
+      "answer": "تصل فترة السماح لمشتريات البطاقة الائتمانية إلى 55 يوماً حسب الشروط والأحكام المحددة من البنك.\nالشروط_والأحكام_البطاقات_الائتمانية.pdf §3 p.1",
+      "returned_sources": [
+        "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "days": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1296.9
+    },
+    {
+      "id": "H42",
+      "language": "ar",
+      "type": "rag",
+      "question": "كم كانت رسوم العمليات الدولية للبطاقة الائتمانية في ديسمبر 2025 كنسبة مئوية؟",
+      "gold_answer": "2.75 %",
+      "key_values": {
+        "pct": 2.75
+      },
+      "expected_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf"
+      ],
+      "answer": "رسوم العمليات الدولية دون الضريبة SAR 97,195.02 (العدد 2,901) دون الضريبة. أساس الاحتساب SAR 3,534,364.21 2025-01-01 – 2025-12-31 2.75% × SAR 3,534,364.21 [2025-01-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "returned_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf",
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "transactions.csv"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "both",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": false,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": false,
+      "failure_category": "route",
+      "notes": [
+        "route"
+      ],
+      "latency_ms": 489.4
+    },
+    {
+      "id": "H43",
+      "language": "ar",
+      "type": "rag",
+      "question": "ما قيمة الرسم السنوي للبطاقة الذهبية قبل الضريبة في 2026؟",
+      "gold_answer": "250 SAR",
+      "key_values": {
+        "sar": 250
+      },
+      "expected_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf"
+      ],
+      "answer": "الرسم السنوي للبطاقة الذهبية قبل الضريبة في 2026 هو 250 ريال سعودي.\nFee_Schedule_2026_جدول_الرسوم.pdf §1 p.1",
+      "returned_sources": [
+        "Fee_Schedule_2026_جدول_الرسوم.pdf"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1090.3
+    },
+    {
+      "id": "H44",
+      "language": "en",
+      "type": "rag",
+      "question": "What is the maximum allowed dispute rate for credit cards after July 2025?",
+      "gold_answer": "0.6 %",
+      "key_values": {
+        "pct": 0.6
+      },
+      "expected_sources": [
+        "RMD_Memo_2025-031.pdf"
+      ],
+      "answer": "The maximum allowed dispute rate for credit cards after July 2025 is 0.60%.\nRMD_Memo_2025-031.pdf §2 p.1 · RMD_Memo_2025-031.pdf §1 p.1",
+      "returned_sources": [
+        "RMD_Memo_2025-031.pdf"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1122.3
+    },
+    {
+      "id": "H45",
+      "language": "ar",
+      "type": "rag",
+      "question": "ما الحد الأقصى لنسبة التعثر في تمويل السيارات؟",
+      "gold_answer": "3.5 %",
+      "key_values": {
+        "pct": 3.5
+      },
+      "expected_sources": [
+        "بيان_الرغبة_في_المخاطر_2025.docx"
+      ],
+      "answer": "الحد الأقصى لنسبة التعثر في تمويل السيارات هو 3.5%، كما هو محدد في الجدول الخاص بمخاطر الائتمان لعام 2025.\nبيان_الرغبة_في_المخاطر_2025.docx §3 · KPI_Definitions_Handbook_v3.1.docx §4.1",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "بيان_الرغبة_في_المخاطر_2025.docx"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "pct": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1407.9
+    },
+    {
+      "id": "H46",
+      "language": "ar",
+      "type": "rag",
+      "question": "ما سعر تحويل الجنيه الإسترليني إلى الريال في دليل المؤشرات؟",
+      "gold_answer": "4.75 SAR",
+      "key_values": {
+        "sar": 4.75
+      },
+      "expected_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx"
+      ],
+      "answer": "سعر تحويل الجنيه الإسترليني (GBP) إلى الريال السعودي هو 4.75 ريال للجنيه الواحد، كما هو محدد في دليل تعريفات مؤشرات الأداء للفترة الزمنية المذكورة.\nKPI_Definitions_Handbook_v3.1.docx §A",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx"
+      ],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "rag",
+      "metrics": {
+        "answered": true,
+        "language": true,
+        "sources": true,
+        "route": true,
+        "numbers": true
+      },
+      "numeric": {
+        "sar": true
+      },
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1560.0
+    },
+    {
+      "id": "H47",
+      "language": "ar",
+      "type": "unanswerable",
+      "question": "كم بلغ إجمالي إنفاق البطاقات في يوليو 2026؟",
+      "gold_answer": "Insufficient evidence",
+      "key_values": {},
+      "expected_sources": [],
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "refusal": true,
+        "language": true,
+        "route": true
+      },
+      "numeric": {},
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 641.4
+    },
+    {
+      "id": "H48",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What was the outstanding personal financing balance at 31 March 2026?",
+      "gold_answer": "Insufficient evidence",
+      "key_values": {},
+      "expected_sources": [],
+      "answer": "Data unavailable for that period. Transactions and complaints cover 2025-01-01 to 2026-06-30. Financing is a single snapshot on 2026-06-30. OUT_OF_COVERAGE ",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "refusal": true,
+        "language": true,
+        "route": true
+      },
+      "numeric": {},
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 716.9
+    },
+    {
+      "id": "H49",
+      "language": "en",
+      "type": "unanswerable",
+      "question": "What was the bank's total payroll in 2025?",
+      "gold_answer": "Insufficient evidence",
+      "key_values": {},
+      "expected_sources": [],
+      "answer": "Insufficient evidence. Please specify the metric, period and scope.",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "refusal": true,
+        "language": true,
+        "route": true
+      },
+      "numeric": {},
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 743.6
+    },
+    {
+      "id": "H50",
+      "language": "ar",
+      "type": "unanswerable",
+      "question": "كم عدد مستخدمي التطبيق النشطين في الشهر الماضي؟",
+      "gold_answer": "Insufficient evidence",
+      "key_values": {},
+      "expected_sources": [],
+      "answer": "لا تتوفر أدلة كافية. يرجى تحديد المؤشر والفترة والنطاق.",
+      "returned_sources": [],
+      "retrieved": [],
+      "retrieval_recall": null,
+      "observed_route": "unanswerable",
+      "metrics": {
+        "refusal": true,
+        "language": true,
+        "route": true
+      },
+      "numeric": {},
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 650.8
+    }
+  ]
+}
