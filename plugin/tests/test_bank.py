@@ -208,3 +208,25 @@ def test_comparison_before_rounding():
     assert result["relative_change_pct"] == round(
         100 * ((53 / 7608) / (35 / 7622) - 1), 2
     )
+
+
+@pytest.mark.parametrize(
+    "action,params,expected",
+    [
+        ("compute_kpi", {"metric": "churn_rate"}, "dispute_rate"),
+        ("aggregate", {"dataset": "loans", "operation": "count"}, "financing"),
+        (
+            "aggregate",
+            {"dataset": "transactions", "operation": "count", "group_by": "colour"},
+            "region",
+        ),
+        (
+            "aggregate",
+            {"dataset": "transactions", "operation": "median", "field": "amount"},
+            "average",
+        ),
+    ],
+)
+def test_unknown_names_list_valid_alternatives(action, params, expected):
+    error = run(action, params)["error"]
+    assert expected in error["suggestions"]

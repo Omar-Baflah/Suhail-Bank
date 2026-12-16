@@ -128,7 +128,7 @@ def summarize(frame: pd.DataFrame, req: Aggregate):
     if op == "distinct_count":
         require(field in COLUMNS[req.dataset] and field != "closed_date")
         return {"n": len(frame), "unit": "count", "value": int(frame[field].nunique())}
-    require(op in OPS, "INVALID_METRIC", "Choose a supported aggregation.")
+    require(op in OPS, "INVALID_METRIC", "Choose a supported aggregation.", OPS)
     require(
         field in NUMERIC
         and field in COLUMNS[req.dataset]
@@ -177,7 +177,13 @@ def aggregate(req: Aggregate):
     }
     if req.group_by:
         key = req.group_by
-        require(key in categories(req.dataset) or key in FLAGS and key in frame)
+        groupable = list(categories(req.dataset)) + sorted(f for f in FLAGS if f in frame)
+        require(
+            key in groupable,
+            "INVALID_FILTER",
+            "Group by one of the listed fields.",
+            groupable,
+        )
         require(len(frame), "NO_MATCHING_RECORDS", "No matching groups.")
         groups = [
             {key: int(v) if key in FLAGS else v, **summarize(g, req)}
@@ -193,6 +199,7 @@ def measure(req: KPI, period):
         req.metric in METRICS,
         "INVALID_METRIC",
         "See describe_dataset for available KPIs.",
+        list(METRICS),
     )
     name, section = METRICS[req.metric]
     frame, start, end, cutoff, filters = select(name, req, period)

@@ -181,6 +181,7 @@ def load(name: str) -> pd.DataFrame:
         type(name) is str and name in COLUMNS,
         "INVALID_DATASET",
         "Choose transactions, complaints or financing.",
+        list(COLUMNS),
     )
     try:
         with LOCK:
