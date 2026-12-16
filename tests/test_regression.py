@@ -32,4 +32,4 @@ def test_quarterly_risk_and_plain_rate_are_distinct():
     assert render.main(response, "en", "show the fraud rate")["route"] == "tool"
     verdict = render.main(response, "en", "was the limit exceeded?")
     assert verdict["route"] == "both"
-    assert "Breached" in verdict["answer"]
+    assert verdict["answer"].startswith("**Breach**")

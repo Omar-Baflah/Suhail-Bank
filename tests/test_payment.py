@@ -1,6 +1,6 @@
 import json
 
-from app.ground import main
+from app.verify_answer import main
 
 
 def test_excess_balance_is_not_a_fee():

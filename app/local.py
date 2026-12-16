@@ -8,7 +8,7 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
-from app import doc_state, evidence, ground, model, preflight, query, render, route
+from app import evidence, model, query, render, route, verify_answer
 from ingestion.build import corpus
 from ingestion.search import rank
 
@@ -21,47 +21,28 @@ log = logging.getLogger(__name__)
 
 def ask(question: str, state: str = "") -> dict:
     start = time.perf_counter()
-    gate = preflight.main(question)
-    if gate["action"] not in {"route", "rules"}:
-        return {
-            "answer": gate["message"],
-            "route": gate["action"],
-            "latency_ms": round(1000 * (time.perf_counter() - start), 1),
-            "state": state,
-            "profile": {},
-        }
-    proposal, profile = (
-        model.plan(question) if gate["action"] == "route" else ("{}", {})
-    )
+    proposal, profile = model.plan(question) if 0 < len(question) <= 800 else ("{}", {})
     decision = route.main(question, proposal, state)
     action = decision["action"]
     lang = decision["language"]
     path = "unanswerable"
     answer = decision["message"]
-    next_state = state
-    if action == "snapshot":
-        next_state = decision["state"]
-    elif action == "rag":
+    if action == "rag":
         path = "rag"
         q = decision["query"]
         hits = rank(query.main(q)["search"], documents())
-        evidence_result = evidence.main(q, hits, lang)
-        context = evidence_result["context"]
-        answer = evidence_result["direct"]
-        if not answer:
-            prompt = Path(__file__).with_name("answer.txt").read_text("utf8")
-            draft, profile["generation"] = model.generate(
-                prompt, f"Language {lang}\nQuestion {q}\nExcerpts\n{context}"
-            )
-            answer = ground.main(context, draft, lang)["answer"]
-        next_state = doc_state.main(answer, context, decision["state"], state)["state"]
+        context = evidence.main(q, hits)["context"]
+        prompt = (Path(__file__).parent / "prompts" / "policy_answer.txt").read_text(
+            "utf8"
+        )
+        draft, profile["generation"] = model.generate(
+            prompt, f"Language {lang}\nQuestion {question}\nExcerpts\n{context}"
+        )
+        answer = verify_answer.main(context, draft, lang)["answer"]
         log.debug("references=%s", [h["id"] for h in hits[:6]])
     elif action != "clarify":
         result = dispatch(action, {"payload": decision["payload"]})
-        rendered = render.main(
-            json.dumps(result), lang, decision["query"], decision["state"], state
-        )
-        next_state = rendered["state"]
+        rendered = render.main(json.dumps(result), lang, decision["query"])
         path = rendered["route"]
         answer = rendered["answer"]
     latency = round(1000 * (time.perf_counter() - start), 1)
@@ -70,7 +51,7 @@ def ask(question: str, state: str = "") -> dict:
         "answer": answer,
         "route": path,
         "latency_ms": latency,
-        "state": next_state,
+        "state": decision["state"],
         "profile": profile,
     }
 

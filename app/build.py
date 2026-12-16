@@ -1,4 +1,3 @@
-"""Generate a portable, unbound Chatflow definition. Bind and export in Studio."""
 
 import argparse
 from pathlib import Path
@@ -6,10 +5,10 @@ from uuid import UUID
 
 import yaml
 
-from app.facts import FACTS
-from app.trust import APPROVED
+from app.approved_passages import APPROVED
 
 ROOT = Path(__file__).parent
+PROMPTS = ROOT / "prompts"
 ACTIONS = ["aggregate", "compute_kpi", "compare_periods", "describe_dataset"]
 
 
@@ -57,40 +56,21 @@ def build(dataset):
             }
         )
 
-    def embedded(file):
-        # Dify sandbox nodes cannot import the repository. Inline reviewed dependencies.
-        import ast
-
-        source = (ROOT / (file + ".py")).read_text("utf8")
-        lines = source.splitlines()
-        for stmt in reversed(ast.parse(source).body):
-            if not isinstance(stmt, ast.ImportFrom) or not (
-                stmt.module or ""
-            ).startswith("app."):
-                continue
-            name = stmt.module.split(".")[1]
-            if name == "facts":
-                replacement = "FACTS = " + repr(FACTS)
-            elif name == "trust":
-                replacement = "APPROVED = " + repr(sorted(APPROVED))
-            elif name in ("context", "input_guard"):
-                replacement = (ROOT / (name + ".py")).read_text("utf8")
-                if name == "input_guard":
-                    replacement += "\nscreen = main"
-            else:
-                raise ValueError(name)
-            lines[stmt.lineno - 1 : stmt.end_lineno] = [replacement]
-        return "\n".join(lines) + "\n"
-
-    def code(i, file, x, y, inputs, outputs):
+    def code(i, file, x, y, inputs, outputs, title=None):
+        # Titles are kept stable so the generated graph matches the published export.
         node(
             i,
             "code",
-            file.title(),
+            title or file.title(),
             x,
             y,
             code_language="python3",
-            code=embedded(file),
+            code=(ROOT / (file + ".py"))
+            .read_text("utf8")
+            .replace(
+                "from app.approved_passages import APPROVED",
+                "APPROVED = " + repr(sorted(APPROVED)),
+            ),
             variables=[
                 {"variable": k, "value_selector": v.split(".")}
                 for k, v in inputs.items()
@@ -98,11 +78,11 @@ def build(dataset):
             outputs={k: {"type": "string", "children": None} for k in outputs.split()},
         )
 
-    def model(i, file, x, y, user):
+    def model(i, prompt, title, x, y, user):
         node(
             i,
             "llm",
-            file.title(),
+            title,
             x,
             y,
             model={
@@ -119,7 +99,7 @@ def build(dataset):
             context={"enabled": False, "variable_selector": []},
             vision={"enabled": False},
             prompt_template=[
-                {"role": "system", "text": (ROOT / (file + ".txt")).read_text("utf8")},
+                {"role": "system", "text": (PROMPTS / prompt).read_text("utf8")},
                 {"role": "user", "text": user},
             ],
         )
@@ -127,151 +107,95 @@ def build(dataset):
     def answer(i, x, y, selector):
         node(i, "answer", "Respond", x, y, answer=ref(selector), variables=[])
 
-    def branch(i, title, x, y, selector, values):
-        cases = []
-        for value in values:
-            cases.append(
-                {
-                    "case_id": value,
-                    "logical_operator": "and",
-                    "conditions": [
-                        {
-                            "id": i + "-" + value,
-                            "variable_selector": selector.split("."),
-                            "varType": "string",
-                            "comparison_operator": "is",
-                            "value": value,
-                        }
-                    ],
-                }
-            )
-        node(i, "if-else", title, x, y, cases=cases)
-
-    def join(i, title, x, y, selectors):
-        node(
-            i,
-            "variable-aggregator",
-            title,
-            x,
-            y,
-            output_type="string",
-            variables=[v.split(".") for v in selectors],
-        )
-
-    def save(i, title, x, y, source):
-        node(
-            i,
-            "assigner",
-            title,
-            x,
-            y,
-            version="2",
-            items=[
-                {
-                    "variable_selector": ["conversation", "last_request"],
-                    "input_type": "variable",
-                    "operation": "over-write",
-                    "value": [source, "state"],
-                }
-            ],
-        )
-
-    node("100", "start", "User message", 0, 2, variables=[])
-    code(
-        "105",
-        "preflight",
-        1,
-        2,
-        {"question": "sys.query"},
-        "question action message proposal",
-    )
-    branch(
-        "106", "Does this need interpretation?", 2, 2, "105.action", ["route", "rules"]
-    )
-    model("101", "plan", 3, 1, ref("105.question"))
-    answer("107", 3, 3.5, "105.message")
-    join("108", "Select intent input", 4, 2, ["101.text", "105.proposal"])
-    link("100", "105")
-    link("105", "106")
-    link("106", "101", "route")
-    link("106", "107", "false")
-    link("106", "108", "rules")
-    link("101", "108")
+    node("100", "start", "Question", 0, 1, variables=[])
+    code("105", "input_guard", 0, 2, {"question": "sys.query"}, "question")
+    model("101", "intent_extraction.txt", "Plan", 1, 1, ref("105.question"))
     code(
         "102",
         "route",
-        5,
         2,
+        1,
         {
-            "question": "105.question",
-            "proposal": "108.output",
+            "question": "sys.query",
+            "proposal": "101.text",
             "state": "conversation.last_request",
         },
         "action language payload state query message",
     )
-    link("108", "102")
-    branch(
-        "104",
-        "Choose evidence or clarification",
-        6,
-        2,
-        "102.action",
-        ACTIONS + ["rag", "snapshot"],
+    node(
+        "103",
+        "assigner",
+        "Remember request",
+        3,
+        1,
+        version="2",
+        items=[
+            {
+                "variable_selector": ["conversation", "last_request"],
+                "input_type": "variable",
+                "operation": "over-write",
+                "value": ["102", "state"],
+            }
+        ],
     )
-    link("102", "104")
-    tools = []
+    cases = []
+    for a in ACTIONS + ["rag"]:
+        cases.append(
+            {
+                "case_id": a,
+                "logical_operator": "and",
+                "conditions": [
+                    {
+                        "id": "is-" + a,
+                        "variable_selector": ["102", "action"],
+                        "varType": "string",
+                        "comparison_operator": "is",
+                        "value": a,
+                    }
+                ],
+            }
+        )
+    node("104", "if-else", "Select evidence", 4, 1, cases=cases)
+    link("100", "105")
+    link("105", "101")
+    for i in range(101, 104):
+        link(str(i), str(i + 1))
     for row, a in enumerate(ACTIONS):
         i = str(200 + row * 10)
-        tools.append(i)
+        j = str(int(i) + 1)
+        k = str(int(i) + 2)
         node(
             i,
             "tool",
-            [
-                "Aggregate records",
-                "Calculate KPI",
-                "Compare two periods",
-                "Describe available data",
-            ][row],
-            7,
+            a,
+            5,
             row,
             provider_id="suhailbank/suhail_analytics/suhail_analytics",
             provider_name="suhailbank/suhail_analytics/suhail_analytics",
             provider_type="builtin",
             tool_name=a,
-            tool_node_version="2",
             tool_label=a,
             tool_configurations={},
             tool_parameters={"payload": {"type": "mixed", "value": ref("102.payload")}},
         )
+        code(
+            j,
+            "render",
+            6,
+            row,
+            {"text": i + ".text", "language": "102.language", "query": "102.query"},
+            "answer route",
+        )
+        answer(k, 7, row, j + ".answer")
         link("104", i, a)
-    join("240", "Select tool result", 8, 1.5, [i + ".text" for i in tools])
-    for i in tools:
-        link(i, "240")
-    memory = {"candidate": "102.state", "previous": "conversation.last_request"}
-    code(
-        "241",
-        "render",
-        9,
-        1.5,
-        {
-            "text": "240.output",
-            "language": "102.language",
-            "query": "102.query",
-            **memory,
-        },
-        "answer route state",
-    )
-    save("103", "Keep successful analysis", 10, 1.5, "241")
-    answer("242", 11, 1.5, "241.answer")
-    link("240", "241")
-    link("241", "103")
-    link("103", "242")
-    code("300", "query", 7, 4, {"query": "102.query"}, "search")
+        link(i, j)
+        link(j, k)
+    code("300", "query", 5, 4, {"query": "102.query"}, "search")
     node(
         "301",
         "knowledge-retrieval",
-        "Find policy sections",
-        8,
+        "Bank policies",
+        6,
         4,
         dataset_ids=[dataset] if dataset else [],
         query_variable_selector=["300", "search"],
@@ -285,98 +209,39 @@ def build(dataset):
     code(
         "302",
         "evidence",
-        9,
+        7,
         4,
-        {"query": "102.query", "results": "301.result", "language": "102.language"},
-        "context direct",
-    )
-    node(
-        "310",
-        "if-else",
-        "Needs an explanation?",
-        10,
-        4,
-        cases=[
-            {
-                "case_id": "generate",
-                "logical_operator": "and",
-                "conditions": [
-                    {
-                        "id": "no-direct",
-                        "variable_selector": ["302", "direct"],
-                        "varType": "string",
-                        "comparison_operator": "empty",
-                        "value": "",
-                    }
-                ],
-            }
-        ],
+        {"query": "102.query", "results": "301.result"},
+        "context",
     )
     model(
         "303",
-        "answer",
-        11,
-        3.5,
+        "policy_answer.txt",
+        "Answer",
+        8,
+        4,
         "Language "
         + ref("102.language")
         + "\nQuestion "
-        + ref("102.query")
+        + ref("sys.query")
         + "\nExcerpts\n"
         + ref("302.context"),
     )
     code(
         "304",
-        "ground",
-        12,
-        3.5,
+        "verify_answer",
+        9,
+        4,
         {"context": "302.context", "draft": "303.text", "language": "102.language"},
         "answer",
+        title="Ground",
     )
-    join("311", "Select verified response", 13, 4, ["304.answer", "302.direct"])
-    code(
-        "312",
-        "doc_state",
-        14,
-        4,
-        {"answer": "311.output", "context": "302.context", **memory},
-        "state",
-    )
-    save("313", "Keep cited policy topic", 15, 4, "312")
-    answer("305", 16, 4, "311.output")
+    answer("305", 10, 4, "304.answer")
     link("104", "300", "rag")
-    link("300", "301")
-    link("301", "302")
-    link("302", "310")
-    link("310", "303", "generate")
-    link("303", "304")
-    link("304", "311")
-    link("310", "311", "false")
-    link("311", "312")
-    link("312", "313")
-    link("313", "305")
-    save("401", "Retain pending snapshot choice", 7, 5, "102")
-    link("104", "401", "snapshot")
-    answer("400", 8, 5, "102.message")
-    link("401", "400")
+    for i in range(300, 305):
+        link(str(i), str(i + 1))
+    answer("400", 5, 5, "102.message")
     link("104", "400", "false")
-    labels = {
-        "105": "Screen input and social intent",
-        "101": "Extract intent · Qwen",
-        "102": "Resolve context and validate",
-        "107": "Reply without lookup",
-        "241": "Format figures and check success",
-        "242": "Return analysis",
-        "300": "Expand bilingual keywords",
-        "302": "Verify edition, clause and units",
-        "303": "Explain passages · Qwen",
-        "304": "Check claims and citations",
-        "312": "Confirm cited topic",
-        "305": "Return policy",
-        "400": "Clarify scope or date",
-    }
-    for item in nodes:
-        if item["id"] in labels:
-            item["data"]["title"] = labels[item["id"]]
     return {
         "kind": "app",
         "version": "0.7.0",
@@ -398,18 +263,18 @@ def build(dataset):
                     "selector": ["conversation", "last_request"],
                     "value": "",
                     "value_type": "string",
-                    "description": "Successful request with an optional pending snapshot choice",
+                    "description": "Previous query parameters",
                 }
             ],
             "features": {
-                "opening_statement": "أهلًا بك في بنك سهيل. اسأل عن السياسات والرسوم أو اختر مؤشرًا وفترة للتحليل.\nWelcome to Suhail Bank. Ask about a policy or fee, or name a metric and period to analyze.",
+                "opening_statement": "Ask Suhail Bank · اسأل بنك سهيل",
                 "file_upload": {"enabled": False},
                 "retriever_resource": {"enabled": True},
             },
             "graph": {
                 "nodes": nodes,
                 "edges": edges,
-                "viewport": {"x": 0, "y": 0, "zoom": 0.31},
+                "viewport": {"x": 0, "y": 0, "zoom": 0.55},
             },
         },
     }
@@ -419,7 +284,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=UUID)
     args = parser.parse_args()
-    name = ROOT / "suhail.yml" if not args.dataset else Path(".local/bound.yml")
+    name = (
+        Path(".local/unbound.yml") if not args.dataset else Path(".local/bound.yml")
+    )
     name.parent.mkdir(exist_ok=True)
     name.write_text(
         yaml.safe_dump(

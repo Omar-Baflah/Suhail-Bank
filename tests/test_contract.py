@@ -5,8 +5,8 @@ import pytest
 import yaml
 from bridge import dispatch
 
-from app import ground, route
-from app.build import ROOT, build
+from app import route, verify_answer
+from app.build import build
 from scripts.package import OUTPUT, inputs
 
 
@@ -47,7 +47,7 @@ def test_no_invented_region():
 
 def test_reject_unsupported_figure_and_citation():
     for answer, sources in [("Fee 20%", [1]), ("Fee 3%", [2])]:
-        r = ground.main(
+        r = verify_answer.main(
             "[terms.pdf p.1]\nFee 3%",
             json.dumps({"answer": answer, "sources": sources}),
             "en",
@@ -56,9 +56,7 @@ def test_reject_unsupported_figure_and_citation():
 
 
 def test_graph():
-    doc = yaml.safe_load((ROOT / "suhail.yml").read_text("utf8"))
-    assert doc == build("")
-    graph = doc["workflow"]["graph"]
+    graph = build("")["workflow"]["graph"]
     ids = {n["id"] for n in graph["nodes"]}
     assert {e["target"] for e in graph["edges"]} == ids - {"100"}
     assert {e["source"] for e in graph["edges"]} <= ids

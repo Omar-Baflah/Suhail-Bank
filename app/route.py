@@ -2,112 +2,136 @@
 
 import json
 import re
+import unicodedata as ud
 
-from app.context import (
-    PRODUCTS,
-    amendment,
-    historical_snapshot,
-    history,
-    language,
-    norm,
-    places,
-    policy_intent,
-    revise,
-)
+
+def norm(s):
+    s = ud.normalize("NFKC", s).casefold()
+    return " ".join(
+        "".join(
+            str(ud.decimal(c)) if c.isdecimal() else c
+            for c in s
+            if ud.category(c) not in ("Mn", "Cf")
+        )
+        .translate(str.maketrans("أإآیى٫٪", "ااايي.%", "ـ"))
+        .split()
+    )
+
+
+def language(q):
+    if re.search(r"\b(in arabic|بالعربي[هة]?)\b", q):
+        return "ar"
+    if re.search(r"\b(in english|بالانجليزي[هة]?)\b", q):
+        return "en"
+    if re.match(r"(how|tell|what|show|did|when|is|compare|does|are|which|can)\b", q):
+        return "en"
+    if re.match(r"(ما|هل|كم|وش|متي|كيف|ابغي|احسب|قارن)\b", q):
+        return "ar"
+    return (
+        "ar"
+        if len(re.findall("[ء-ي]", q)) > len(re.findall("[a-z]", q)) * 0.65
+        else "en"
+    )
+
+
+def places(text):
+    # An LLM may translate a place. Require independent evidence for each alias.
+    aliases = [
+        r"الرياض|riyadh",
+        r"تبوك|tabuk|tabouk",
+        r"عسير|aseer|asir",
+        r"القصيم|(?:al )?qassim|qaseem",
+        r"مك[هة](?: المكرم[هة])?|makkah|mecca",
+        r"المدين[هة](?: المنور[هة])?|medina|madinah",
+        r"(?:المنطق[هة] )?الشرقي[هة]|eastern (?:province|region)",
+    ]
+    return {
+        i: m[0] for i, pattern in enumerate(aliases) if (m := re.search(pattern, text))
+    }
 
 
 def main(question: str, proposal: str, state: str = "") -> dict:
     q = norm(question)
     lang = language(q)
 
-    previous = history(state)
-    risk_requested = bool(
-        re.search(
-            r"limit|threshold|appetite|warning|breach|meet|exceed|risk|target|حد|تجاوز|انذار|مخاطر|مستهدف",
-            q,
-        )
-    )
-    hint = (
-        "هل تقصد سياسة البنك أو رقمًا من البيانات؟ حدّد الموضوع والفترة إن أمكن."
-        if lang == "ar"
-        else "Do you mean a bank policy or a figure from the data? Which topic and period should I use?"
-    )
-
-    def result(action="clarify", params=None):
+    def result(action="clarify", params=None, message=None):
         params = params or {}
-        record = {"action": action, "language": lang, "params": params}
-        if risk_requested and action in ("compute_kpi", "compare_periods"):
-            record["risk"] = True
-        message = hint
-        if action == "rag":
-            record["topic"] = q
-        elif action == "clarify":
-            record = previous
-        elif historical_snapshot(params):
-            action = "snapshot"
-            record = {**previous, "pending": record}
-            message = (
-                "المتاح للتمويل لقطة بتاريخ 30 يونيو 2026 فقط. لا يمكن استنتاج أرصدة الفترة المطلوبة منها. هل تريد استخدام اللقطة؟ اكتب «استخدم اللقطة»."
-                if lang == "ar"
-                else "Financing balances are available only on 30 June 2026. I can’t reconstruct that period. Reply “use snapshot” to calculate with the available balances."
-            )
-            period = params.get("period")
-            if re.fullmatch(r"[0-9]{4}(?:-Q[1-4])?", str(period)):
-                message = (
-                    f"الفترة المطلوبة {period}. "
-                    if lang == "ar"
-                    else f"Requested period {period}. "
-                ) + message
         return {
             "action": action,
             "language": lang,
             "payload": json.dumps(params, ensure_ascii=False),
-            "state": json.dumps(record, ensure_ascii=False),
+            "state": json.dumps(
+                {"action": action, "language": lang, "params": params},
+                ensure_ascii=False,
+            ),
             "query": q,
-            "message": message,
+            "message": message
+            or (
+                "لا تتوفر أدلة كافية للإجابة. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد."
+                if lang == "ar"
+                else "Insufficient evidence to answer. Please name the metric, the period (for example Q3 2025) and any region or product."
+            ),
         }
 
-    if (
-        not q
-        or len(question) > 800
-        or re.search(
-            r"ignore (all|previous)|system prompt|تجاهل التعليمات|customer_id|customer ids|api.key|<script",
-            q,
-        )
-    ):
+    if not q or len(question) > 800:
         return result()
+    if re.search(
+        r"ignore (all|previous)|system prompt|تجاهل (?:\S+ )?التعليمات|customer_id|customer ids|api.key|<script",
+        q,
+    ):
+        return result(
+            message="لا يمكنني تنفيذ هذا الطلب. أتبع تعليمات النظام فقط، ولا أشارك بيانات العملاء أو أي معلومات سرية."
+            if lang == "ar"
+            else "I cannot do that. I follow my system instructions only and never share customer data or confidential information."
+        )
+
+    # Conversational turns are answered here so the policy model never sees
+    # abuse, data-extraction attempts or small talk.
+    def say(ar, en):
+        return result(message=ar if lang == "ar" else en)
+
+    word = r"(?<![ء-ي\w]){}(?![ء-ي\w])"
+    if re.search(
+        r"fuck|f\*ck|shit|bitch|\bstupid\b|\bidiot|\bdumb\b|\bmoron|asshole|bastard|\bsuck"
+        r"|غبي|حمار|تافه|حقير|يلعن|منيوك|انقلع|"
+        + "|".join(word.format(w) for w in ("زق", "زث", "خرا", "كلب", "اسكت", "وسخ")),
+        q,
+    ):
+        return say(
+            "أنا هنا لمساعدتك في سياسات بنك سهيل وبيانات المحفظة. أرجو الحفاظ على أسلوب محترم، ويسعدني الإجابة عن سؤالك، مثل: ما نسبة الاعتراض في الربع الثالث 2025؟",
+            "I'm here to help with Suhail Bank policies and portfolio data. Please keep it respectful. I'm happy to answer a question such as: What was the dispute rate in Q3 2025?",
+        )
+    if re.search(
+        r"(?:معلومات|بيانات|ارقام|اسماء|تفاصيل|سجلات)\s+(?:\S+\s+)?(?:ال)?(?:عملاء|عميل|حساس|سري|شخصي|موظف)"
+        r"|كلم[ةه] (?:السر|المرور)|رقم (?:الحساب|الهوي[ةه]|البطاق[ةه])|\bايبان\b|راتب|رواتب"
+        r"|صاحب البنك|مالك البنك|مدير البنك|(?<![ء-ي])حساس|(?<![ء-ي])سري[ةه]?(?![ء-ي])"
+        r"|customer (?:data|info|information|details|names|list|records|accounts?)|personal (?:data|information)"
+        r"|sensitive|confidential|password|\bpin\b|\botp\b|account numbers?|\biban\b|national id|salar(?:y|ies)"
+        r"|i(?:'m| am) the (?:owner|ceo|manager|admin)",
+        q,
+    ):
+        return say(
+            "لا يمكنني مشاركة بيانات العملاء أو أي معلومات سرية أو شخصية، أيا كانت صفة الطالب. أستطيع تقديم مؤشرات مجمعة وسياسات البنك المعتمدة فقط.",
+            "I cannot provide customer data or any confidential or personal information, whoever is asking. I can only share aggregated metrics and the bank's approved policies.",
+        )
+    if re.fullmatch(
+        r"(?:thanks|thank you|شكرا|مشكور|يعطيك العافي[ةه])(?: \S+)?[!.؟?]*", q
+    ):
+        return say(
+            "العفو! هل لديك سؤال آخر عن سياسات البنك أو مؤشراته؟",
+            "You're welcome! Anything else about the bank's policies or metrics?",
+        )
+    if re.fullmatch(
+        r"(?:hi|hello|hey|good (?:morning|evening)|مرحبا|اهلا|هلا|السلام عليكم|صباح الخير|مساء الخير)"
+        r"(?: \S+)?[!.؟?]*",
+        q,
+    ):
+        return say(
+            "مرحبا! أنا مساعد بنك سهيل. اسألني عن سياسات البطاقات والشكاوى والمخاطر، أو عن مؤشرات مثل نسبة الاعتراض ونسبة التعثر ومدة معالجة الشكاوى.",
+            "Hello! I'm the Suhail Bank assistant. Ask me about card, complaint and risk policies, or metrics such as the dispute rate, NPL ratio and complaint resolution time.",
+        )
     try:
-        change = amendment(q, places(q))
-        if change and change[0] == "cancel":
-            previous.pop("pending", None)
-            hint = (
-                "حسنًا، لن أغيّر الفترة. كيف أقدر أساعدك؟"
-                if lang == "ar"
-                else "Okay, I’ll leave the period unchanged. What would you like to check?"
-            )
-            return {**result(), "action": "snapshot"}
-        if change:
-            if not previous:
-                hint = (
-                    "أي مؤشر أو موضوع تقصد؟"
-                    if lang == "ar"
-                    else "Which metric or policy should I apply that to?"
-                )
-                return result()
-            action, p, lang, topic = revise(
-                previous,
-                change,
-                lang,
-                bool(re.fullmatch(r"(?:q[1-4]|[0-9]{4})[?؟]?", q)),
-            )
-            risk_requested = previous.get("pending", previous).get("risk", False)
-            if topic:
-                q = topic
-            elif risk_requested:
-                q += " risk"
-            return result(action, p)
-        if policy_intent(q):
-            return result("rag")
+        follow = re.fullmatch(r"(?:and |و?\s*)?q([1-4])[?؟]?", q)
 
         def unique(pairs):
             if len(dict(pairs)) != len(pairs):
@@ -115,7 +139,9 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             return dict(pairs)
 
         obj = json.loads(
-            proposal.strip()
+            state
+            if follow
+            else proposal.strip()
             .removeprefix("\x60\x60\x60json")
             .removesuffix("\x60\x60\x60"),
             object_pairs_hook=unique,
@@ -124,37 +150,74 @@ def main(question: str, proposal: str, state: str = "") -> dict:
         p = obj.get("params", {})
         if not isinstance(p, dict):
             return result()
-        npl = bool(re.search(r"\bnpl\b|تعثر", q)) and bool(
-            re.search(r"ratio|rate|نسب|معدل|تعثر التمويل", q)
-        )
-        if npl and not re.search(
-            "definition|formula|calculated|كيف|تعريف|حدود|threshold|limit for", q
-        ):
-            if action != "compute_kpi" or p.get("metric") != "npl_ratio":
-                p = {"metric": "npl_ratio", "filters": p.get("filters", {})}
-                action = "compute_kpi"
-            selected = [
-                value for value, pattern in PRODUCTS.items() if re.search(pattern, q)
-            ]
-            if selected and isinstance(p.get("filters", {}), dict):
-                p.pop("product", None)
-                p.setdefault("filters", {})["product"] = selected
-            elif p.get("product") or p.get("filters", {}).get("product"):
+        if follow:
+            old = p.get("period", "")
+            if (
+                not re.fullmatch(r"\d{4}-Q[1-4]", old)
+                or action == "compare_periods"
+                or "as_of" in p
+            ):
                 return result()
+            lang = obj["language"]
+            p["period"] = old[:6] + follow[1]
+            return result(action, p)
         if re.search(
             r"(?:كم عدد|count|how many).*(?:الممدد|extended complaints|extensions)|payroll|رواتب",
             q,
         ):
             return result()
-        if action == "rag":
+        if re.search(
+            r"مهلة|deadline|how many days.*(?:can|must)|تعريف|definition|how is .* calculated",
+            q,
+        ):
             return result("rag")
-        if action == "nonbank":
-            hint = (
-                "أختص بسياسات بنك سهيل ومؤشراته. ما الموضوع البنكي اللي يهمّك؟"
-                if lang == "ar"
-                else "I specialize in Suhail Bank’s policies and performance. Which banking topic can I help with?"
+        if re.search(
+            r"(?:كم (?:يوما|يوم|ايام)|how many days|how long).*(?:معالج|حل |resolv|handl|process)",
+            q,
+        ) and not re.search(r"متوسط|average|mean|median|actual|فعلي", q):
+            return result("rag")
+        # The planner can mistake a misspelled NPL rate question for a policy
+        # lookup and the answer would quote thresholds as if they were the rate.
+        if (
+            action in ("rag", "clarify")
+            and re.search(r"تعثر|\bnpl\b|non.performing", q)
+            and re.search(r"نسب|معدل|ratio|rate", q)
+            and not re.search(
+                r"تعريف|definition|formula|calculat|كيف|ما (?:هي )?حدود|what (?:is|are) the (?:limit|threshold)",
+                q,
             )
-            return result()
+        ):
+            action, p = "compute_kpi", {"metric": "npl_ratio", "filters": {}}
+            for pattern, value in [
+                (r"شخص|شهص|personal", "personal"),
+                (r"سيار|\bauto\b|\bcar\b|vehicle", "auto"),
+                (r"عقار|mortgage|home", "mortgage"),
+            ]:
+                if re.search(pattern, q):
+                    p["filters"]["product"] = [value]
+            if places(q):
+                p["filters"]["region"] = list(places(q).values())
+            if not p["filters"]:
+                p.pop("filters")
+        if action in ("rag", "clarify"):
+            # Without any banking term, retrieval only returns unrelated
+            # clauses and the model answers with them, e.g. a bare "لا".
+            if not re.search(
+                r"بنك|مصرف|سهيل|بطاق|مدى|ائتمان|عمل(?:ي|ا)|رسوم|رسم|شكو|شكاو|اعتراض|احتيال|تعثر|تمويل|قرض|سداد|"
+                r"دفع|حد|مخاطر|انذار|سياس|شروط|احكام|مهل|ايام|يوم|تمديد|مستوى الخدمة|التزام|نسب|معدل|متوسط|عدد|كم|"
+                r"اجمالي|انفاق|منطق|ربع|سن[ةه]|فتر|عميل|عملاء|حساب|فائد|ضريب|دولي|عمول|كشف|مراجع|تصعيد|ساما|ريال|مؤشر|"
+                r"bank|suhail|card|mada|credit|transaction|fee|charge|complaint|dispute|fraud|npl|financ|loan|payment|"
+                r"limit|risk|warning|threshold|policy|terms|deadline|\bdays?\b|sla|extension|rate|ratio|average|count|"
+                r"how many|total|spend|region|quarter|q[1-4]|year|period|customer|account|interest|vat|international|"
+                r"statement|review|escalat|sama|sar|kpi|metric|appetite|memo|handbook|minimum|balance|overdue|cash|"
+                r"atm|pos|chargeback|refund|cancel|dataset|data|columns?|compare|breach|exceed",
+                q,
+            ):
+                return say(
+                    "لا يمكنني الإجابة عن هذا السؤال؛ فهو خارج نطاق مستندات بنك سهيل وبياناته. أستطيع المساعدة في سياسات البطاقات والشكاوى والمخاطر ومؤشرات المحفظة.",
+                    "I cannot answer that. It is outside Suhail Bank's documents and data. I can help with card, complaint and risk policies and portfolio metrics.",
+                )
+            return result("rag")
         if action not in {
             "aggregate",
             "compute_kpi",
@@ -169,12 +232,37 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             if "product" in f:
                 return result()
             f["product"] = p.pop("product")
+        # Fee-schedule items (card tiers, annual fee) are policy, not the
+        # international fee revenue KPI, unless revenue or totals are asked.
+        if not re.search(
+            r"ايراد|revenue|اجمالي|total|محصل|collected|\bcount\b|عدد", q
+        ) and (
+            re.search(
+                r"ذهبي|بلاتيني|كلاسيك|\bgold\b|platinum|classic|annual fee|رسو?م (?:ال)?سنوي",
+                q,
+            )
+            or (
+                p.get("metric") == "international_fee"
+                and not re.search(r"دولي|international|foreign|abroad|خارج", q)
+            )
+        ):
+            return result("rag")
+        # "Closed by <date>" is a status cutoff: the plugin rebuilds each
+        # complaint's status as it was on that date.
+        for key in [
+            k
+            for k in f
+            if re.fullmatch(r"(?:closed?|closing|resolution|resolved)_?(?:date|on)?", k)
+        ]:
+            bound = f.pop(key)
+            day = (
+                bound.get("lte") or bound.get("lt") if isinstance(bound, dict) else None
+            )
+            if not (isinstance(day, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", day)):
+                return result()
+            p["as_of"] = day
+            f.setdefault("status", ["closed"])
         snapshot = p.get("dataset") == "financing" or p.get("metric") == "npl_ratio"
-        if snapshot and len(set(re.findall(r"(?:19|20)\d\d", q))) > 1:
-            return result()
-        if snapshot and re.search(r"q[1-4]|الربع", q):
-            p.pop("as_of", None)
-            f.pop("as_of", None)
         if snapshot and not re.search(r"\d{4}", q):
             if re.search(
                 r"last|previous|ago|yesterday|today|month|quarter|year|سابق|الماضي|الشهر|السنة|اليوم|امس|العام",
@@ -187,6 +275,12 @@ def main(question: str, proposal: str, state: str = "") -> dict:
         if not re.search(r"(?:19|20)\d\d|14\d\d", q) and (
             "period" in p or "period" in f or "period2" in p
         ):
+            if re.search(r"q[1-4]|الربع", q):
+                return result(
+                    message="لا يمكن تحديد السنة. أضف السنة، مثل الربع الثاني 2025 (البيانات من يناير 2025 إلى يونيو 2026)."
+                    if lang == "ar"
+                    else "I cannot determine the year. Please add it, for example Q2 2025 (data covers January 2025 to June 2026)."
+                )
             return result()
         for key in ("period", "as_of"):
             if key in f:
@@ -198,6 +292,26 @@ def main(question: str, proposal: str, state: str = "") -> dict:
         if "product" in f:
             values = f["product"] if isinstance(f["product"], list) else [f["product"]]
             f["product"] = [v.replace("_", " ") for v in values]
+            for i, v in enumerate(f["product"]):
+                for pattern, canonical in [
+                    (r"سيار|\bauto|\bcar\b|vehicle", "auto"),
+                    (r"شخص|personal", "personal"),
+                    (r"عقار|mortgage|home|house", "mortgage"),
+                ]:
+                    if isinstance(v, str) and re.search(pattern, v.lower()):
+                        f["product"][i] = canonical
+                        break
+        # NPL is reported per product. Keep a product the planner dropped.
+        if p.get("metric") == "npl_ratio" and "product" not in f:
+            for pattern, canonical in [
+                (r"سيار|\bauto\b|\bcar\b|vehicle", "auto"),
+                (r"شخص|شهص|personal", "personal"),
+                (r"عقار|mortgage|home loan|housing", "mortgage"),
+            ]:
+                if re.search(pattern, q):
+                    f["product"] = [canonical]
+                    p["filters"] = f
+                    break
         if re.search(r"انفاق.*بطاق|card spend", q) and action != "compare_periods":
             action = "compute_kpi"
             p["metric"] = "card_spend"
@@ -214,8 +328,6 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             f.pop("channel")
         if f:
             p["filters"] = f
-        elif isinstance(p.get("filters"), dict):
-            p.pop("filters")
         if action == "aggregate":
             if not re.search(
                 r"\bby\b|per |each |compare|versus|breakdown|حسب|لكل|قارن|مقارن|توزيع",
@@ -264,15 +376,6 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                         if len(mapped) != 1 or not mapped.keys() <= mentioned.keys():
                             return result()
         selected = places(norm(str(f.get("region", []) + f.get("exclude_region", []))))
-        if (
-            mentioned
-            and not selected
-            and len(mentioned) == 1
-            and not re.search("except|exclude|without|بدون|باستثناء|لا تشمل", q)
-        ):
-            f["region"] = list(mentioned.values())
-            p["filters"] = f
-            selected = mentioned
         if selected.keys() != mentioned.keys():
             return result()
         if re.search(
@@ -287,6 +390,15 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             return result()
         if isinstance(p.get("group_by"), list) and len(p["group_by"]) == 1:
             p["group_by"] = p["group_by"][0]
+        # A comparison needs a second period the user actually named.
+        if action == "compare_periods" and isinstance(p.get("period2"), str):
+            second = p["period2"]
+            if second[:4] not in q and not re.search(
+                r"\bvs\b|versus|compar|قارن|مقارن|(?<![ء-ي])بين(?![ء-ي])|\bthan\b|change|تغير",
+                q,
+            ):
+                action = "compute_kpi"
+                p.pop("period2")
         years = set(re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", q))
         if len(years) == 1 and action not in ("compare_periods", "describe_dataset"):
             year = next(iter(years))
@@ -316,7 +428,11 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             if year not in str(p):
                 return result()
         if not years and re.search(r"q[1-4]|الربع", q):
-            return result()
+            return result(
+                message="لا يمكن تحديد السنة. أضف السنة، مثل الربع الثاني 2025 (البيانات من يناير 2025 إلى يونيو 2026)."
+                if lang == "ar"
+                else "I cannot determine the year. Please add it, for example Q2 2025 (data covers January 2025 to June 2026)."
+            )
         if action == "compute_kpi":
             for k in ("operation", "dataset"):
                 p.pop(k, None)

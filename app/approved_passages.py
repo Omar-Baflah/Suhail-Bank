@@ -1,5 +1,4 @@
-"""Only approved, intact evidence may enter the answer model."""
-
+#Only approved, intact evidence may enter the answer model.
 from hashlib import sha256
 
 from ingestion.build import corpus

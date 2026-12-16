@@ -31,7 +31,10 @@ def generate(system, question):
 
 
 def plan(question):
-    return generate(Path(__file__).with_name("plan.txt").read_text("utf8"), question)
+    return generate(
+        (Path(__file__).parent / "prompts" / "intent_extraction.txt").read_text("utf8"),
+        question,
+    )
 
 
 if __name__ == "__main__":
