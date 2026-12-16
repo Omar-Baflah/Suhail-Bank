@@ -28,8 +28,8 @@
         "total": 4
       }
     },
-    "median_ms": 1020.875,
-    "p95_ms": 2742.17
+    "median_ms": 940.755,
+    "p95_ms": 1896.1
   },
   "results": [
     {
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1008.5
+      "latency_ms": 901.3
     },
     {
       "id": "H02",
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1086.37
+      "latency_ms": 957.47
     },
     {
       "id": "H03",
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1020.57
+      "latency_ms": 938.91
     },
     {
       "id": "H04",
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 933.84
+      "latency_ms": 838.07
     },
     {
       "id": "H05",
@@ -198,7 +198,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 906.99
+      "latency_ms": 845.02
     },
     {
       "id": "H06",
@@ -231,7 +231,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1014.66
+      "latency_ms": 908.32
     },
     {
       "id": "H07",
@@ -264,7 +264,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 992.03
+      "latency_ms": 958.5
     },
     {
       "id": "H08",
@@ -298,7 +298,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1030.25
+      "latency_ms": 919.63
     },
     {
       "id": "H09",
@@ -332,7 +332,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 873.66
+      "latency_ms": 806.58
     },
     {
       "id": "H10",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 886.05
+      "latency_ms": 831.35
     },
     {
       "id": "H11",
@@ -403,7 +403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 871.26
+      "latency_ms": 828.71
     },
     {
       "id": "H12",
@@ -436,7 +436,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1000.71
+      "latency_ms": 938.67
     },
     {
       "id": "H13",
@@ -469,7 +469,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1010.75
+      "latency_ms": 982.1
     },
     {
       "id": "H14",
@@ -503,7 +503,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1029.1
+      "latency_ms": 946.43
     },
     {
       "id": "H15",
@@ -537,7 +537,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 872.12
+      "latency_ms": 799.48
     },
     {
       "id": "H16",
@@ -574,7 +574,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 866.88
+      "latency_ms": 787.28
     },
     {
       "id": "H17",
@@ -608,7 +608,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 853.61
+      "latency_ms": 820.57
     },
     {
       "id": "H18",
@@ -641,7 +641,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1004.67
+      "latency_ms": 931.21
     },
     {
       "id": "H19",
@@ -674,7 +674,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1038.88
+      "latency_ms": 963.84
     },
     {
       "id": "H20",
@@ -707,7 +707,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 954.16
+      "latency_ms": 888.04
     },
     {
       "id": "H21",
@@ -721,7 +721,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count: **13,340**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: completed · Riyadh · POS\n\n**Sources:**\n- transactions.csv",
+      "answer": "Count: **13,340**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Riyadh · completed · POS\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -740,7 +740,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1090.38
+      "latency_ms": 985.54
     },
     {
       "id": "H22",
@@ -773,7 +773,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 997.58
+      "latency_ms": 893.83
     },
     {
       "id": "H23",
@@ -806,7 +806,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1021.05
+      "latency_ms": 937.55
     },
     {
       "id": "H24",
@@ -839,7 +839,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1031.74
+      "latency_ms": 935.79
     },
     {
       "id": "H25",
@@ -872,7 +872,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1147.57
+      "latency_ms": 1035.48
     },
     {
       "id": "H26",
@@ -905,7 +905,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1020.7
+      "latency_ms": 909.87
     },
     {
       "id": "H27",
@@ -938,7 +938,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1035.21
+      "latency_ms": 940.62
     },
     {
       "id": "H28",
@@ -971,7 +971,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1111.52
+      "latency_ms": 994.25
     },
     {
       "id": "H29",
@@ -1004,7 +1004,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1090.61
+      "latency_ms": 1001.43
     },
     {
       "id": "H30",
@@ -1037,7 +1037,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 991.01
+      "latency_ms": 974.71
     },
     {
       "id": "H31",
@@ -1070,7 +1070,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1020.65
+      "latency_ms": 1553.72
     },
     {
       "id": "H32",
@@ -1103,7 +1103,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1032.22
+      "latency_ms": 940.89
     },
     {
       "id": "H33",
@@ -1136,7 +1136,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1134.46
+      "latency_ms": 1006.6
     },
     {
       "id": "H34",
@@ -1170,7 +1170,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1079.7
+      "latency_ms": 986.35
     },
     {
       "id": "H35",
@@ -1204,7 +1204,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1030.91
+      "latency_ms": 958.14
     },
     {
       "id": "H36",
@@ -1238,7 +1238,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1091.25
+      "latency_ms": 952.99
     },
     {
       "id": "H37",
@@ -1271,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1297.22
+      "latency_ms": 1070.63
     },
     {
       "id": "H38",
@@ -1304,7 +1304,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1132.51
+      "latency_ms": 973.66
     },
     {
       "id": "H39",
@@ -1337,7 +1337,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2015.16
+      "latency_ms": 1461.46
     },
     {
       "id": "H40",
@@ -1370,7 +1370,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2190.97
+      "latency_ms": 1531.84
     },
     {
       "id": "H41",
@@ -1403,7 +1403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3552.26
+      "latency_ms": 2229.88
     },
     {
       "id": "H42",
@@ -1438,7 +1438,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 829.93
+      "latency_ms": 754.78
     },
     {
       "id": "H43",
@@ -1471,7 +1471,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3056.6
+      "latency_ms": 1896.1
     },
     {
       "id": "H44",
@@ -1505,7 +1505,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2732.48
+      "latency_ms": 1833.7
     },
     {
       "id": "H45",
@@ -1540,7 +1540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 711.8
+      "latency_ms": 784.02
     },
     {
       "id": "H46",
@@ -1573,7 +1573,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2742.17
+      "latency_ms": 1958.68
     },
     {
       "id": "H47",
@@ -1596,7 +1596,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 961.14
+      "latency_ms": 860.3
     },
     {
       "id": "H48",
@@ -1619,7 +1619,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1075.38
+      "latency_ms": 939.16
     },
     {
       "id": "H49",
@@ -1642,7 +1642,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 996.02
+      "latency_ms": 951.55
     },
     {
       "id": "H50",
@@ -1665,7 +1665,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 931.88
+      "latency_ms": 834.79
     }
   ]
 }

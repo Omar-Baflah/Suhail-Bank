@@ -209,9 +209,9 @@ The script calls the published app through the [Dify chat API](https://docs.dify
 
 | Suite | Passed | Median / p95 latency |
 | --- | --- | --- |
-| Sample | 10/10 | 1.07 s / 3.70 s |
-| Development | 42/42 | 1.04 s / 2.85 s |
-| Held-out | 50/50 | 1.02 s / 2.74 s |
+| Sample | 10/10 | 1.02 s / 9.94 s |
+| Development | 42/42 | 0.93 s / 2.20 s |
+| Held-out | 50/50 | 0.94 s / 1.90 s |
 
 These results come from a clean rebuild (fresh Dify, KB and plugin install). The held-out set guided some fixes, so it is no longer fully blind: 12 new unseen questions scored 9/12 before fixes and 12/12 after. What failed, why, and what comes next is in [eval/failure_analysis.md](eval/failure_analysis.md).
 

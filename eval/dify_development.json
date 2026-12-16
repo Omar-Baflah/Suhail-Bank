@@ -28,8 +28,8 @@
         "total": 3
       }
     },
-    "median_ms": 1040.725,
-    "p95_ms": 2852.29
+    "median_ms": 931.24,
+    "p95_ms": 2198.47
   },
   "results": [
     {
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1016.17
+      "latency_ms": 931.72
     },
     {
       "id": "D02",
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1016.02
+      "latency_ms": 958.62
     },
     {
       "id": "D03",
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1041.85
+      "latency_ms": 920.3
     },
     {
       "id": "D04",
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 887.57
+      "latency_ms": 801.21
     },
     {
       "id": "D05",
@@ -201,7 +201,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 866.47
+      "latency_ms": 788.92
     },
     {
       "id": "D06",
@@ -235,7 +235,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 885.78
+      "latency_ms": 787.66
     },
     {
       "id": "D07",
@@ -268,7 +268,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 997.93
+      "latency_ms": 921.28
     },
     {
       "id": "D08",
@@ -301,7 +301,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1001.77
+      "latency_ms": 970.0
     },
     {
       "id": "D09",
@@ -335,7 +335,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1039.82
+      "latency_ms": 916.05
     },
     {
       "id": "D10",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 871.06
+      "latency_ms": 803.02
     },
     {
       "id": "D11",
@@ -406,7 +406,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 860.54
+      "latency_ms": 783.76
     },
     {
       "id": "D12",
@@ -439,7 +439,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 992.64
+      "latency_ms": 896.11
     },
     {
       "id": "D13",
@@ -472,7 +472,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1041.63
+      "latency_ms": 919.42
     },
     {
       "id": "D14",
@@ -506,7 +506,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1048.4
+      "latency_ms": 917.59
     },
     {
       "id": "D15",
@@ -540,7 +540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 884.51
+      "latency_ms": 813.18
     },
     {
       "id": "D16",
@@ -577,7 +577,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 871.58
+      "latency_ms": 778.84
     },
     {
       "id": "D17",
@@ -611,7 +611,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 874.73
+      "latency_ms": 819.93
     },
     {
       "id": "D18",
@@ -644,7 +644,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1016.56
+      "latency_ms": 917.86
     },
     {
       "id": "D19",
@@ -677,7 +677,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1028.41
+      "latency_ms": 917.72
     },
     {
       "id": "D20",
@@ -710,7 +710,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1043.85
+      "latency_ms": 930.76
     },
     {
       "id": "D21",
@@ -743,7 +743,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1046.4
+      "latency_ms": 929.39
     },
     {
       "id": "D22",
@@ -776,7 +776,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1030.11
+      "latency_ms": 909.84
     },
     {
       "id": "D23",
@@ -809,7 +809,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1033.56
+      "latency_ms": 940.86
     },
     {
       "id": "D24",
@@ -842,7 +842,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1044.43
+      "latency_ms": 1020.85
     },
     {
       "id": "D25",
@@ -875,7 +875,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1136.69
+      "latency_ms": 1050.28
     },
     {
       "id": "D26",
@@ -908,7 +908,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1245.96
+      "latency_ms": 1097.22
     },
     {
       "id": "D27",
@@ -941,7 +941,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1047.75
+      "latency_ms": 967.16
     },
     {
       "id": "D28",
@@ -974,7 +974,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1203.89
+      "latency_ms": 1014.98
     },
     {
       "id": "D29",
@@ -1007,7 +1007,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1097.48
+      "latency_ms": 1010.9
     },
     {
       "id": "D30",
@@ -1040,7 +1040,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1057.03
+      "latency_ms": 962.46
     },
     {
       "id": "D31",
@@ -1073,7 +1073,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1030.66
+      "latency_ms": 953.38
     },
     {
       "id": "D32",
@@ -1106,7 +1106,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1934.48
+      "latency_ms": 1596.84
     },
     {
       "id": "D33",
@@ -1120,7 +1120,7 @@
       "expected_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
-      "answer": "لا يتجاوز 3 أيام لمعالجة شكاوى الاحتيال وفقًا لسياسة معالجة الشكاوى الإصدار 2 اعتبارًا من 2025-01-01.\n\n**المصادر:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5 p.2\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2",
+      "answer": "لا تتجاوز مهلة معالجة شكوى الاحتيال 3 أيام حسب السياسة المذكورة في الإصدار الثاني لسياسة معالجة الشكاوى اعتباراً من 2025-01-01.\n\n**المصادر:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5 p.2\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2",
       "returned_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
@@ -1139,7 +1139,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2700.81
+      "latency_ms": 2198.47
     },
     {
       "id": "D34",
@@ -1153,7 +1153,7 @@
       "expected_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
-      "answer": "A complex complaint can take up to 10 calendar days total from opening with an extension under v2 of the policy, including the original deadline period.\n\n**Sources:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2",
+      "answer": "A complex complaint can take up to 10 calendar days total from opening with an extension under v2 of the policy, as per §5.1 which allows for a maximum extension of 10 days subject to written notice before the original deadline.\n\n**Sources:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2",
       "returned_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
@@ -1172,7 +1172,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2852.29
+      "latency_ms": 2571.72
     },
     {
       "id": "D35",
@@ -1205,7 +1205,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2813.62
+      "latency_ms": 1873.41
     },
     {
       "id": "D36",
@@ -1238,7 +1238,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3036.73
+      "latency_ms": 1881.54
     },
     {
       "id": "D37",
@@ -1271,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2577.85
+      "latency_ms": 1720.01
     },
     {
       "id": "D38",
@@ -1285,7 +1285,7 @@
       "expected_sources": [
         "بيان_الرغبة_في_المخاطر_2025.docx"
       ],
-      "answer": "حد الإنذار المبكر لنسبة الاحتيال على البطاقات هو نسبة عمليات الاحتيال على جميع البطاقات والتي هي 0.12%. أما بالنسبة لحدود الاعتراض على بطاقات الائتمان فتبدأ من 0.50% كحد الإنذار المبكر.\n\n**المصادر:**\n- بيان_الرغبة_في_المخاطر_2025.docx §2\n- RMD_Memo_2025-031.pdf §2 p.1",
+      "answer": "حد الإنذار المبكر لنسبة الاحتيال على البطاقات هو نسبة عمليات الاحتيال على جميع البطاقات والتي هي 0.12%. أما بالنسبة لحدود الاعتراض فتتعلق بـ نسبة اعتراض بطاقات الائتمان وليس نسبة الاحتيال.\n\n**المصادر:**\n- بيان_الرغبة_في_المخاطر_2025.docx §2\n- RMD_Memo_2025-031.pdf §2 p.1",
       "returned_sources": [
         "RMD_Memo_2025-031.pdf",
         "بيان_الرغبة_في_المخاطر_2025.docx"
@@ -1305,7 +1305,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 4122.3
+      "latency_ms": 2652.23
     },
     {
       "id": "D39",
@@ -1338,7 +1338,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2413.83
+      "latency_ms": 1783.23
     },
     {
       "id": "D40",
@@ -1361,7 +1361,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1051.82
+      "latency_ms": 946.03
     },
     {
       "id": "D41",
@@ -1384,7 +1384,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 955.26
+      "latency_ms": 860.43
     },
     {
       "id": "D42",
@@ -1407,7 +1407,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 819.33
+      "latency_ms": 737.69
     }
   ]
 }

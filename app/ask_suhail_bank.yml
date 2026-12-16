@@ -15,7 +15,7 @@ dependencies:
 - current_identifier: null
   type: package
   value:
-    plugin_unique_identifier: suhailbank/suhail_analytics:0.1.1@254f3d9a7e9fd8391b2c911ce3ce964f6f9cb3c86fc868aac6501ee692b7bc64
+    plugin_unique_identifier: suhailbank/suhail_analytics:0.1.1@8c70ae5ad97c1c199a5f0f11f87904299e08a7e23a12ec1b492af7599a65095b
     version: null
 kind: app
 site:
@@ -1831,9 +1831,7 @@ workflow:
           \ لمعالجة الشكاوى المدة القصوى جميع الفئات الأخرى\",\n        ),\n    ]:\n\
           \        if re.search(pattern, query):\n            terms.append(words)\n\
           \    # The query arrives normalized (ا for أ/إ, final ي and ه), but the\
-          \ passages\n    # keep the printed spelling and full-text search matches\
-          \ exact words.\n    # Add the printed forms so \"الغاء البطاقه\" also finds\
-          \ \"إلغاء البطاقة\".\n    variants = []\n    for word in dict.fromkeys(re.findall(r\"\
+          \ passages\n    variants = []\n    for word in dict.fromkeys(re.findall(r\"\
           [ء-ي]{3,}\", query)):\n        heads, stem, tails = [\"\"], word, [\"\"\
           ]\n        if word.startswith(\"الا\"):\n            heads, stem = [\"الأ\"\
           , \"الإ\", \"الآ\"], word[3:]\n        elif word.startswith(\"ال\"):\n \

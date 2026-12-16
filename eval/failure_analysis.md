@@ -6,9 +6,9 @@ Published app, Dify API, clean rebuild on 16 December 2026.
 
 | Suite | Passed | Median / p95 seconds |
 | --- | ---: | ---: |
-| [Sample](dify_sample.json) | 10/10 | 1.07 / 3.70 |
-| [Development](dify_development.json) | 42/42 | 1.04 / 2.85 |
-| [Held-out](dify_heldout.json) | 50/50 | 1.02 / 2.74 |
+| [Sample](dify_sample.json) | 10/10 | 1.02 / 9.94 |
+| [Development](dify_development.json) | 42/42 | 0.93 / 2.20 |
+| [Held-out](dify_heldout.json) | 50/50 | 0.94 / 1.90 |
 
 > [!WARNING]
 > These scores are too optimistic. The held-out failures were used to fix the app, so it is no longer blind. 12 brand-new questions scored 9/12 first (12/12 after fixes). Expect the hidden set to score lower.
