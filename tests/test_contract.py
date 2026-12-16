@@ -52,7 +52,7 @@ def test_reject_unsupported_figure_and_citation():
             json.dumps({"answer": answer, "sources": sources}),
             "en",
         )
-        assert "Insufficient" in r["answer"]
+        assert "cannot answer" in r["answer"]
 
 
 def test_graph():

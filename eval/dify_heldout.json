@@ -28,8 +28,8 @@
         "total": 4
       }
     },
-    "median_ms": 943.2049999999999,
-    "p95_ms": 1877.07
+    "median_ms": 934.59,
+    "p95_ms": 1912.1
   },
   "results": [
     {
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 958.48
+      "latency_ms": 895.94
     },
     {
       "id": "H02",
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 983.32
+      "latency_ms": 967.05
     },
     {
       "id": "H03",
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 946.18
+      "latency_ms": 918.51
     },
     {
       "id": "H04",
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 797.5
+      "latency_ms": 788.32
     },
     {
       "id": "H05",
@@ -198,7 +198,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 813.01
+      "latency_ms": 848.25
     },
     {
       "id": "H06",
@@ -231,7 +231,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 951.67
+      "latency_ms": 941.67
     },
     {
       "id": "H07",
@@ -264,7 +264,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 957.56
+      "latency_ms": 964.24
     },
     {
       "id": "H08",
@@ -298,7 +298,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 907.89
+      "latency_ms": 924.05
     },
     {
       "id": "H09",
@@ -332,7 +332,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 842.33
+      "latency_ms": 794.48
     },
     {
       "id": "H10",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 852.78
+      "latency_ms": 799.75
     },
     {
       "id": "H11",
@@ -403,7 +403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 783.19
+      "latency_ms": 788.17
     },
     {
       "id": "H12",
@@ -436,7 +436,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 909.58
+      "latency_ms": 899.2
     },
     {
       "id": "H13",
@@ -469,7 +469,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 962.22
+      "latency_ms": 951.81
     },
     {
       "id": "H14",
@@ -503,7 +503,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 940.23
+      "latency_ms": 919.14
     },
     {
       "id": "H15",
@@ -537,7 +537,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 791.54
+      "latency_ms": 800.58
     },
     {
       "id": "H16",
@@ -574,7 +574,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 783.88
+      "latency_ms": 792.57
     },
     {
       "id": "H17",
@@ -608,7 +608,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 788.13
+      "latency_ms": 782.12
     },
     {
       "id": "H18",
@@ -641,7 +641,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 903.16
+      "latency_ms": 930.41
     },
     {
       "id": "H19",
@@ -674,7 +674,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 986.79
+      "latency_ms": 933.35
     },
     {
       "id": "H20",
@@ -707,7 +707,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 935.99
+      "latency_ms": 864.16
     },
     {
       "id": "H21",
@@ -740,7 +740,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1044.98
+      "latency_ms": 991.95
     },
     {
       "id": "H22",
@@ -773,7 +773,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 886.77
+      "latency_ms": 895.22
     },
     {
       "id": "H23",
@@ -806,7 +806,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 919.93
+      "latency_ms": 908.41
     },
     {
       "id": "H24",
@@ -839,7 +839,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 936.84
+      "latency_ms": 935.83
     },
     {
       "id": "H25",
@@ -872,7 +872,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1024.43
+      "latency_ms": 1024.53
     },
     {
       "id": "H26",
@@ -905,7 +905,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 925.34
+      "latency_ms": 910.33
     },
     {
       "id": "H27",
@@ -938,7 +938,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 934.53
+      "latency_ms": 938.36
     },
     {
       "id": "H28",
@@ -971,7 +971,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 981.5
+      "latency_ms": 989.47
     },
     {
       "id": "H29",
@@ -1004,7 +1004,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1000.34
+      "latency_ms": 994.05
     },
     {
       "id": "H30",
@@ -1037,7 +1037,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 921.33
+      "latency_ms": 918.16
     },
     {
       "id": "H31",
@@ -1070,7 +1070,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 917.86
+      "latency_ms": 918.05
     },
     {
       "id": "H32",
@@ -1103,7 +1103,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 953.11
+      "latency_ms": 946.32
     },
     {
       "id": "H33",
@@ -1136,7 +1136,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1043.29
+      "latency_ms": 1029.74
     },
     {
       "id": "H34",
@@ -1170,7 +1170,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 985.99
+      "latency_ms": 1043.6
     },
     {
       "id": "H35",
@@ -1204,7 +1204,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1045.12
+      "latency_ms": 966.94
     },
     {
       "id": "H36",
@@ -1238,7 +1238,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 975.18
+      "latency_ms": 960.61
     },
     {
       "id": "H37",
@@ -1271,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1061.88
+      "latency_ms": 1081.8
     },
     {
       "id": "H38",
@@ -1304,7 +1304,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 971.12
+      "latency_ms": 988.45
     },
     {
       "id": "H39",
@@ -1337,7 +1337,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1449.72
+      "latency_ms": 1451.36
     },
     {
       "id": "H40",
@@ -1370,7 +1370,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1534.91
+      "latency_ms": 1539.51
     },
     {
       "id": "H41",
@@ -1403,7 +1403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2221.29
+      "latency_ms": 2213.47
     },
     {
       "id": "H42",
@@ -1438,7 +1438,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 741.36
+      "latency_ms": 748.88
     },
     {
       "id": "H43",
@@ -1471,7 +1471,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1877.07
+      "latency_ms": 1912.1
     },
     {
       "id": "H44",
@@ -1505,7 +1505,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1799.87
+      "latency_ms": 1831.83
     },
     {
       "id": "H45",
@@ -1540,7 +1540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 679.26
+      "latency_ms": 659.61
     },
     {
       "id": "H46",
@@ -1573,7 +1573,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1951.96
+      "latency_ms": 1973.87
     },
     {
       "id": "H47",
@@ -1596,7 +1596,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 847.73
+      "latency_ms": 855.24
     },
     {
       "id": "H48",
@@ -1619,7 +1619,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 935.17
+      "latency_ms": 1041.22
     },
     {
       "id": "H49",
@@ -1629,7 +1629,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "Insufficient evidence to answer. Please name the metric, the period (for example Q3 2025) and any region or product.",
+      "answer": "I cannot answer that yet. Please name the metric, the period (for example Q3 2025) and any region or product.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1642,7 +1642,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 970.12
+      "latency_ms": 935.9
     },
     {
       "id": "H50",
@@ -1652,7 +1652,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "لا تتوفر أدلة كافية للإجابة. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.",
+      "answer": "لا يمكنني الإجابة بعد. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1665,7 +1665,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 851.5
+      "latency_ms": 826.9
     }
   ]
 }

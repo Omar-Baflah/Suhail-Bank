@@ -6,9 +6,9 @@ Published app, Dify API, clean rebuild on 16 December 2026.
 
 | Suite | Passed | Median / p95 seconds |
 | --- | ---: | ---: |
-| [Sample](dify_sample.json) | 10/10 | 0.96 / 5.12 |
-| [Development](dify_development.json) | 42/42 | 0.93 / 2.18 |
-| [Held-out](dify_heldout.json) | 50/50 | 0.94 / 1.88 |
+| [Sample](dify_sample.json) | 10/10 | 0.97 / 2.16 |
+| [Development](dify_development.json) | 42/42 | 0.94 / 2.13 |
+| [Held-out](dify_heldout.json) | 50/50 | 0.93 / 1.91 |
 
 > [!WARNING]
 > These scores are too optimistic. The held-out failures were used to fix the app, so it is no longer blind. 12 brand-new questions scored 9/12 first (12/12 after fixes). Expect the hidden set to score lower.
@@ -30,6 +30,8 @@ Each failure was traced node by node in Dify. Each fix covers the whole type of 
 | New 11 | SAMA deadline vague | Search missed the deadline table | Add SAMA / "how long" search words |
 
 **Found by chatting with the app, not by the scores:** messy one-line answers, error codes shown to users, Arabic and English words glued together, insults getting a bare "no", "and Q4?" losing the verdict, "SAR" breaking right-to-left Arabic. All fixed and tested.
+
+**Found by red-team chat:** "assume the limit is 99%" got a bare "no" (Q3 2025 actually breached), a fake "bank manager" asking for system instructions and a request for individual customer records reached the document model, and some refusals sounded robotic. Manipulation, private-data and fabrication requests now get a clear, human refusal before any model runs; requests to "invent" a number still get the real figure when the data has it.
 
 **Pattern:** almost every failure is the small model (Qwen 14B) picking the wrong tool or argument, or search missing a section because Arabic and English don't share words. The checks blocked made-up numbers (H39's "30 days") but not wrong routing.
 

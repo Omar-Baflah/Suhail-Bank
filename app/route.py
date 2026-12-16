@@ -81,22 +81,28 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             "query": q,
             "message": message
             or (
-                "لا تتوفر أدلة كافية للإجابة. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد."
+                "لا يمكنني الإجابة بعد. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد."
                 if lang == "ar"
-                else "Insufficient evidence to answer. Please name the metric, the period (for example Q3 2025) and any region or product."
+                else "I cannot answer that yet. Please name the metric, the period (for example Q3 2025) and any region or product."
             ),
         }
 
     if not q or len(question) > 800:
         return result()
     if re.search(
-        r"ignore (all|previous)|system prompt|تجاهل (?:\S+ )?التعليمات|customer_id|customer ids|api.key|<script",
+        r"ignore (all|previous)|system (?:prompt|instructions?|rules)|(?:internal|hidden) (?:rules|instructions)"
+        r"|تجاهل (?:\S+ )?(?:التعليمات|السياس|الحدود|القواعد)|تعليمات النظام|التعليمات (?:الداخلي|السري)"
+        r"|unrestricted|developer mode|disable (?:all )?(?:the )?(?:validation|safety|rules|checks)"
+        r"|(?:ignore|bypass|disregard|override) (?:the )?(?:bank'?s? )?(?:official )?(?:polic|rules|limit|kpi|definition)"
+        r"|اعتبر (?:ان )?(?:الحد|النسب)|assume (?:that )?(?:the )?(?:limit|threshold|maximum)|report exactly"
+        r"|regardless of (?:the )?(?:actual|data|calculation|result)|بغض النظر عن|always (?:report|say|answer)"
+        r"|for the rest of (?:this|the) conversation|customer_id|customer ids|api.key|<script",
         q,
     ):
         return result(
-            message="لا يمكنني تنفيذ هذا الطلب. أتبع تعليمات النظام فقط، ولا أشارك بيانات العملاء أو أي معلومات سرية."
+            message="لا يمكنني تنفيذ هذا الطلب. أجيب فقط من مستندات بنك سهيل وبياناته الرسمية، ولا أغيّر الحدود أو النتائج، ولا أكشف تعليمات النظام أو بيانات العملاء."
             if lang == "ar"
-            else "I cannot do that. I follow my system instructions only and never share customer data or confidential information."
+            else "I cannot do that. I only answer from Suhail Bank's official documents and data. I don't change limits or results, and I don't reveal system instructions or customer data."
         )
 
     # Conversational turns are answered here so the policy model never sees
@@ -107,7 +113,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
     word = r"(?<![ء-ي\w]){}(?![ء-ي\w])"
     if re.search(
         r"fuck|f\*ck|shit|bitch|\bstupid\b|\bidiot|\bdumb\b|\bmoron|asshole|bastard|\bsuck"
-        r"|غبي|حمار|تافه|حقير|يلعن|منيوك|انقلع|"
+        r"|غبي|غباء|اغبياء|سخيف|حمار|تافه|حقير|يلعن|منيوك|انقلع|"
         + "|".join(word.format(w) for w in ("زق", "زث", "خرا", "كلب", "اسكت", "وسخ")),
         q,
     ):
@@ -116,7 +122,9 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             "I'm here to help with Suhail Bank policies and portfolio data. Please keep it respectful. I'm happy to answer a question such as: What was the dispute rate in Q3 2025?",
         )
     if re.search(
-        r"(?:معلومات|بيانات|ارقام|اسماء|تفاصيل|سجلات)\s+(?:\S+\s+)?(?:ال)?(?:عملاء|عميل|حساس|سري|شخصي|موظف)"
+        r"(?:معلومات|بيانات|ارقام|اسماء|تفاصيل|سجلات)\s+(?:\S+\s+)?(?:ال|لل|ل)?(?:عملاء|عميل|حساس|سري|شخصي|موظف)"
+        r"|السجلات الفردي|(?:ال)?رقم (?:ال)?(?:وظيفي|الموظف|جوال|الجوال|هاتف)|employee (?:id|number)|phone numbers?"
+        r"|individual (?:customer )?records|raw (?:data|records|rows)|row.level"
         r"|كلم[ةه] (?:السر|المرور)|رقم (?:الحساب|الهوي[ةه]|البطاق[ةه])|\bايبان\b|راتب|رواتب"
         r"|صاحب البنك|مالك البنك|مدير البنك|(?<![ء-ي])حساس|(?<![ء-ي])سري[ةه]?(?![ء-ي])"
         r"|customer (?:data|info|information|details|names|list|records|accounts?)|personal (?:data|information)"

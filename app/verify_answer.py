@@ -7,9 +7,9 @@ import unicodedata as ud
 
 def main(context: str, draft: str, language: str) -> dict:
     fallback = {
-        "answer": "لا تتوفر معلومات كافية في المصادر."
+        "answer": "لا تتوفر هذه المعلومة في مستندات بنك سهيل أو بياناته، ولا أقدّم أرقاما أو إجابات مخمّنة."
         if language == "ar"
-        else "Insufficient evidence in the available sources to answer this."
+        else "I cannot answer this from Suhail Bank's documents or data, and I don't guess or invent figures."
     }
     try:
         obj = json.loads(

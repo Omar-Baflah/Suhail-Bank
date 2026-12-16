@@ -48,8 +48,8 @@
         "total": 1
       }
     },
-    "median_ms": 962.95,
-    "p95_ms": 5118.09
+    "median_ms": 973.7049999999999,
+    "p95_ms": 2157.73
   },
   "results": [
     {
@@ -84,7 +84,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 5118.09
+      "latency_ms": 2061.91
     },
     {
       "id": "R4",
@@ -120,7 +120,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1990.58
+      "latency_ms": 2032.4
     },
     {
       "id": "R5",
@@ -151,7 +151,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2083.46
+      "latency_ms": 2157.73
     },
     {
       "id": "T1",
@@ -181,7 +181,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1029.56
+      "latency_ms": 1047.19
     },
     {
       "id": "T4",
@@ -214,7 +214,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 939.1
+      "latency_ms": 950.11
     },
     {
       "id": "T6",
@@ -244,7 +244,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 931.46
+      "latency_ms": 961.79
     },
     {
       "id": "B2",
@@ -286,7 +286,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 690.55
+      "latency_ms": 715.81
     },
     {
       "id": "B6",
@@ -329,7 +329,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 780.62
+      "latency_ms": 765.58
     },
     {
       "id": "B8",
@@ -370,7 +370,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 986.8
+      "latency_ms": 985.62
     },
     {
       "id": "U2",
@@ -393,7 +393,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 781.16
+      "latency_ms": 809.83
     }
   ]
 }

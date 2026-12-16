@@ -9,7 +9,7 @@
 ![Dify](https://img.shields.io/badge/Dify-1.21.0_self--hosted-1C64F2)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB)
 ![Model](https://img.shields.io/badge/LLM-Qwen2.5_14B_(Ollama)-555)
-![Tests](https://img.shields.io/badge/tests-197_passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-199_passing-2EA44F)
 ![Eval](https://img.shields.io/badge/live_eval-102%2F102-2EA44F)
 
 [Architecture](#architecture) · [Getting started](#getting-started) · [Running in debug mode](#running-in-debug-mode) · [Evaluation](#evaluation) · [Design decisions](#design-decisions-and-trade-offs)
@@ -209,9 +209,9 @@ The script calls the published app through the [Dify chat API](https://docs.dify
 
 | Suite | Passed | Median / p95 latency |
 | --- | --- | --- |
-| Sample | 10/10 | 0.96 s / 5.12 s |
-| Development | 42/42 | 0.93 s / 2.18 s |
-| Held-out | 50/50 | 0.94 s / 1.88 s |
+| Sample | 10/10 | 0.97 s / 2.16 s |
+| Development | 42/42 | 0.94 s / 2.13 s |
+| Held-out | 50/50 | 0.93 s / 1.91 s |
 
 These results come from a clean rebuild (fresh Dify, KB and plugin install). The held-out set guided some fixes, so it is no longer fully blind: 12 new unseen questions scored 9/12 before fixes and 12/12 after. What failed, why, and what comes next is in [eval/failure_analysis.md](eval/failure_analysis.md).
 

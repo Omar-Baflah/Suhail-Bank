@@ -28,8 +28,8 @@
         "total": 3
       }
     },
-    "median_ms": 929.35,
-    "p95_ms": 2177.77
+    "median_ms": 943.8900000000001,
+    "p95_ms": 2134.94
   },
   "results": [
     {
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 904.41
+      "latency_ms": 907.99
     },
     {
       "id": "D02",
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 960.33
+      "latency_ms": 962.57
     },
     {
       "id": "D03",
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 910.82
+      "latency_ms": 932.81
     },
     {
       "id": "D04",
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 819.04
+      "latency_ms": 830.21
     },
     {
       "id": "D05",
@@ -201,7 +201,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 780.68
+      "latency_ms": 828.0
     },
     {
       "id": "D06",
@@ -235,7 +235,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 815.23
+      "latency_ms": 794.63
     },
     {
       "id": "D07",
@@ -268,7 +268,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 895.19
+      "latency_ms": 919.75
     },
     {
       "id": "D08",
@@ -301,7 +301,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 948.89
+      "latency_ms": 958.04
     },
     {
       "id": "D09",
@@ -335,7 +335,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 906.6
+      "latency_ms": 920.44
     },
     {
       "id": "D10",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 837.59
+      "latency_ms": 797.51
     },
     {
       "id": "D11",
@@ -406,7 +406,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 785.29
+      "latency_ms": 790.78
     },
     {
       "id": "D12",
@@ -439,7 +439,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 928.25
+      "latency_ms": 896.62
     },
     {
       "id": "D13",
@@ -472,7 +472,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 909.84
+      "latency_ms": 903.7
     },
     {
       "id": "D14",
@@ -506,7 +506,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 915.35
+      "latency_ms": 922.76
     },
     {
       "id": "D15",
@@ -540,7 +540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 799.59
+      "latency_ms": 801.23
     },
     {
       "id": "D16",
@@ -577,7 +577,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 785.14
+      "latency_ms": 782.91
     },
     {
       "id": "D17",
@@ -611,7 +611,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 799.54
+      "latency_ms": 821.56
     },
     {
       "id": "D18",
@@ -644,7 +644,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 918.02
+      "latency_ms": 888.86
     },
     {
       "id": "D19",
@@ -677,7 +677,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 930.0
+      "latency_ms": 946.32
     },
     {
       "id": "D20",
@@ -710,7 +710,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 940.35
+      "latency_ms": 972.18
     },
     {
       "id": "D21",
@@ -743,7 +743,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 917.27
+      "latency_ms": 981.07
     },
     {
       "id": "D22",
@@ -776,7 +776,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 906.81
+      "latency_ms": 917.35
     },
     {
       "id": "D23",
@@ -809,7 +809,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 937.88
+      "latency_ms": 956.63
     },
     {
       "id": "D24",
@@ -842,7 +842,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 960.5
+      "latency_ms": 948.26
     },
     {
       "id": "D25",
@@ -875,7 +875,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1008.06
+      "latency_ms": 1023.19
     },
     {
       "id": "D26",
@@ -908,7 +908,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1123.77
+      "latency_ms": 1106.71
     },
     {
       "id": "D27",
@@ -941,7 +941,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 928.7
+      "latency_ms": 941.46
     },
     {
       "id": "D28",
@@ -974,7 +974,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1040.19
+      "latency_ms": 1039.71
     },
     {
       "id": "D29",
@@ -1007,7 +1007,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 999.39
+      "latency_ms": 1000.01
     },
     {
       "id": "D30",
@@ -1040,7 +1040,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 975.05
+      "latency_ms": 961.2
     },
     {
       "id": "D31",
@@ -1073,7 +1073,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 935.73
+      "latency_ms": 931.34
     },
     {
       "id": "D32",
@@ -1106,7 +1106,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1529.13
+      "latency_ms": 1529.43
     },
     {
       "id": "D33",
@@ -1139,7 +1139,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2177.77
+      "latency_ms": 2134.94
     },
     {
       "id": "D34",
@@ -1172,7 +1172,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2248.22
+      "latency_ms": 2211.5
     },
     {
       "id": "D35",
@@ -1205,7 +1205,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1859.64
+      "latency_ms": 1879.49
     },
     {
       "id": "D36",
@@ -1238,7 +1238,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1896.96
+      "latency_ms": 1924.89
     },
     {
       "id": "D37",
@@ -1271,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1718.91
+      "latency_ms": 1728.47
     },
     {
       "id": "D38",
@@ -1305,7 +1305,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2626.65
+      "latency_ms": 2675.79
     },
     {
       "id": "D39",
@@ -1338,7 +1338,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1781.35
+      "latency_ms": 1734.31
     },
     {
       "id": "D40",
@@ -1361,7 +1361,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 948.56
+      "latency_ms": 958.49
     },
     {
       "id": "D41",
@@ -1384,7 +1384,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 884.33
+      "latency_ms": 858.51
     },
     {
       "id": "D42",
@@ -1394,7 +1394,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "لا تتوفر أدلة كافية للإجابة. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.",
+      "answer": "لا يمكنني الإجابة بعد. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1407,7 +1407,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 739.27
+      "latency_ms": 728.87
     }
   ]
 }

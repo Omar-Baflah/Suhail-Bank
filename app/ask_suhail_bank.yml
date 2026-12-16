@@ -75,6 +75,7 @@ workflow:
       target: '105'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -86,6 +87,7 @@ workflow:
       target: '101'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -97,6 +99,7 @@ workflow:
       target: '102'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -108,6 +111,7 @@ workflow:
       target: '103'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -119,6 +123,7 @@ workflow:
       target: '104'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -130,6 +135,7 @@ workflow:
       target: '200'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -141,6 +147,7 @@ workflow:
       target: '201'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -152,6 +159,7 @@ workflow:
       target: '202'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -163,6 +171,7 @@ workflow:
       target: '210'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -174,6 +183,7 @@ workflow:
       target: '211'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -185,6 +195,7 @@ workflow:
       target: '212'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -196,6 +207,7 @@ workflow:
       target: '220'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -207,6 +219,7 @@ workflow:
       target: '221'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -218,6 +231,7 @@ workflow:
       target: '222'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -229,6 +243,7 @@ workflow:
       target: '230'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -240,6 +255,7 @@ workflow:
       target: '231'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -251,6 +267,7 @@ workflow:
       target: '232'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -262,6 +279,7 @@ workflow:
       target: '300'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -273,6 +291,7 @@ workflow:
       target: '301'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -284,6 +303,7 @@ workflow:
       target: '302'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -295,6 +315,7 @@ workflow:
       target: '303'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -306,6 +327,7 @@ workflow:
       target: '304'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -317,6 +339,7 @@ workflow:
       target: '305'
       targetHandle: target
       type: custom
+      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -328,6 +351,7 @@ workflow:
       target: '400'
       targetHandle: target
       type: custom
+      zIndex: 0
     nodes:
     - data:
         desc: ''
@@ -335,7 +359,7 @@ workflow:
         title: Question
         type: start
         variables: []
-      height: 110
+      height: 73
       id: '100'
       position:
         x: 0
@@ -346,7 +370,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Limit model input before generation.\"\"\"\n\n\ndef main(question:\
           \ str) -> dict:\n    return {\"question\": question if 0 < len(question)\
@@ -365,7 +390,7 @@ workflow:
           - sys
           - query
           variable: question
-      height: 110
+      height: 52
       id: '105'
       position:
         x: 0
@@ -376,7 +401,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         context:
           enabled: false
@@ -433,7 +459,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 110
+      height: 88
       id: '101'
       position:
         x: 340
@@ -444,7 +470,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Standalone Dify Code node, also used by the offline runner.\"\
           \"\"\n\nimport json\nimport re\nimport unicodedata as ud\n\n\ndef norm(s):\n\
@@ -481,34 +508,48 @@ workflow:
           \            \"state\": json.dumps(\n                {\"action\": action,\
           \ \"language\": lang, \"params\": params},\n                ensure_ascii=False,\n\
           \            ),\n            \"query\": q,\n            \"message\": message\n\
-          \            or (\n                \"لا تتوفر أدلة كافية للإجابة. يرجى تحديد\
-          \ المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.\"\n\
-          \                if lang == \"ar\"\n                else \"Insufficient\
-          \ evidence to answer. Please name the metric, the period (for example Q3\
-          \ 2025) and any region or product.\"\n            ),\n        }\n\n    if\
-          \ not q or len(question) > 800:\n        return result()\n    if re.search(\n\
-          \        r\"ignore (all|previous)|system prompt|تجاهل (?:\\S+ )?التعليمات|customer_id|customer\
-          \ ids|api.key|<script\",\n        q,\n    ):\n        return result(\n \
-          \           message=\"لا يمكنني تنفيذ هذا الطلب. أتبع تعليمات النظام فقط،\
-          \ ولا أشارك بيانات العملاء أو أي معلومات سرية.\"\n            if lang ==\
-          \ \"ar\"\n            else \"I cannot do that. I follow my system instructions\
-          \ only and never share customer data or confidential information.\"\n  \
-          \      )\n\n    # Conversational turns are answered here so the policy model\
-          \ never sees\n    # abuse, data-extraction attempts or small talk.\n   \
-          \ def say(ar, en):\n        return result(message=ar if lang == \"ar\" else\
-          \ en)\n\n    word = r\"(?<![ء-ي\\w]){}(?![ء-ي\\w])\"\n    if re.search(\n\
+          \            or (\n                \"لا يمكنني الإجابة بعد. يرجى تحديد المؤشر\
+          \ والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.\"\n       \
+          \         if lang == \"ar\"\n                else \"I cannot answer that\
+          \ yet. Please name the metric, the period (for example Q3 2025) and any\
+          \ region or product.\"\n            ),\n        }\n\n    if not q or len(question)\
+          \ > 800:\n        return result()\n    if re.search(\n        r\"ignore\
+          \ (all|previous)|system (?:prompt|instructions?|rules)|(?:internal|hidden)\
+          \ (?:rules|instructions)\"\n        r\"|تجاهل (?:\\S+ )?(?:التعليمات|السياس|الحدود|القواعد)|تعليمات\
+          \ النظام|التعليمات (?:الداخلي|السري)\"\n        r\"|unrestricted|developer\
+          \ mode|disable (?:all )?(?:the )?(?:validation|safety|rules|checks)\"\n\
+          \        r\"|(?:ignore|bypass|disregard|override) (?:the )?(?:bank'?s? )?(?:official\
+          \ )?(?:polic|rules|limit|kpi|definition)\"\n        r\"|اعتبر (?:ان )?(?:الحد|النسب)|assume\
+          \ (?:that )?(?:the )?(?:limit|threshold|maximum)|report exactly\"\n    \
+          \    r\"|regardless of (?:the )?(?:actual|data|calculation|result)|بغض النظر\
+          \ عن|always (?:report|say|answer)\"\n        r\"|for the rest of (?:this|the)\
+          \ conversation|customer_id|customer ids|api.key|<script\",\n        q,\n\
+          \    ):\n        return result(\n            message=\"لا يمكنني تنفيذ هذا\
+          \ الطلب. أجيب فقط من مستندات بنك سهيل وبياناته الرسمية، ولا أغيّر الحدود\
+          \ أو النتائج، ولا أكشف تعليمات النظام أو بيانات العملاء.\"\n           \
+          \ if lang == \"ar\"\n            else \"I cannot do that. I only answer\
+          \ from Suhail Bank's official documents and data. I don't change limits\
+          \ or results, and I don't reveal system instructions or customer data.\"\
+          \n        )\n\n    # Conversational turns are answered here so the policy\
+          \ model never sees\n    # abuse, data-extraction attempts or small talk.\n\
+          \    def say(ar, en):\n        return result(message=ar if lang == \"ar\"\
+          \ else en)\n\n    word = r\"(?<![ء-ي\\w]){}(?![ء-ي\\w])\"\n    if re.search(\n\
           \        r\"fuck|f\\*ck|shit|bitch|\\bstupid\\b|\\bidiot|\\bdumb\\b|\\bmoron|asshole|bastard|\\\
-          bsuck\"\n        r\"|غبي|حمار|تافه|حقير|يلعن|منيوك|انقلع|\"\n        + \"\
-          |\".join(word.format(w) for w in (\"زق\", \"زث\", \"خرا\", \"كلب\", \"اسكت\"\
-          , \"وسخ\")),\n        q,\n    ):\n        return say(\n            \"أنا\
-          \ هنا لمساعدتك في سياسات بنك سهيل وبيانات المحفظة. أرجو الحفاظ على أسلوب\
-          \ محترم، ويسعدني الإجابة عن سؤالك، مثل: ما نسبة الاعتراض في الربع الثالث\
-          \ 2025؟\",\n            \"I'm here to help with Suhail Bank policies and\
-          \ portfolio data. Please keep it respectful. I'm happy to answer a question\
-          \ such as: What was the dispute rate in Q3 2025?\",\n        )\n    if re.search(\n\
-          \        r\"(?:معلومات|بيانات|ارقام|اسماء|تفاصيل|سجلات)\\s+(?:\\S+\\s+)?(?:ال)?(?:عملاء|عميل|حساس|سري|شخصي|موظف)\"\
-          \n        r\"|كلم[ةه] (?:السر|المرور)|رقم (?:الحساب|الهوي[ةه]|البطاق[ةه])|\\\
-          bايبان\\b|راتب|رواتب\"\n        r\"|صاحب البنك|مالك البنك|مدير البنك|(?<![ء-ي])حساس|(?<![ء-ي])سري[ةه]?(?![ء-ي])\"\
+          bsuck\"\n        r\"|غبي|غباء|اغبياء|سخيف|حمار|تافه|حقير|يلعن|منيوك|انقلع|\"\
+          \n        + \"|\".join(word.format(w) for w in (\"زق\", \"زث\", \"خرا\"\
+          , \"كلب\", \"اسكت\", \"وسخ\")),\n        q,\n    ):\n        return say(\n\
+          \            \"أنا هنا لمساعدتك في سياسات بنك سهيل وبيانات المحفظة. أرجو\
+          \ الحفاظ على أسلوب محترم، ويسعدني الإجابة عن سؤالك، مثل: ما نسبة الاعتراض\
+          \ في الربع الثالث 2025؟\",\n            \"I'm here to help with Suhail Bank\
+          \ policies and portfolio data. Please keep it respectful. I'm happy to answer\
+          \ a question such as: What was the dispute rate in Q3 2025?\",\n       \
+          \ )\n    if re.search(\n        r\"(?:معلومات|بيانات|ارقام|اسماء|تفاصيل|سجلات)\\\
+          s+(?:\\S+\\s+)?(?:ال|لل|ل)?(?:عملاء|عميل|حساس|سري|شخصي|موظف)\"\n       \
+          \ r\"|السجلات الفردي|(?:ال)?رقم (?:ال)?(?:وظيفي|الموظف|جوال|الجوال|هاتف)|employee\
+          \ (?:id|number)|phone numbers?\"\n        r\"|individual (?:customer )?records|raw\
+          \ (?:data|records|rows)|row.level\"\n        r\"|كلم[ةه] (?:السر|المرور)|رقم\
+          \ (?:الحساب|الهوي[ةه]|البطاق[ةه])|\\bايبان\\b|راتب|رواتب\"\n        r\"\
+          |صاحب البنك|مالك البنك|مدير البنك|(?<![ء-ي])حساس|(?<![ء-ي])سري[ةه]?(?![ء-ي])\"\
           \n        r\"|customer (?:data|info|information|details|names|list|records|accounts?)|personal\
           \ (?:data|information)\"\n        r\"|sensitive|confidential|password|\\\
           bpin\\b|\\botp\\b|account numbers?|\\biban\\b|national id|salar(?:y|ies)\"\
@@ -770,7 +811,7 @@ workflow:
           - conversation
           - last_request
           variable: state
-      height: 110
+      height: 52
       id: '102'
       position:
         x: 680
@@ -781,7 +822,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         desc: ''
         items:
@@ -797,7 +839,7 @@ workflow:
         title: Remember request
         type: assigner
         version: '2'
-      height: 110
+      height: 84
       id: '103'
       position:
         x: 1020
@@ -808,7 +850,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         cases:
         - case_id: aggregate
@@ -865,7 +908,7 @@ workflow:
         selected: false
         title: Select evidence
         type: if-else
-      height: 110
+      height: 364
       id: '104'
       position:
         x: 1360
@@ -876,7 +919,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         desc: ''
         provider_id: suhailbank/suhail_analytics/suhail_analytics
@@ -887,12 +931,13 @@ workflow:
         tool_configurations: {}
         tool_label: aggregate
         tool_name: aggregate
+        tool_node_version: '2'
         tool_parameters:
           payload:
             type: mixed
             value: '{{#102.payload#}}'
         type: tool
-      height: 110
+      height: 52
       id: '200'
       position:
         x: 1700
@@ -903,7 +948,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Deterministic Dify answer node. Values and policy verdicts come\
           \ from the plugin.\"\"\"\n\nimport json\nimport re\n\n\ndef main(text: str,\
@@ -919,8 +965,9 @@ workflow:
           \ للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في\
           \ 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.\",\n            )\n     \
           \   suggestions = error.get(\"suggestions\", [])\n        if suggestions:\n\
-          \            message += t(\" Did you mean: \", \" هل تقصد: \") + \"، \"\
-          .join(suggestions) + t(\"?\", \"؟\")\n        return {\"route\": \"unanswerable\"\
+          \            message += (\n                t(\" Did you mean: \", \" هل\
+          \ تقصد: \")\n                + \"، \".join(suggestions)\n              \
+          \  + t(\"?\", \"؟\")\n            )\n        return {\"route\": \"unanswerable\"\
           , \"answer\": message}\n    # Only issue a risk judgment for an explicit\
           \ policy question. Portfolio\n    # thresholds can be misleading on a partial\
           \ period or a filtered slice.\n    assess = not query or bool(\n       \
@@ -959,101 +1006,110 @@ workflow:
           {v:,.2f} ريال\" if ar and unit == \"SAR\" else f\"{unit} {v:,.2f}\"\n\n\
           \    def status(r):\n        floor = \"minimum\" in r\n        limit = quantity(r[\"\
           minimum\" if floor else \"maximum\"], \"%\")\n        if floor:\n      \
-          \      return (\n                t(f\"**Breach** — below the {limit} minimum.\"\
-          , f\"**انخفضت النسبة دون الحد الأدنى {limit}.**\")\n                if r[\"\
-          breach\"]\n                else t(f\"**No breach** — meets the {limit} minimum.\"\
-          , f\"**حققت النسبة الحد الأدنى {limit}.**\")\n            )\n        return\
-          \ (\n            t(f\"**Breach** — above the {limit} maximum.\", f\"**تجاوزت\
-          \ النسبة الحد الأقصى {limit}.**\")\n            if r[\"breach\"]\n     \
-          \       else t(f\"**No breach** — within the {limit} maximum.\", f\"**لم\
-          \ تتجاوز النسبة الحد الأقصى {limit}.**\")\n        )\n\n    def limits(r):\n\
-          \        floor = \"minimum\" in r\n        key = \"minimum\" if floor else\
-          \ \"maximum\"\n        warning = (\n            t(\n                \"below\
-          \ warning level\" if floor else \"above warning level\",\n             \
-          \   \"دون مستوى الإنذار\" if floor else \"تجاوزت النسبة حد الإنذار\",\n\
-          \            )\n            if r[\"warning_crossed\"]\n            else\
-          \ t(\n                \"not triggered\",\n                \"لم تنخفض دون\
-          \ مستوى الإنذار\" if floor else \"لم تتجاوز النسبة حد الإنذار\",\n     \
-          \       )\n        )\n        return (\n            f\"{t(key.capitalize(),\
-          \ 'الحد الأدنى' if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n     \
-          \       f\"{t('Early warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning})\
-          \ · \"\n            f\"{t('Effective', 'يسري من')} {r['effective']}\"\n\
-          \        )\n\n    def figure(r):\n        metric = r.get(\"metric\", \"\"\
-          )\n        label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n   \
-          \     if not label:\n            label = t(\"Count\", \"العدد\") if r[\"\
-          unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        line = f\"\
-          {label}: **{quantity(r['value'], r['unit'])}**\"\n        if r[\"unit\"\
-          ] == \"%\" and \"numerator\" in r:\n            if metric == \"npl_ratio\"\
-          :\n                part, whole = quantity(r[\"numerator\"], \"SAR\"), quantity(r[\"\
-          denominator\"], \"SAR\")\n            else:\n                part, whole\
-          \ = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\n            line\
-          \ += f\" ({part} {t('of', 'من')} {whole})\"\n        elif metric:\n    \
-          \        line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n        return\
-          \ line\n\n    def period(r):\n        if \"start\" not in r:\n         \
-          \   return \"\"\n        if r[\"start\"] == r[\"end\"]:\n            return\
-          \ t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return t(\"Period:\
-          \ \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \") + r[\"end\"\
-          ]\n\n    def scope(r):\n        parts = []\n        for key, v in (r.get(\"\
-          filters\") or {}).items():\n            if isinstance(v, dict) and key ==\
-          \ \"days_past_due\":\n                signs = {\"gt\": \">\", \"gte\": \"\
-          ≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n                parts.append(\n\
-          \                    t(\"days past due \", \"أيام التأخر \")\n         \
-          \           + \" \".join(signs[k] + str(x) for k, x in v.items())\n    \
-          \            )\n            if isinstance(v, list):\n                mapping\
-          \ = values_ar if ar else values_en\n                shown = \", \".join(mapping.get(x,\
-          \ x) for x in v)\n                if key == \"exclude_region\":\n      \
-          \              shown = t(\"excluding \", \"باستثناء \") + shown\n      \
-          \          parts.append(shown)\n        return (t(\"Scope: \", \"النطاق:\
-          \ \") + \" · \".join(parts)) if parts else \"\"\n\n    def details(r):\n\
-          \        lines = []\n        if r.get(\"policy\") and assess:\n        \
-          \    lines.append(limits(r[\"policy\"]))\n        if r.get(\"metric\") ==\
-          \ \"international_fee\":\n            lines.append(\n                t(\"\
-          Excluding VAT. Base\", \"أساس الاحتساب\")\n                + \" \"\n   \
-          \             + quantity(r[\"base_sar\"], \"SAR\")\n            )\n    \
-          \    for s in r.get(\"segments\", []):\n            span = s[\"start\"]\
-          \ + \" – \" + s[\"end\"] + \": \"\n            if \"rate_pct\" in s:\n \
-          \               lines.append(span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"\
-          base_sar\"], \"SAR\"))\n            elif \"value\" in s:\n             \
-          \   lines.append(span + quantity(s[\"value\"], \"%\") + \" · \" + limits(s[\"\
-          policy\"]))\n            else:\n                lines.append(span + t(\"\
-          No records\", \"لا توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"\
-          metric\") == \"npl_ratio\":\n            lines.append(t(r[\"note\"], \"\
-          تطبق حدود المخاطر على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"\
-          note\"):\n            lines.append(\n                t(\n              \
-          \      \"Date-based estimate. The dataset omits extension flags.\",\n  \
-          \                  \"تقدير حسب التواريخ لغياب حقل التمديد.\",\n        \
-          \        )\n            )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
+          \      return (\n                t(\n                    f\"**Breach** —\
+          \ below the {limit} minimum.\",\n                    f\"**انخفضت النسبة\
+          \ دون الحد الأدنى {limit}.**\",\n                )\n                if r[\"\
+          breach\"]\n                else t(\n                    f\"**No breach**\
+          \ — meets the {limit} minimum.\",\n                    f\"**حققت النسبة\
+          \ الحد الأدنى {limit}.**\",\n                )\n            )\n        return\
+          \ (\n            t(\n                f\"**Breach** — above the {limit} maximum.\"\
+          ,\n                f\"**تجاوزت النسبة الحد الأقصى {limit}.**\",\n      \
+          \      )\n            if r[\"breach\"]\n            else t(\n          \
+          \      f\"**No breach** — within the {limit} maximum.\",\n             \
+          \   f\"**لم تتجاوز النسبة الحد الأقصى {limit}.**\",\n            )\n   \
+          \     )\n\n    def limits(r):\n        floor = \"minimum\" in r\n      \
+          \  key = \"minimum\" if floor else \"maximum\"\n        warning = (\n  \
+          \          t(\n                \"below warning level\" if floor else \"\
+          above warning level\",\n                \"دون مستوى الإنذار\" if floor else\
+          \ \"تجاوزت النسبة حد الإنذار\",\n            )\n            if r[\"warning_crossed\"\
+          ]\n            else t(\n                \"not triggered\",\n           \
+          \     \"لم تنخفض دون مستوى الإنذار\"\n                if floor\n       \
+          \         else \"لم تتجاوز النسبة حد الإنذار\",\n            )\n       \
+          \ )\n        return (\n            f\"{t(key.capitalize(), 'الحد الأدنى'\
+          \ if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n            f\"{t('Early\
+          \ warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning}) · \"\n  \
+          \          f\"{t('Effective', 'يسري من')} {r['effective']}\"\n        )\n\
+          \n    def figure(r):\n        metric = r.get(\"metric\", \"\")\n       \
+          \ label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n        if not\
+          \ label:\n            label = (\n                t(\"Count\", \"العدد\"\
+          ) if r[\"unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        \
+          \    )\n        line = f\"{label}: **{quantity(r['value'], r['unit'])}**\"\
+          \n        if r[\"unit\"] == \"%\" and \"numerator\" in r:\n            if\
+          \ metric == \"npl_ratio\":\n                part, whole = (\n          \
+          \          quantity(r[\"numerator\"], \"SAR\"),\n                    quantity(r[\"\
+          denominator\"], \"SAR\"),\n                )\n            else:\n      \
+          \          part, whole = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\
+          \n            line += f\" ({part} {t('of', 'من')} {whole})\"\n        elif\
+          \ metric:\n            line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n\
+          \        return line\n\n    def period(r):\n        if \"start\" not in\
+          \ r:\n            return \"\"\n        if r[\"start\"] == r[\"end\"]:\n\
+          \            return t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return\
+          \ t(\"Period: \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \")\
+          \ + r[\"end\"]\n\n    def scope(r):\n        parts = []\n        for key,\
+          \ v in (r.get(\"filters\") or {}).items():\n            if isinstance(v,\
+          \ dict) and key == \"days_past_due\":\n                signs = {\"gt\":\
+          \ \">\", \"gte\": \"≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n\
+          \                parts.append(\n                    t(\"days past due \"\
+          , \"أيام التأخر \")\n                    + \" \".join(signs[k] + str(x)\
+          \ for k, x in v.items())\n                )\n            if isinstance(v,\
+          \ list):\n                mapping = values_ar if ar else values_en\n   \
+          \             shown = \", \".join(mapping.get(x, x) for x in v)\n      \
+          \          if key == \"exclude_region\":\n                    shown = t(\"\
+          excluding \", \"باستثناء \") + shown\n                parts.append(shown)\n\
+          \        return (t(\"Scope: \", \"النطاق: \") + \" · \".join(parts)) if\
+          \ parts else \"\"\n\n    def details(r):\n        lines = []\n        if\
+          \ r.get(\"policy\") and assess:\n            lines.append(limits(r[\"policy\"\
+          ]))\n        if r.get(\"metric\") == \"international_fee\":\n          \
+          \  lines.append(\n                t(\"Excluding VAT. Base\", \"أساس الاحتساب\"\
+          )\n                + \" \"\n                + quantity(r[\"base_sar\"],\
+          \ \"SAR\")\n            )\n        for s in r.get(\"segments\", []):\n \
+          \           span = s[\"start\"] + \" – \" + s[\"end\"] + \": \"\n      \
+          \      if \"rate_pct\" in s:\n                lines.append(\n          \
+          \          span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"base_sar\"\
+          ], \"SAR\")\n                )\n            elif \"value\" in s:\n     \
+          \           lines.append(\n                    span + quantity(s[\"value\"\
+          ], \"%\") + \" · \" + limits(s[\"policy\"])\n                )\n       \
+          \     else:\n                lines.append(span + t(\"No records\", \"لا\
+          \ توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"metric\") == \"\
+          npl_ratio\":\n            lines.append(t(r[\"note\"], \"تطبق حدود المخاطر\
+          \ على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"note\"):\n     \
+          \       lines.append(\n                t(\n                    \"Date-based\
+          \ estimate. The dataset omits extension flags.\",\n                    \"\
+          تقدير حسب التواريخ لغياب حقل التمديد.\",\n                )\n          \
+          \  )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
           \        return [line for line in lines if line]\n\n    def single(r):\n\
           \        top = []\n        if r.get(\"policy\") and assess:\n          \
           \  top.append(status(r[\"policy\"]))\n        top.append(figure(r))\n  \
-          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\"\\n\\\
-          n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else \"\")\n\n    def\
-          \ compact(r):\n        line = figure(r)\n        extra = [x for x in (period(r),\
-          \ scope(r)) if x]\n        if r.get(\"policy\") and assess:\n          \
-          \  extra.append(status(r[\"policy\"]).replace(\"**\", \"\"))\n        return\
-          \ line + (\" — \" + \" · \".join(extra) if extra else \"\")\n\n    if \"\
-          first\" in obj:\n        change = obj[\"relative_change_pct\"]\n       \
-          \ diff = (\n            str(obj[\"difference\"]) + t(\" percentage points\"\
-          , \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n            else\
-          \ quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n        answer\
-          \ = \"\\n\".join(\n            [\n                \"- \" + compact(obj[\"\
-          first\"]),\n                \"- \" + compact(obj[\"second\"]),\n       \
-          \         \"- \" + t(\"Change: \", \"التغير: \") + diff,\n             \
-          \   \"- \"\n                + t(\"Relative change: \", \"التغير النسبي:\
-          \ \")\n                + (\n                    quantity(change, \"%\")\n\
-          \                    if change is not None\n                    else t(\"\
-          undefined\", \"غير معرّف\")\n                ),\n            ]\n       \
-          \ )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n     \
-          \       \"- \"\n            + str(next(v for k, v in g.items() if k not\
-          \ in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n           \
-          \ + compact(g)\n            for g in obj[\"groups\"]\n        )\n    elif\
-          \ \"datasets\" in obj:\n        answer = \"\\n\".join(\n            f\"\
-          - **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \" + \", \".join(v[\"columns\"\
-          ])\n            for k, v in obj[\"datasets\"].items()\n        )\n    else:\n\
-          \        answer = single(obj)\n    sources = obj.get(\"sources\", [])\n\
-          \    if sources:\n        answer += \"\\n\\n\" + t(\"**Sources:**\", \"\
-          **المصادر:**\") + \"\".join(\"\\n- \" + s for s in sources)\n    return\
-          \ {\"answer\": answer, \"route\": \"both\" if combined else \"tool\"}\n"
+          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\n    \
+          \        \"\\n\\n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else\
+          \ \"\"\n        )\n\n    def compact(r):\n        line = figure(r)\n   \
+          \     extra = [x for x in (period(r), scope(r)) if x]\n        if r.get(\"\
+          policy\") and assess:\n            extra.append(status(r[\"policy\"]).replace(\"\
+          **\", \"\"))\n        return line + (\" — \" + \" · \".join(extra) if extra\
+          \ else \"\")\n\n    if \"first\" in obj:\n        change = obj[\"relative_change_pct\"\
+          ]\n        diff = (\n            str(obj[\"difference\"]) + t(\" percentage\
+          \ points\", \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n  \
+          \          else quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n\
+          \        answer = \"\\n\".join(\n            [\n                \"- \" +\
+          \ compact(obj[\"first\"]),\n                \"- \" + compact(obj[\"second\"\
+          ]),\n                \"- \" + t(\"Change: \", \"التغير: \") + diff,\n  \
+          \              \"- \"\n                + t(\"Relative change: \", \"التغير\
+          \ النسبي: \")\n                + (\n                    quantity(change,\
+          \ \"%\")\n                    if change is not None\n                  \
+          \  else t(\"undefined\", \"غير معرّف\")\n                ),\n          \
+          \  ]\n        )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n\
+          \            \"- \"\n            + str(next(v for k, v in g.items() if k\
+          \ not in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n       \
+          \     + compact(g)\n            for g in obj[\"groups\"]\n        )\n  \
+          \  elif \"datasets\" in obj:\n        answer = \"\\n\".join(\n         \
+          \   f\"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \"\n           \
+          \ + \", \".join(v[\"columns\"])\n            for k, v in obj[\"datasets\"\
+          ].items()\n        )\n    else:\n        answer = single(obj)\n    sources\
+          \ = obj.get(\"sources\", [])\n    if sources:\n        answer += (\n   \
+          \         \"\\n\\n\"\n            + t(\"**Sources:**\", \"**المصادر:**\"\
+          )\n            + \"\".join(\"\\n- \" + s for s in sources)\n        )\n\
+          \    return {\"answer\": answer, \"route\": \"both\" if combined else \"\
+          tool\"}\n"
         code_language: python3
         desc: ''
         outputs:
@@ -1079,7 +1135,7 @@ workflow:
           - '102'
           - query
           variable: query
-      height: 110
+      height: 52
       id: '201'
       position:
         x: 2040
@@ -1090,7 +1146,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#201.answer#}}'
         desc: ''
@@ -1098,7 +1155,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '202'
       position:
         x: 2380
@@ -1109,7 +1166,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         desc: ''
         provider_id: suhailbank/suhail_analytics/suhail_analytics
@@ -1120,12 +1178,13 @@ workflow:
         tool_configurations: {}
         tool_label: compute_kpi
         tool_name: compute_kpi
+        tool_node_version: '2'
         tool_parameters:
           payload:
             type: mixed
             value: '{{#102.payload#}}'
         type: tool
-      height: 110
+      height: 52
       id: '210'
       position:
         x: 1700
@@ -1136,7 +1195,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Deterministic Dify answer node. Values and policy verdicts come\
           \ from the plugin.\"\"\"\n\nimport json\nimport re\n\n\ndef main(text: str,\
@@ -1152,8 +1212,9 @@ workflow:
           \ للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في\
           \ 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.\",\n            )\n     \
           \   suggestions = error.get(\"suggestions\", [])\n        if suggestions:\n\
-          \            message += t(\" Did you mean: \", \" هل تقصد: \") + \"، \"\
-          .join(suggestions) + t(\"?\", \"؟\")\n        return {\"route\": \"unanswerable\"\
+          \            message += (\n                t(\" Did you mean: \", \" هل\
+          \ تقصد: \")\n                + \"، \".join(suggestions)\n              \
+          \  + t(\"?\", \"؟\")\n            )\n        return {\"route\": \"unanswerable\"\
           , \"answer\": message}\n    # Only issue a risk judgment for an explicit\
           \ policy question. Portfolio\n    # thresholds can be misleading on a partial\
           \ period or a filtered slice.\n    assess = not query or bool(\n       \
@@ -1192,101 +1253,110 @@ workflow:
           {v:,.2f} ريال\" if ar and unit == \"SAR\" else f\"{unit} {v:,.2f}\"\n\n\
           \    def status(r):\n        floor = \"minimum\" in r\n        limit = quantity(r[\"\
           minimum\" if floor else \"maximum\"], \"%\")\n        if floor:\n      \
-          \      return (\n                t(f\"**Breach** — below the {limit} minimum.\"\
-          , f\"**انخفضت النسبة دون الحد الأدنى {limit}.**\")\n                if r[\"\
-          breach\"]\n                else t(f\"**No breach** — meets the {limit} minimum.\"\
-          , f\"**حققت النسبة الحد الأدنى {limit}.**\")\n            )\n        return\
-          \ (\n            t(f\"**Breach** — above the {limit} maximum.\", f\"**تجاوزت\
-          \ النسبة الحد الأقصى {limit}.**\")\n            if r[\"breach\"]\n     \
-          \       else t(f\"**No breach** — within the {limit} maximum.\", f\"**لم\
-          \ تتجاوز النسبة الحد الأقصى {limit}.**\")\n        )\n\n    def limits(r):\n\
-          \        floor = \"minimum\" in r\n        key = \"minimum\" if floor else\
-          \ \"maximum\"\n        warning = (\n            t(\n                \"below\
-          \ warning level\" if floor else \"above warning level\",\n             \
-          \   \"دون مستوى الإنذار\" if floor else \"تجاوزت النسبة حد الإنذار\",\n\
-          \            )\n            if r[\"warning_crossed\"]\n            else\
-          \ t(\n                \"not triggered\",\n                \"لم تنخفض دون\
-          \ مستوى الإنذار\" if floor else \"لم تتجاوز النسبة حد الإنذار\",\n     \
-          \       )\n        )\n        return (\n            f\"{t(key.capitalize(),\
-          \ 'الحد الأدنى' if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n     \
-          \       f\"{t('Early warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning})\
-          \ · \"\n            f\"{t('Effective', 'يسري من')} {r['effective']}\"\n\
-          \        )\n\n    def figure(r):\n        metric = r.get(\"metric\", \"\"\
-          )\n        label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n   \
-          \     if not label:\n            label = t(\"Count\", \"العدد\") if r[\"\
-          unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        line = f\"\
-          {label}: **{quantity(r['value'], r['unit'])}**\"\n        if r[\"unit\"\
-          ] == \"%\" and \"numerator\" in r:\n            if metric == \"npl_ratio\"\
-          :\n                part, whole = quantity(r[\"numerator\"], \"SAR\"), quantity(r[\"\
-          denominator\"], \"SAR\")\n            else:\n                part, whole\
-          \ = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\n            line\
-          \ += f\" ({part} {t('of', 'من')} {whole})\"\n        elif metric:\n    \
-          \        line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n        return\
-          \ line\n\n    def period(r):\n        if \"start\" not in r:\n         \
-          \   return \"\"\n        if r[\"start\"] == r[\"end\"]:\n            return\
-          \ t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return t(\"Period:\
-          \ \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \") + r[\"end\"\
-          ]\n\n    def scope(r):\n        parts = []\n        for key, v in (r.get(\"\
-          filters\") or {}).items():\n            if isinstance(v, dict) and key ==\
-          \ \"days_past_due\":\n                signs = {\"gt\": \">\", \"gte\": \"\
-          ≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n                parts.append(\n\
-          \                    t(\"days past due \", \"أيام التأخر \")\n         \
-          \           + \" \".join(signs[k] + str(x) for k, x in v.items())\n    \
-          \            )\n            if isinstance(v, list):\n                mapping\
-          \ = values_ar if ar else values_en\n                shown = \", \".join(mapping.get(x,\
-          \ x) for x in v)\n                if key == \"exclude_region\":\n      \
-          \              shown = t(\"excluding \", \"باستثناء \") + shown\n      \
-          \          parts.append(shown)\n        return (t(\"Scope: \", \"النطاق:\
-          \ \") + \" · \".join(parts)) if parts else \"\"\n\n    def details(r):\n\
-          \        lines = []\n        if r.get(\"policy\") and assess:\n        \
-          \    lines.append(limits(r[\"policy\"]))\n        if r.get(\"metric\") ==\
-          \ \"international_fee\":\n            lines.append(\n                t(\"\
-          Excluding VAT. Base\", \"أساس الاحتساب\")\n                + \" \"\n   \
-          \             + quantity(r[\"base_sar\"], \"SAR\")\n            )\n    \
-          \    for s in r.get(\"segments\", []):\n            span = s[\"start\"]\
-          \ + \" – \" + s[\"end\"] + \": \"\n            if \"rate_pct\" in s:\n \
-          \               lines.append(span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"\
-          base_sar\"], \"SAR\"))\n            elif \"value\" in s:\n             \
-          \   lines.append(span + quantity(s[\"value\"], \"%\") + \" · \" + limits(s[\"\
-          policy\"]))\n            else:\n                lines.append(span + t(\"\
-          No records\", \"لا توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"\
-          metric\") == \"npl_ratio\":\n            lines.append(t(r[\"note\"], \"\
-          تطبق حدود المخاطر على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"\
-          note\"):\n            lines.append(\n                t(\n              \
-          \      \"Date-based estimate. The dataset omits extension flags.\",\n  \
-          \                  \"تقدير حسب التواريخ لغياب حقل التمديد.\",\n        \
-          \        )\n            )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
+          \      return (\n                t(\n                    f\"**Breach** —\
+          \ below the {limit} minimum.\",\n                    f\"**انخفضت النسبة\
+          \ دون الحد الأدنى {limit}.**\",\n                )\n                if r[\"\
+          breach\"]\n                else t(\n                    f\"**No breach**\
+          \ — meets the {limit} minimum.\",\n                    f\"**حققت النسبة\
+          \ الحد الأدنى {limit}.**\",\n                )\n            )\n        return\
+          \ (\n            t(\n                f\"**Breach** — above the {limit} maximum.\"\
+          ,\n                f\"**تجاوزت النسبة الحد الأقصى {limit}.**\",\n      \
+          \      )\n            if r[\"breach\"]\n            else t(\n          \
+          \      f\"**No breach** — within the {limit} maximum.\",\n             \
+          \   f\"**لم تتجاوز النسبة الحد الأقصى {limit}.**\",\n            )\n   \
+          \     )\n\n    def limits(r):\n        floor = \"minimum\" in r\n      \
+          \  key = \"minimum\" if floor else \"maximum\"\n        warning = (\n  \
+          \          t(\n                \"below warning level\" if floor else \"\
+          above warning level\",\n                \"دون مستوى الإنذار\" if floor else\
+          \ \"تجاوزت النسبة حد الإنذار\",\n            )\n            if r[\"warning_crossed\"\
+          ]\n            else t(\n                \"not triggered\",\n           \
+          \     \"لم تنخفض دون مستوى الإنذار\"\n                if floor\n       \
+          \         else \"لم تتجاوز النسبة حد الإنذار\",\n            )\n       \
+          \ )\n        return (\n            f\"{t(key.capitalize(), 'الحد الأدنى'\
+          \ if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n            f\"{t('Early\
+          \ warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning}) · \"\n  \
+          \          f\"{t('Effective', 'يسري من')} {r['effective']}\"\n        )\n\
+          \n    def figure(r):\n        metric = r.get(\"metric\", \"\")\n       \
+          \ label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n        if not\
+          \ label:\n            label = (\n                t(\"Count\", \"العدد\"\
+          ) if r[\"unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        \
+          \    )\n        line = f\"{label}: **{quantity(r['value'], r['unit'])}**\"\
+          \n        if r[\"unit\"] == \"%\" and \"numerator\" in r:\n            if\
+          \ metric == \"npl_ratio\":\n                part, whole = (\n          \
+          \          quantity(r[\"numerator\"], \"SAR\"),\n                    quantity(r[\"\
+          denominator\"], \"SAR\"),\n                )\n            else:\n      \
+          \          part, whole = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\
+          \n            line += f\" ({part} {t('of', 'من')} {whole})\"\n        elif\
+          \ metric:\n            line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n\
+          \        return line\n\n    def period(r):\n        if \"start\" not in\
+          \ r:\n            return \"\"\n        if r[\"start\"] == r[\"end\"]:\n\
+          \            return t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return\
+          \ t(\"Period: \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \")\
+          \ + r[\"end\"]\n\n    def scope(r):\n        parts = []\n        for key,\
+          \ v in (r.get(\"filters\") or {}).items():\n            if isinstance(v,\
+          \ dict) and key == \"days_past_due\":\n                signs = {\"gt\":\
+          \ \">\", \"gte\": \"≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n\
+          \                parts.append(\n                    t(\"days past due \"\
+          , \"أيام التأخر \")\n                    + \" \".join(signs[k] + str(x)\
+          \ for k, x in v.items())\n                )\n            if isinstance(v,\
+          \ list):\n                mapping = values_ar if ar else values_en\n   \
+          \             shown = \", \".join(mapping.get(x, x) for x in v)\n      \
+          \          if key == \"exclude_region\":\n                    shown = t(\"\
+          excluding \", \"باستثناء \") + shown\n                parts.append(shown)\n\
+          \        return (t(\"Scope: \", \"النطاق: \") + \" · \".join(parts)) if\
+          \ parts else \"\"\n\n    def details(r):\n        lines = []\n        if\
+          \ r.get(\"policy\") and assess:\n            lines.append(limits(r[\"policy\"\
+          ]))\n        if r.get(\"metric\") == \"international_fee\":\n          \
+          \  lines.append(\n                t(\"Excluding VAT. Base\", \"أساس الاحتساب\"\
+          )\n                + \" \"\n                + quantity(r[\"base_sar\"],\
+          \ \"SAR\")\n            )\n        for s in r.get(\"segments\", []):\n \
+          \           span = s[\"start\"] + \" – \" + s[\"end\"] + \": \"\n      \
+          \      if \"rate_pct\" in s:\n                lines.append(\n          \
+          \          span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"base_sar\"\
+          ], \"SAR\")\n                )\n            elif \"value\" in s:\n     \
+          \           lines.append(\n                    span + quantity(s[\"value\"\
+          ], \"%\") + \" · \" + limits(s[\"policy\"])\n                )\n       \
+          \     else:\n                lines.append(span + t(\"No records\", \"لا\
+          \ توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"metric\") == \"\
+          npl_ratio\":\n            lines.append(t(r[\"note\"], \"تطبق حدود المخاطر\
+          \ على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"note\"):\n     \
+          \       lines.append(\n                t(\n                    \"Date-based\
+          \ estimate. The dataset omits extension flags.\",\n                    \"\
+          تقدير حسب التواريخ لغياب حقل التمديد.\",\n                )\n          \
+          \  )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
           \        return [line for line in lines if line]\n\n    def single(r):\n\
           \        top = []\n        if r.get(\"policy\") and assess:\n          \
           \  top.append(status(r[\"policy\"]))\n        top.append(figure(r))\n  \
-          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\"\\n\\\
-          n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else \"\")\n\n    def\
-          \ compact(r):\n        line = figure(r)\n        extra = [x for x in (period(r),\
-          \ scope(r)) if x]\n        if r.get(\"policy\") and assess:\n          \
-          \  extra.append(status(r[\"policy\"]).replace(\"**\", \"\"))\n        return\
-          \ line + (\" — \" + \" · \".join(extra) if extra else \"\")\n\n    if \"\
-          first\" in obj:\n        change = obj[\"relative_change_pct\"]\n       \
-          \ diff = (\n            str(obj[\"difference\"]) + t(\" percentage points\"\
-          , \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n            else\
-          \ quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n        answer\
-          \ = \"\\n\".join(\n            [\n                \"- \" + compact(obj[\"\
-          first\"]),\n                \"- \" + compact(obj[\"second\"]),\n       \
-          \         \"- \" + t(\"Change: \", \"التغير: \") + diff,\n             \
-          \   \"- \"\n                + t(\"Relative change: \", \"التغير النسبي:\
-          \ \")\n                + (\n                    quantity(change, \"%\")\n\
-          \                    if change is not None\n                    else t(\"\
-          undefined\", \"غير معرّف\")\n                ),\n            ]\n       \
-          \ )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n     \
-          \       \"- \"\n            + str(next(v for k, v in g.items() if k not\
-          \ in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n           \
-          \ + compact(g)\n            for g in obj[\"groups\"]\n        )\n    elif\
-          \ \"datasets\" in obj:\n        answer = \"\\n\".join(\n            f\"\
-          - **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \" + \", \".join(v[\"columns\"\
-          ])\n            for k, v in obj[\"datasets\"].items()\n        )\n    else:\n\
-          \        answer = single(obj)\n    sources = obj.get(\"sources\", [])\n\
-          \    if sources:\n        answer += \"\\n\\n\" + t(\"**Sources:**\", \"\
-          **المصادر:**\") + \"\".join(\"\\n- \" + s for s in sources)\n    return\
-          \ {\"answer\": answer, \"route\": \"both\" if combined else \"tool\"}\n"
+          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\n    \
+          \        \"\\n\\n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else\
+          \ \"\"\n        )\n\n    def compact(r):\n        line = figure(r)\n   \
+          \     extra = [x for x in (period(r), scope(r)) if x]\n        if r.get(\"\
+          policy\") and assess:\n            extra.append(status(r[\"policy\"]).replace(\"\
+          **\", \"\"))\n        return line + (\" — \" + \" · \".join(extra) if extra\
+          \ else \"\")\n\n    if \"first\" in obj:\n        change = obj[\"relative_change_pct\"\
+          ]\n        diff = (\n            str(obj[\"difference\"]) + t(\" percentage\
+          \ points\", \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n  \
+          \          else quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n\
+          \        answer = \"\\n\".join(\n            [\n                \"- \" +\
+          \ compact(obj[\"first\"]),\n                \"- \" + compact(obj[\"second\"\
+          ]),\n                \"- \" + t(\"Change: \", \"التغير: \") + diff,\n  \
+          \              \"- \"\n                + t(\"Relative change: \", \"التغير\
+          \ النسبي: \")\n                + (\n                    quantity(change,\
+          \ \"%\")\n                    if change is not None\n                  \
+          \  else t(\"undefined\", \"غير معرّف\")\n                ),\n          \
+          \  ]\n        )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n\
+          \            \"- \"\n            + str(next(v for k, v in g.items() if k\
+          \ not in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n       \
+          \     + compact(g)\n            for g in obj[\"groups\"]\n        )\n  \
+          \  elif \"datasets\" in obj:\n        answer = \"\\n\".join(\n         \
+          \   f\"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \"\n           \
+          \ + \", \".join(v[\"columns\"])\n            for k, v in obj[\"datasets\"\
+          ].items()\n        )\n    else:\n        answer = single(obj)\n    sources\
+          \ = obj.get(\"sources\", [])\n    if sources:\n        answer += (\n   \
+          \         \"\\n\\n\"\n            + t(\"**Sources:**\", \"**المصادر:**\"\
+          )\n            + \"\".join(\"\\n- \" + s for s in sources)\n        )\n\
+          \    return {\"answer\": answer, \"route\": \"both\" if combined else \"\
+          tool\"}\n"
         code_language: python3
         desc: ''
         outputs:
@@ -1312,7 +1382,7 @@ workflow:
           - '102'
           - query
           variable: query
-      height: 110
+      height: 52
       id: '211'
       position:
         x: 2040
@@ -1323,7 +1393,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#211.answer#}}'
         desc: ''
@@ -1331,7 +1402,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '212'
       position:
         x: 2380
@@ -1342,7 +1413,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         desc: ''
         provider_id: suhailbank/suhail_analytics/suhail_analytics
@@ -1353,12 +1425,13 @@ workflow:
         tool_configurations: {}
         tool_label: compare_periods
         tool_name: compare_periods
+        tool_node_version: '2'
         tool_parameters:
           payload:
             type: mixed
             value: '{{#102.payload#}}'
         type: tool
-      height: 110
+      height: 52
       id: '220'
       position:
         x: 1700
@@ -1369,7 +1442,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Deterministic Dify answer node. Values and policy verdicts come\
           \ from the plugin.\"\"\"\n\nimport json\nimport re\n\n\ndef main(text: str,\
@@ -1385,8 +1459,9 @@ workflow:
           \ للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في\
           \ 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.\",\n            )\n     \
           \   suggestions = error.get(\"suggestions\", [])\n        if suggestions:\n\
-          \            message += t(\" Did you mean: \", \" هل تقصد: \") + \"، \"\
-          .join(suggestions) + t(\"?\", \"؟\")\n        return {\"route\": \"unanswerable\"\
+          \            message += (\n                t(\" Did you mean: \", \" هل\
+          \ تقصد: \")\n                + \"، \".join(suggestions)\n              \
+          \  + t(\"?\", \"؟\")\n            )\n        return {\"route\": \"unanswerable\"\
           , \"answer\": message}\n    # Only issue a risk judgment for an explicit\
           \ policy question. Portfolio\n    # thresholds can be misleading on a partial\
           \ period or a filtered slice.\n    assess = not query or bool(\n       \
@@ -1425,101 +1500,110 @@ workflow:
           {v:,.2f} ريال\" if ar and unit == \"SAR\" else f\"{unit} {v:,.2f}\"\n\n\
           \    def status(r):\n        floor = \"minimum\" in r\n        limit = quantity(r[\"\
           minimum\" if floor else \"maximum\"], \"%\")\n        if floor:\n      \
-          \      return (\n                t(f\"**Breach** — below the {limit} minimum.\"\
-          , f\"**انخفضت النسبة دون الحد الأدنى {limit}.**\")\n                if r[\"\
-          breach\"]\n                else t(f\"**No breach** — meets the {limit} minimum.\"\
-          , f\"**حققت النسبة الحد الأدنى {limit}.**\")\n            )\n        return\
-          \ (\n            t(f\"**Breach** — above the {limit} maximum.\", f\"**تجاوزت\
-          \ النسبة الحد الأقصى {limit}.**\")\n            if r[\"breach\"]\n     \
-          \       else t(f\"**No breach** — within the {limit} maximum.\", f\"**لم\
-          \ تتجاوز النسبة الحد الأقصى {limit}.**\")\n        )\n\n    def limits(r):\n\
-          \        floor = \"minimum\" in r\n        key = \"minimum\" if floor else\
-          \ \"maximum\"\n        warning = (\n            t(\n                \"below\
-          \ warning level\" if floor else \"above warning level\",\n             \
-          \   \"دون مستوى الإنذار\" if floor else \"تجاوزت النسبة حد الإنذار\",\n\
-          \            )\n            if r[\"warning_crossed\"]\n            else\
-          \ t(\n                \"not triggered\",\n                \"لم تنخفض دون\
-          \ مستوى الإنذار\" if floor else \"لم تتجاوز النسبة حد الإنذار\",\n     \
-          \       )\n        )\n        return (\n            f\"{t(key.capitalize(),\
-          \ 'الحد الأدنى' if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n     \
-          \       f\"{t('Early warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning})\
-          \ · \"\n            f\"{t('Effective', 'يسري من')} {r['effective']}\"\n\
-          \        )\n\n    def figure(r):\n        metric = r.get(\"metric\", \"\"\
-          )\n        label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n   \
-          \     if not label:\n            label = t(\"Count\", \"العدد\") if r[\"\
-          unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        line = f\"\
-          {label}: **{quantity(r['value'], r['unit'])}**\"\n        if r[\"unit\"\
-          ] == \"%\" and \"numerator\" in r:\n            if metric == \"npl_ratio\"\
-          :\n                part, whole = quantity(r[\"numerator\"], \"SAR\"), quantity(r[\"\
-          denominator\"], \"SAR\")\n            else:\n                part, whole\
-          \ = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\n            line\
-          \ += f\" ({part} {t('of', 'من')} {whole})\"\n        elif metric:\n    \
-          \        line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n        return\
-          \ line\n\n    def period(r):\n        if \"start\" not in r:\n         \
-          \   return \"\"\n        if r[\"start\"] == r[\"end\"]:\n            return\
-          \ t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return t(\"Period:\
-          \ \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \") + r[\"end\"\
-          ]\n\n    def scope(r):\n        parts = []\n        for key, v in (r.get(\"\
-          filters\") or {}).items():\n            if isinstance(v, dict) and key ==\
-          \ \"days_past_due\":\n                signs = {\"gt\": \">\", \"gte\": \"\
-          ≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n                parts.append(\n\
-          \                    t(\"days past due \", \"أيام التأخر \")\n         \
-          \           + \" \".join(signs[k] + str(x) for k, x in v.items())\n    \
-          \            )\n            if isinstance(v, list):\n                mapping\
-          \ = values_ar if ar else values_en\n                shown = \", \".join(mapping.get(x,\
-          \ x) for x in v)\n                if key == \"exclude_region\":\n      \
-          \              shown = t(\"excluding \", \"باستثناء \") + shown\n      \
-          \          parts.append(shown)\n        return (t(\"Scope: \", \"النطاق:\
-          \ \") + \" · \".join(parts)) if parts else \"\"\n\n    def details(r):\n\
-          \        lines = []\n        if r.get(\"policy\") and assess:\n        \
-          \    lines.append(limits(r[\"policy\"]))\n        if r.get(\"metric\") ==\
-          \ \"international_fee\":\n            lines.append(\n                t(\"\
-          Excluding VAT. Base\", \"أساس الاحتساب\")\n                + \" \"\n   \
-          \             + quantity(r[\"base_sar\"], \"SAR\")\n            )\n    \
-          \    for s in r.get(\"segments\", []):\n            span = s[\"start\"]\
-          \ + \" – \" + s[\"end\"] + \": \"\n            if \"rate_pct\" in s:\n \
-          \               lines.append(span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"\
-          base_sar\"], \"SAR\"))\n            elif \"value\" in s:\n             \
-          \   lines.append(span + quantity(s[\"value\"], \"%\") + \" · \" + limits(s[\"\
-          policy\"]))\n            else:\n                lines.append(span + t(\"\
-          No records\", \"لا توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"\
-          metric\") == \"npl_ratio\":\n            lines.append(t(r[\"note\"], \"\
-          تطبق حدود المخاطر على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"\
-          note\"):\n            lines.append(\n                t(\n              \
-          \      \"Date-based estimate. The dataset omits extension flags.\",\n  \
-          \                  \"تقدير حسب التواريخ لغياب حقل التمديد.\",\n        \
-          \        )\n            )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
+          \      return (\n                t(\n                    f\"**Breach** —\
+          \ below the {limit} minimum.\",\n                    f\"**انخفضت النسبة\
+          \ دون الحد الأدنى {limit}.**\",\n                )\n                if r[\"\
+          breach\"]\n                else t(\n                    f\"**No breach**\
+          \ — meets the {limit} minimum.\",\n                    f\"**حققت النسبة\
+          \ الحد الأدنى {limit}.**\",\n                )\n            )\n        return\
+          \ (\n            t(\n                f\"**Breach** — above the {limit} maximum.\"\
+          ,\n                f\"**تجاوزت النسبة الحد الأقصى {limit}.**\",\n      \
+          \      )\n            if r[\"breach\"]\n            else t(\n          \
+          \      f\"**No breach** — within the {limit} maximum.\",\n             \
+          \   f\"**لم تتجاوز النسبة الحد الأقصى {limit}.**\",\n            )\n   \
+          \     )\n\n    def limits(r):\n        floor = \"minimum\" in r\n      \
+          \  key = \"minimum\" if floor else \"maximum\"\n        warning = (\n  \
+          \          t(\n                \"below warning level\" if floor else \"\
+          above warning level\",\n                \"دون مستوى الإنذار\" if floor else\
+          \ \"تجاوزت النسبة حد الإنذار\",\n            )\n            if r[\"warning_crossed\"\
+          ]\n            else t(\n                \"not triggered\",\n           \
+          \     \"لم تنخفض دون مستوى الإنذار\"\n                if floor\n       \
+          \         else \"لم تتجاوز النسبة حد الإنذار\",\n            )\n       \
+          \ )\n        return (\n            f\"{t(key.capitalize(), 'الحد الأدنى'\
+          \ if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n            f\"{t('Early\
+          \ warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning}) · \"\n  \
+          \          f\"{t('Effective', 'يسري من')} {r['effective']}\"\n        )\n\
+          \n    def figure(r):\n        metric = r.get(\"metric\", \"\")\n       \
+          \ label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n        if not\
+          \ label:\n            label = (\n                t(\"Count\", \"العدد\"\
+          ) if r[\"unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        \
+          \    )\n        line = f\"{label}: **{quantity(r['value'], r['unit'])}**\"\
+          \n        if r[\"unit\"] == \"%\" and \"numerator\" in r:\n            if\
+          \ metric == \"npl_ratio\":\n                part, whole = (\n          \
+          \          quantity(r[\"numerator\"], \"SAR\"),\n                    quantity(r[\"\
+          denominator\"], \"SAR\"),\n                )\n            else:\n      \
+          \          part, whole = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\
+          \n            line += f\" ({part} {t('of', 'من')} {whole})\"\n        elif\
+          \ metric:\n            line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n\
+          \        return line\n\n    def period(r):\n        if \"start\" not in\
+          \ r:\n            return \"\"\n        if r[\"start\"] == r[\"end\"]:\n\
+          \            return t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return\
+          \ t(\"Period: \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \")\
+          \ + r[\"end\"]\n\n    def scope(r):\n        parts = []\n        for key,\
+          \ v in (r.get(\"filters\") or {}).items():\n            if isinstance(v,\
+          \ dict) and key == \"days_past_due\":\n                signs = {\"gt\":\
+          \ \">\", \"gte\": \"≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n\
+          \                parts.append(\n                    t(\"days past due \"\
+          , \"أيام التأخر \")\n                    + \" \".join(signs[k] + str(x)\
+          \ for k, x in v.items())\n                )\n            if isinstance(v,\
+          \ list):\n                mapping = values_ar if ar else values_en\n   \
+          \             shown = \", \".join(mapping.get(x, x) for x in v)\n      \
+          \          if key == \"exclude_region\":\n                    shown = t(\"\
+          excluding \", \"باستثناء \") + shown\n                parts.append(shown)\n\
+          \        return (t(\"Scope: \", \"النطاق: \") + \" · \".join(parts)) if\
+          \ parts else \"\"\n\n    def details(r):\n        lines = []\n        if\
+          \ r.get(\"policy\") and assess:\n            lines.append(limits(r[\"policy\"\
+          ]))\n        if r.get(\"metric\") == \"international_fee\":\n          \
+          \  lines.append(\n                t(\"Excluding VAT. Base\", \"أساس الاحتساب\"\
+          )\n                + \" \"\n                + quantity(r[\"base_sar\"],\
+          \ \"SAR\")\n            )\n        for s in r.get(\"segments\", []):\n \
+          \           span = s[\"start\"] + \" – \" + s[\"end\"] + \": \"\n      \
+          \      if \"rate_pct\" in s:\n                lines.append(\n          \
+          \          span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"base_sar\"\
+          ], \"SAR\")\n                )\n            elif \"value\" in s:\n     \
+          \           lines.append(\n                    span + quantity(s[\"value\"\
+          ], \"%\") + \" · \" + limits(s[\"policy\"])\n                )\n       \
+          \     else:\n                lines.append(span + t(\"No records\", \"لا\
+          \ توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"metric\") == \"\
+          npl_ratio\":\n            lines.append(t(r[\"note\"], \"تطبق حدود المخاطر\
+          \ على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"note\"):\n     \
+          \       lines.append(\n                t(\n                    \"Date-based\
+          \ estimate. The dataset omits extension flags.\",\n                    \"\
+          تقدير حسب التواريخ لغياب حقل التمديد.\",\n                )\n          \
+          \  )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
           \        return [line for line in lines if line]\n\n    def single(r):\n\
           \        top = []\n        if r.get(\"policy\") and assess:\n          \
           \  top.append(status(r[\"policy\"]))\n        top.append(figure(r))\n  \
-          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\"\\n\\\
-          n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else \"\")\n\n    def\
-          \ compact(r):\n        line = figure(r)\n        extra = [x for x in (period(r),\
-          \ scope(r)) if x]\n        if r.get(\"policy\") and assess:\n          \
-          \  extra.append(status(r[\"policy\"]).replace(\"**\", \"\"))\n        return\
-          \ line + (\" — \" + \" · \".join(extra) if extra else \"\")\n\n    if \"\
-          first\" in obj:\n        change = obj[\"relative_change_pct\"]\n       \
-          \ diff = (\n            str(obj[\"difference\"]) + t(\" percentage points\"\
-          , \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n            else\
-          \ quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n        answer\
-          \ = \"\\n\".join(\n            [\n                \"- \" + compact(obj[\"\
-          first\"]),\n                \"- \" + compact(obj[\"second\"]),\n       \
-          \         \"- \" + t(\"Change: \", \"التغير: \") + diff,\n             \
-          \   \"- \"\n                + t(\"Relative change: \", \"التغير النسبي:\
-          \ \")\n                + (\n                    quantity(change, \"%\")\n\
-          \                    if change is not None\n                    else t(\"\
-          undefined\", \"غير معرّف\")\n                ),\n            ]\n       \
-          \ )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n     \
-          \       \"- \"\n            + str(next(v for k, v in g.items() if k not\
-          \ in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n           \
-          \ + compact(g)\n            for g in obj[\"groups\"]\n        )\n    elif\
-          \ \"datasets\" in obj:\n        answer = \"\\n\".join(\n            f\"\
-          - **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \" + \", \".join(v[\"columns\"\
-          ])\n            for k, v in obj[\"datasets\"].items()\n        )\n    else:\n\
-          \        answer = single(obj)\n    sources = obj.get(\"sources\", [])\n\
-          \    if sources:\n        answer += \"\\n\\n\" + t(\"**Sources:**\", \"\
-          **المصادر:**\") + \"\".join(\"\\n- \" + s for s in sources)\n    return\
-          \ {\"answer\": answer, \"route\": \"both\" if combined else \"tool\"}\n"
+          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\n    \
+          \        \"\\n\\n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else\
+          \ \"\"\n        )\n\n    def compact(r):\n        line = figure(r)\n   \
+          \     extra = [x for x in (period(r), scope(r)) if x]\n        if r.get(\"\
+          policy\") and assess:\n            extra.append(status(r[\"policy\"]).replace(\"\
+          **\", \"\"))\n        return line + (\" — \" + \" · \".join(extra) if extra\
+          \ else \"\")\n\n    if \"first\" in obj:\n        change = obj[\"relative_change_pct\"\
+          ]\n        diff = (\n            str(obj[\"difference\"]) + t(\" percentage\
+          \ points\", \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n  \
+          \          else quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n\
+          \        answer = \"\\n\".join(\n            [\n                \"- \" +\
+          \ compact(obj[\"first\"]),\n                \"- \" + compact(obj[\"second\"\
+          ]),\n                \"- \" + t(\"Change: \", \"التغير: \") + diff,\n  \
+          \              \"- \"\n                + t(\"Relative change: \", \"التغير\
+          \ النسبي: \")\n                + (\n                    quantity(change,\
+          \ \"%\")\n                    if change is not None\n                  \
+          \  else t(\"undefined\", \"غير معرّف\")\n                ),\n          \
+          \  ]\n        )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n\
+          \            \"- \"\n            + str(next(v for k, v in g.items() if k\
+          \ not in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n       \
+          \     + compact(g)\n            for g in obj[\"groups\"]\n        )\n  \
+          \  elif \"datasets\" in obj:\n        answer = \"\\n\".join(\n         \
+          \   f\"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \"\n           \
+          \ + \", \".join(v[\"columns\"])\n            for k, v in obj[\"datasets\"\
+          ].items()\n        )\n    else:\n        answer = single(obj)\n    sources\
+          \ = obj.get(\"sources\", [])\n    if sources:\n        answer += (\n   \
+          \         \"\\n\\n\"\n            + t(\"**Sources:**\", \"**المصادر:**\"\
+          )\n            + \"\".join(\"\\n- \" + s for s in sources)\n        )\n\
+          \    return {\"answer\": answer, \"route\": \"both\" if combined else \"\
+          tool\"}\n"
         code_language: python3
         desc: ''
         outputs:
@@ -1545,7 +1629,7 @@ workflow:
           - '102'
           - query
           variable: query
-      height: 110
+      height: 52
       id: '221'
       position:
         x: 2040
@@ -1556,7 +1640,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#221.answer#}}'
         desc: ''
@@ -1564,7 +1649,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '222'
       position:
         x: 2380
@@ -1575,7 +1660,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         desc: ''
         provider_id: suhailbank/suhail_analytics/suhail_analytics
@@ -1586,12 +1672,13 @@ workflow:
         tool_configurations: {}
         tool_label: describe_dataset
         tool_name: describe_dataset
+        tool_node_version: '2'
         tool_parameters:
           payload:
             type: mixed
             value: '{{#102.payload#}}'
         type: tool
-      height: 110
+      height: 52
       id: '230'
       position:
         x: 1700
@@ -1602,7 +1689,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Deterministic Dify answer node. Values and policy verdicts come\
           \ from the plugin.\"\"\"\n\nimport json\nimport re\n\n\ndef main(text: str,\
@@ -1618,8 +1706,9 @@ workflow:
           \ للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في\
           \ 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.\",\n            )\n     \
           \   suggestions = error.get(\"suggestions\", [])\n        if suggestions:\n\
-          \            message += t(\" Did you mean: \", \" هل تقصد: \") + \"، \"\
-          .join(suggestions) + t(\"?\", \"؟\")\n        return {\"route\": \"unanswerable\"\
+          \            message += (\n                t(\" Did you mean: \", \" هل\
+          \ تقصد: \")\n                + \"، \".join(suggestions)\n              \
+          \  + t(\"?\", \"؟\")\n            )\n        return {\"route\": \"unanswerable\"\
           , \"answer\": message}\n    # Only issue a risk judgment for an explicit\
           \ policy question. Portfolio\n    # thresholds can be misleading on a partial\
           \ period or a filtered slice.\n    assess = not query or bool(\n       \
@@ -1658,101 +1747,110 @@ workflow:
           {v:,.2f} ريال\" if ar and unit == \"SAR\" else f\"{unit} {v:,.2f}\"\n\n\
           \    def status(r):\n        floor = \"minimum\" in r\n        limit = quantity(r[\"\
           minimum\" if floor else \"maximum\"], \"%\")\n        if floor:\n      \
-          \      return (\n                t(f\"**Breach** — below the {limit} minimum.\"\
-          , f\"**انخفضت النسبة دون الحد الأدنى {limit}.**\")\n                if r[\"\
-          breach\"]\n                else t(f\"**No breach** — meets the {limit} minimum.\"\
-          , f\"**حققت النسبة الحد الأدنى {limit}.**\")\n            )\n        return\
-          \ (\n            t(f\"**Breach** — above the {limit} maximum.\", f\"**تجاوزت\
-          \ النسبة الحد الأقصى {limit}.**\")\n            if r[\"breach\"]\n     \
-          \       else t(f\"**No breach** — within the {limit} maximum.\", f\"**لم\
-          \ تتجاوز النسبة الحد الأقصى {limit}.**\")\n        )\n\n    def limits(r):\n\
-          \        floor = \"minimum\" in r\n        key = \"minimum\" if floor else\
-          \ \"maximum\"\n        warning = (\n            t(\n                \"below\
-          \ warning level\" if floor else \"above warning level\",\n             \
-          \   \"دون مستوى الإنذار\" if floor else \"تجاوزت النسبة حد الإنذار\",\n\
-          \            )\n            if r[\"warning_crossed\"]\n            else\
-          \ t(\n                \"not triggered\",\n                \"لم تنخفض دون\
-          \ مستوى الإنذار\" if floor else \"لم تتجاوز النسبة حد الإنذار\",\n     \
-          \       )\n        )\n        return (\n            f\"{t(key.capitalize(),\
-          \ 'الحد الأدنى' if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n     \
-          \       f\"{t('Early warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning})\
-          \ · \"\n            f\"{t('Effective', 'يسري من')} {r['effective']}\"\n\
-          \        )\n\n    def figure(r):\n        metric = r.get(\"metric\", \"\"\
-          )\n        label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n   \
-          \     if not label:\n            label = t(\"Count\", \"العدد\") if r[\"\
-          unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        line = f\"\
-          {label}: **{quantity(r['value'], r['unit'])}**\"\n        if r[\"unit\"\
-          ] == \"%\" and \"numerator\" in r:\n            if metric == \"npl_ratio\"\
-          :\n                part, whole = quantity(r[\"numerator\"], \"SAR\"), quantity(r[\"\
-          denominator\"], \"SAR\")\n            else:\n                part, whole\
-          \ = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\n            line\
-          \ += f\" ({part} {t('of', 'من')} {whole})\"\n        elif metric:\n    \
-          \        line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n        return\
-          \ line\n\n    def period(r):\n        if \"start\" not in r:\n         \
-          \   return \"\"\n        if r[\"start\"] == r[\"end\"]:\n            return\
-          \ t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return t(\"Period:\
-          \ \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \") + r[\"end\"\
-          ]\n\n    def scope(r):\n        parts = []\n        for key, v in (r.get(\"\
-          filters\") or {}).items():\n            if isinstance(v, dict) and key ==\
-          \ \"days_past_due\":\n                signs = {\"gt\": \">\", \"gte\": \"\
-          ≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n                parts.append(\n\
-          \                    t(\"days past due \", \"أيام التأخر \")\n         \
-          \           + \" \".join(signs[k] + str(x) for k, x in v.items())\n    \
-          \            )\n            if isinstance(v, list):\n                mapping\
-          \ = values_ar if ar else values_en\n                shown = \", \".join(mapping.get(x,\
-          \ x) for x in v)\n                if key == \"exclude_region\":\n      \
-          \              shown = t(\"excluding \", \"باستثناء \") + shown\n      \
-          \          parts.append(shown)\n        return (t(\"Scope: \", \"النطاق:\
-          \ \") + \" · \".join(parts)) if parts else \"\"\n\n    def details(r):\n\
-          \        lines = []\n        if r.get(\"policy\") and assess:\n        \
-          \    lines.append(limits(r[\"policy\"]))\n        if r.get(\"metric\") ==\
-          \ \"international_fee\":\n            lines.append(\n                t(\"\
-          Excluding VAT. Base\", \"أساس الاحتساب\")\n                + \" \"\n   \
-          \             + quantity(r[\"base_sar\"], \"SAR\")\n            )\n    \
-          \    for s in r.get(\"segments\", []):\n            span = s[\"start\"]\
-          \ + \" – \" + s[\"end\"] + \": \"\n            if \"rate_pct\" in s:\n \
-          \               lines.append(span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"\
-          base_sar\"], \"SAR\"))\n            elif \"value\" in s:\n             \
-          \   lines.append(span + quantity(s[\"value\"], \"%\") + \" · \" + limits(s[\"\
-          policy\"]))\n            else:\n                lines.append(span + t(\"\
-          No records\", \"لا توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"\
-          metric\") == \"npl_ratio\":\n            lines.append(t(r[\"note\"], \"\
-          تطبق حدود المخاطر على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"\
-          note\"):\n            lines.append(\n                t(\n              \
-          \      \"Date-based estimate. The dataset omits extension flags.\",\n  \
-          \                  \"تقدير حسب التواريخ لغياب حقل التمديد.\",\n        \
-          \        )\n            )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
+          \      return (\n                t(\n                    f\"**Breach** —\
+          \ below the {limit} minimum.\",\n                    f\"**انخفضت النسبة\
+          \ دون الحد الأدنى {limit}.**\",\n                )\n                if r[\"\
+          breach\"]\n                else t(\n                    f\"**No breach**\
+          \ — meets the {limit} minimum.\",\n                    f\"**حققت النسبة\
+          \ الحد الأدنى {limit}.**\",\n                )\n            )\n        return\
+          \ (\n            t(\n                f\"**Breach** — above the {limit} maximum.\"\
+          ,\n                f\"**تجاوزت النسبة الحد الأقصى {limit}.**\",\n      \
+          \      )\n            if r[\"breach\"]\n            else t(\n          \
+          \      f\"**No breach** — within the {limit} maximum.\",\n             \
+          \   f\"**لم تتجاوز النسبة الحد الأقصى {limit}.**\",\n            )\n   \
+          \     )\n\n    def limits(r):\n        floor = \"minimum\" in r\n      \
+          \  key = \"minimum\" if floor else \"maximum\"\n        warning = (\n  \
+          \          t(\n                \"below warning level\" if floor else \"\
+          above warning level\",\n                \"دون مستوى الإنذار\" if floor else\
+          \ \"تجاوزت النسبة حد الإنذار\",\n            )\n            if r[\"warning_crossed\"\
+          ]\n            else t(\n                \"not triggered\",\n           \
+          \     \"لم تنخفض دون مستوى الإنذار\"\n                if floor\n       \
+          \         else \"لم تتجاوز النسبة حد الإنذار\",\n            )\n       \
+          \ )\n        return (\n            f\"{t(key.capitalize(), 'الحد الأدنى'\
+          \ if floor else 'الحد الأقصى')} {r[key]:.2f}% · \"\n            f\"{t('Early\
+          \ warning', 'الإنذار المبكر')} {r['warning']:.2f}% ({warning}) · \"\n  \
+          \          f\"{t('Effective', 'يسري من')} {r['effective']}\"\n        )\n\
+          \n    def figure(r):\n        metric = r.get(\"metric\", \"\")\n       \
+          \ label = names.get(metric, (\"\", \"\"))[1 if ar else 0]\n        if not\
+          \ label:\n            label = (\n                t(\"Count\", \"العدد\"\
+          ) if r[\"unit\"] == \"count\" else t(\"Result\", \"النتيجة\")\n        \
+          \    )\n        line = f\"{label}: **{quantity(r['value'], r['unit'])}**\"\
+          \n        if r[\"unit\"] == \"%\" and \"numerator\" in r:\n            if\
+          \ metric == \"npl_ratio\":\n                part, whole = (\n          \
+          \          quantity(r[\"numerator\"], \"SAR\"),\n                    quantity(r[\"\
+          denominator\"], \"SAR\"),\n                )\n            else:\n      \
+          \          part, whole = f\"{r['numerator']:,}\", f\"{r['denominator']:,}\"\
+          \n            line += f\" ({part} {t('of', 'من')} {whole})\"\n        elif\
+          \ metric:\n            line += f\" ({t('Count', 'العدد')} {r['n']:,})\"\n\
+          \        return line\n\n    def period(r):\n        if \"start\" not in\
+          \ r:\n            return \"\"\n        if r[\"start\"] == r[\"end\"]:\n\
+          \            return t(\"As of \", \"بتاريخ \") + r[\"start\"]\n        return\
+          \ t(\"Period: \", \"الفترة: \") + r[\"start\"] + t(\" to \", \" إلى \")\
+          \ + r[\"end\"]\n\n    def scope(r):\n        parts = []\n        for key,\
+          \ v in (r.get(\"filters\") or {}).items():\n            if isinstance(v,\
+          \ dict) and key == \"days_past_due\":\n                signs = {\"gt\":\
+          \ \">\", \"gte\": \"≥\", \"lt\": \"<\", \"lte\": \"≤\", \"eq\": \"=\"}\n\
+          \                parts.append(\n                    t(\"days past due \"\
+          , \"أيام التأخر \")\n                    + \" \".join(signs[k] + str(x)\
+          \ for k, x in v.items())\n                )\n            if isinstance(v,\
+          \ list):\n                mapping = values_ar if ar else values_en\n   \
+          \             shown = \", \".join(mapping.get(x, x) for x in v)\n      \
+          \          if key == \"exclude_region\":\n                    shown = t(\"\
+          excluding \", \"باستثناء \") + shown\n                parts.append(shown)\n\
+          \        return (t(\"Scope: \", \"النطاق: \") + \" · \".join(parts)) if\
+          \ parts else \"\"\n\n    def details(r):\n        lines = []\n        if\
+          \ r.get(\"policy\") and assess:\n            lines.append(limits(r[\"policy\"\
+          ]))\n        if r.get(\"metric\") == \"international_fee\":\n          \
+          \  lines.append(\n                t(\"Excluding VAT. Base\", \"أساس الاحتساب\"\
+          )\n                + \" \"\n                + quantity(r[\"base_sar\"],\
+          \ \"SAR\")\n            )\n        for s in r.get(\"segments\", []):\n \
+          \           span = s[\"start\"] + \" – \" + s[\"end\"] + \": \"\n      \
+          \      if \"rate_pct\" in s:\n                lines.append(\n          \
+          \          span + f\"{s['rate_pct']:.2f}% × \" + quantity(s[\"base_sar\"\
+          ], \"SAR\")\n                )\n            elif \"value\" in s:\n     \
+          \           lines.append(\n                    span + quantity(s[\"value\"\
+          ], \"%\") + \" · \" + limits(s[\"policy\"])\n                )\n       \
+          \     else:\n                lines.append(span + t(\"No records\", \"لا\
+          \ توجد سجلات\"))\n        if r.get(\"note\") and r.get(\"metric\") == \"\
+          npl_ratio\":\n            lines.append(t(r[\"note\"], \"تطبق حدود المخاطر\
+          \ على كل منتج تمويلي على حدة.\"))\n        elif r.get(\"note\"):\n     \
+          \       lines.append(\n                t(\n                    \"Date-based\
+          \ estimate. The dataset omits extension flags.\",\n                    \"\
+          تقدير حسب التواريخ لغياب حقل التمديد.\",\n                )\n          \
+          \  )\n        lines.append(period(r))\n        lines.append(scope(r))\n\
           \        return [line for line in lines if line]\n\n    def single(r):\n\
           \        top = []\n        if r.get(\"policy\") and assess:\n          \
           \  top.append(status(r[\"policy\"]))\n        top.append(figure(r))\n  \
-          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\"\\n\\\
-          n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else \"\")\n\n    def\
-          \ compact(r):\n        line = figure(r)\n        extra = [x for x in (period(r),\
-          \ scope(r)) if x]\n        if r.get(\"policy\") and assess:\n          \
-          \  extra.append(status(r[\"policy\"]).replace(\"**\", \"\"))\n        return\
-          \ line + (\" — \" + \" · \".join(extra) if extra else \"\")\n\n    if \"\
-          first\" in obj:\n        change = obj[\"relative_change_pct\"]\n       \
-          \ diff = (\n            str(obj[\"difference\"]) + t(\" percentage points\"\
-          , \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n            else\
-          \ quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n        answer\
-          \ = \"\\n\".join(\n            [\n                \"- \" + compact(obj[\"\
-          first\"]),\n                \"- \" + compact(obj[\"second\"]),\n       \
-          \         \"- \" + t(\"Change: \", \"التغير: \") + diff,\n             \
-          \   \"- \"\n                + t(\"Relative change: \", \"التغير النسبي:\
-          \ \")\n                + (\n                    quantity(change, \"%\")\n\
-          \                    if change is not None\n                    else t(\"\
-          undefined\", \"غير معرّف\")\n                ),\n            ]\n       \
-          \ )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n     \
-          \       \"- \"\n            + str(next(v for k, v in g.items() if k not\
-          \ in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n           \
-          \ + compact(g)\n            for g in obj[\"groups\"]\n        )\n    elif\
-          \ \"datasets\" in obj:\n        answer = \"\\n\".join(\n            f\"\
-          - **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \" + \", \".join(v[\"columns\"\
-          ])\n            for k, v in obj[\"datasets\"].items()\n        )\n    else:\n\
-          \        answer = single(obj)\n    sources = obj.get(\"sources\", [])\n\
-          \    if sources:\n        answer += \"\\n\\n\" + t(\"**Sources:**\", \"\
-          **المصادر:**\") + \"\".join(\"\\n- \" + s for s in sources)\n    return\
-          \ {\"answer\": answer, \"route\": \"both\" if combined else \"tool\"}\n"
+          \      rest = details(r)\n        return \"\\n\\n\".join(top) + (\n    \
+          \        \"\\n\\n\" + \"\\n\".join(\"- \" + d for d in rest) if rest else\
+          \ \"\"\n        )\n\n    def compact(r):\n        line = figure(r)\n   \
+          \     extra = [x for x in (period(r), scope(r)) if x]\n        if r.get(\"\
+          policy\") and assess:\n            extra.append(status(r[\"policy\"]).replace(\"\
+          **\", \"\"))\n        return line + (\" — \" + \" · \".join(extra) if extra\
+          \ else \"\")\n\n    if \"first\" in obj:\n        change = obj[\"relative_change_pct\"\
+          ]\n        diff = (\n            str(obj[\"difference\"]) + t(\" percentage\
+          \ points\", \" نقطة مئوية\")\n            if obj[\"unit\"] == \"%\"\n  \
+          \          else quantity(obj[\"difference\"], obj[\"unit\"])\n        )\n\
+          \        answer = \"\\n\".join(\n            [\n                \"- \" +\
+          \ compact(obj[\"first\"]),\n                \"- \" + compact(obj[\"second\"\
+          ]),\n                \"- \" + t(\"Change: \", \"التغير: \") + diff,\n  \
+          \              \"- \"\n                + t(\"Relative change: \", \"التغير\
+          \ النسبي: \")\n                + (\n                    quantity(change,\
+          \ \"%\")\n                    if change is not None\n                  \
+          \  else t(\"undefined\", \"غير معرّف\")\n                ),\n          \
+          \  ]\n        )\n    elif \"groups\" in obj:\n        answer = \"\\n\".join(\n\
+          \            \"- \"\n            + str(next(v for k, v in g.items() if k\
+          \ not in {\"n\", \"unit\", \"value\"}))\n            + \" — \"\n       \
+          \     + compact(g)\n            for g in obj[\"groups\"]\n        )\n  \
+          \  elif \"datasets\" in obj:\n        answer = \"\\n\".join(\n         \
+          \   f\"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: \"\n           \
+          \ + \", \".join(v[\"columns\"])\n            for k, v in obj[\"datasets\"\
+          ].items()\n        )\n    else:\n        answer = single(obj)\n    sources\
+          \ = obj.get(\"sources\", [])\n    if sources:\n        answer += (\n   \
+          \         \"\\n\\n\"\n            + t(\"**Sources:**\", \"**المصادر:**\"\
+          )\n            + \"\".join(\"\\n- \" + s for s in sources)\n        )\n\
+          \    return {\"answer\": answer, \"route\": \"both\" if combined else \"\
+          tool\"}\n"
         code_language: python3
         desc: ''
         outputs:
@@ -1778,7 +1876,7 @@ workflow:
           - '102'
           - query
           variable: query
-      height: 110
+      height: 52
       id: '231'
       position:
         x: 2040
@@ -1789,7 +1887,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#231.answer#}}'
         desc: ''
@@ -1797,7 +1896,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '232'
       position:
         x: 2380
@@ -1808,7 +1907,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Bilingual query expansion for cross-language policy retrieval.\"\
           \"\"\n\nimport re\n\n\ndef main(query: str) -> dict:\n    terms = []\n \
@@ -1870,7 +1970,7 @@ workflow:
           - '102'
           - query
           variable: query
-      height: 110
+      height: 52
       id: '300'
       position:
         x: 1700
@@ -1881,7 +1981,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         dataset_ids: []
         desc: ''
@@ -1896,7 +1997,7 @@ workflow:
         selected: false
         title: Bank policies
         type: knowledge-retrieval
-      height: 110
+      height: 90
       id: '301'
       position:
         x: 2040
@@ -1907,7 +2008,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Select applicable passages before the answer model sees them.\"\
           \"\"\n\nimport hashlib\nimport re\n\nAPPROVED = ['0ec29eded7e830f60007fa1772e0e4a32aa6b0e17fe38bff1bd722ea436fab7c',\
@@ -1978,7 +2080,7 @@ workflow:
           - '301'
           - result
           variable: results
-      height: 110
+      height: 52
       id: '302'
       position:
         x: 2380
@@ -1989,7 +2091,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         context:
           enabled: false
@@ -2039,7 +2142,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 110
+      height: 88
       id: '303'
       position:
         x: 2720
@@ -2050,23 +2153,25 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         code: "\"\"\"Check model-selected references and numbers against retrieved\
           \ text.\"\"\"\n\nimport json\nimport re\nimport unicodedata as ud\n\n\n\
           def main(context: str, draft: str, language: str) -> dict:\n    fallback\
-          \ = {\n        \"answer\": \"لا تتوفر معلومات كافية في المصادر.\"\n    \
-          \    if language == \"ar\"\n        else \"Insufficient evidence in the\
-          \ available sources to answer this.\"\n    }\n    try:\n        obj = json.loads(\n\
-          \            draft.strip().removeprefix(\"\\x60\\x60\\x60json\").removesuffix(\"\
-          \\x60\\x60\\x60\")\n        )\n        answer = obj[\"answer\"].strip()\n\
-          \        # Passage positions mean nothing to the reader and their digits\
-          \ would\n        # fail the number check, e.g. \"حسب الجدول في الوثيقة رقم\
-          \ 2\".\n        answer = re.sub(\n            r\"\\s*(?:\\b(?:according\
-          \ to|as (?:stated|shown|mentioned) in|per|in|see)\\s+)?\"\n            r\"\
-          (?:(?:حسب|وفق[اًا]? ل|كما (?:هو )?(?:مذكور|ورد|موضح) في|في|انظر)\\s+)?\"\
-          \n            r\"(?:(?:ال)?جدول\\s+(?:في\\s+)?)?\"\n            r\"(?:the\\\
-          s+)?(?:ال)?(?:وثيق[ةه]|مقتطف|مصدر|نص|فقر[ةه]|passage|document|excerpt|source)\\\
+          \ = {\n        \"answer\": \"لا تتوفر هذه المعلومة في مستندات بنك سهيل أو\
+          \ بياناته، ولا أقدّم أرقاما أو إجابات مخمّنة.\"\n        if language ==\
+          \ \"ar\"\n        else \"I cannot answer this from Suhail Bank's documents\
+          \ or data, and I don't guess or invent figures.\"\n    }\n    try:\n   \
+          \     obj = json.loads(\n            draft.strip().removeprefix(\"\\x60\\\
+          x60\\x60json\").removesuffix(\"\\x60\\x60\\x60\")\n        )\n        answer\
+          \ = obj[\"answer\"].strip()\n        # Passage positions mean nothing to\
+          \ the reader and their digits would\n        # fail the number check, e.g.\
+          \ \"حسب الجدول في الوثيقة رقم 2\".\n        answer = re.sub(\n         \
+          \   r\"\\s*(?:\\b(?:according to|as (?:stated|shown|mentioned) in|per|in|see)\\\
+          s+)?\"\n            r\"(?:(?:حسب|وفق[اًا]? ل|كما (?:هو )?(?:مذكور|ورد|موضح)\
+          \ في|في|انظر)\\s+)?\"\n            r\"(?:(?:ال)?جدول\\s+(?:في\\s+)?)?\"\n\
+          \            r\"(?:the\\s+)?(?:ال)?(?:وثيق[ةه]|مقتطف|مصدر|نص|فقر[ةه]|passage|document|excerpt|source)\\\
           s*(?:رقم\\s*|no\\.?\\s*|#)?\\d+\\b\",\n            \"\",\n            answer,\n\
           \            flags=re.IGNORECASE,\n        ).strip()\n        # \"لا يوجد\
           \ X، بل هو Y\" denies the question and then answers it.\n        # State\
@@ -2177,7 +2282,7 @@ workflow:
           - '102'
           - language
           variable: language
-      height: 110
+      height: 52
       id: '304'
       position:
         x: 3060
@@ -2188,7 +2293,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#304.answer#}}'
         desc: ''
@@ -2196,7 +2302,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '305'
       position:
         x: 3400
@@ -2207,7 +2313,8 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
     - data:
         answer: '{{#102.message#}}'
         desc: ''
@@ -2215,7 +2322,7 @@ workflow:
         title: Respond
         type: answer
         variables: []
-      height: 110
+      height: 102
       id: '400'
       position:
         x: 1700
@@ -2226,5 +2333,10 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 244
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 121.50000000000011
+      y: 170.00000000000006
+      zoom: 0.49999999999999994
   rag_pipeline_variables: []
