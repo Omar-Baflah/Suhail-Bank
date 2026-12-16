@@ -48,8 +48,8 @@
         "total": 1
       }
     },
-    "median_ms": 1829.65,
-    "p95_ms": 3521.81
+    "median_ms": 1074.4299999999998,
+    "p95_ms": 3704.32
   },
   "results": [
     {
@@ -64,7 +64,7 @@
       "expected_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
-      "answer": "A cardholder must dispute a credit card transaction within 60 days from the date it appears on their statement.\nالشروط_والأحكام_البطاقات_الائتمانية.pdf §6 p.2",
+      "answer": "A cardholder must dispute a credit card transaction within 60 days from the statement date on which the transaction appeared.\n\n**Sources:**\n- الشروط_والأحكام_البطاقات_الائتمانية.pdf §6 p.2",
       "returned_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
@@ -84,7 +84,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1554.87
+      "latency_ms": 3704.32
     },
     {
       "id": "R4",
@@ -99,7 +99,7 @@
       "expected_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
-      "answer": "The minimum monthly payment on a Suhail Bank credit card is the higher of 5% of the outstanding balance or 100 SAR, plus any overdue amounts or over-limit amounts.\nالشروط_والأحكام_البطاقات_الائتمانية.pdf §4 p.1",
+      "answer": "The minimum monthly payment on a Suhail Bank credit card is the higher of 5% of the outstanding balance or 100 SAR, plus any overdue amounts or over-limit amounts.\n\n**Sources:**\n- الشروط_والأحكام_البطاقات_الائتمانية.pdf §4 p.1",
       "returned_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
@@ -120,7 +120,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3169.35
+      "latency_ms": 2839.14
     },
     {
       "id": "R5",
@@ -133,7 +133,7 @@
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "لا يتم احتساب الشكوى الممددة ضمن الشكاوى الملتزمة بمستوى الخدمة عند انتهاء مدة التمديد، حيث تعتبر شكوى خارج مستوى الخدمة وفقاً لمؤشر الالتزام بالخدمة.\nسياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2 · KPI_Definitions_Handbook_v3.1.docx §3.2",
+      "answer": "لا تعد الشكوى الممددة ضمن الشكاوى الملتزمة بمستوى الخدمة عند احتساب مؤشر الالتزام؛ إذ تحتسب ك شكوى خارج مستوى الخدمة.\n\n**المصادر:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2\n- KPI_Definitions_Handbook_v3.1.docx §3.2",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
@@ -151,7 +151,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2177.05
+      "latency_ms": 2093.2
     },
     {
       "id": "T1",
@@ -163,7 +163,7 @@
         "count": 7362
       },
       "expected_sources": [],
-      "answer": "Count 7,362 [2026-01-01 – 2026-03-31] credit card COMPLETED\ntransactions.csv",
+      "answer": "Count: **7,362**\n\n- Period: 2026-01-01 to 2026-03-31\n- Scope: credit card · completed\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -181,7 +181,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1574.04
+      "latency_ms": 1141.74
     },
     {
       "id": "T4",
@@ -194,7 +194,7 @@
         "n": 299
       },
       "expected_sources": [],
-      "answer": "متوسط مدة المعالجة 4.06 يوم (العدد 299) [2025-04-01 – 2025-06-30] رسوم\ncomplaints.csv · KPI_Definitions_Handbook_v3.1.docx §3.1",
+      "answer": "متوسط مدة المعالجة: **4.06 يوم** (العدد 299)\n\n- الفترة: 2025-04-01 إلى 2025-06-30\n- النطاق: رسوم\n\n**المصادر:**\n- complaints.csv\n- KPI_Definitions_Handbook_v3.1.docx §3.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "complaints.csv"
@@ -214,7 +214,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1622.1
+      "latency_ms": 1016.77
     },
     {
       "id": "T6",
@@ -226,7 +226,7 @@
         "count": 133
       },
       "expected_sources": [],
-      "answer": "Count 133 [2026-06-30 – 2026-06-30] Days past due >90 personal finance active\nfinancing.csv",
+      "answer": "Count: **133**\n\n- As of 2026-06-30\n- Scope: days past due >90 · personal finance · active\n\n**Sources:**\n- financing.csv",
       "returned_sources": [
         "financing.csv"
       ],
@@ -244,7 +244,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2037.2
+      "latency_ms": 1060.86
     },
     {
       "id": "B2",
@@ -262,7 +262,7 @@
         "RMD_Memo_2025-031.pdf",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "نسبة الاعتراض 0.46% (35 من 7,622) ضمن الحد المسموح. الحد الأقصى 0.80%. الإنذار المبكر 0.65% (لم تتجاوز النسبة حد الإنذار). يسري من 2025-01-01. [2025-04-01 – 2025-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1 · بيان_الرغبة_في_المخاطر_2025.docx §2 · RMD_Memo_2025-031.pdf §2",
+      "answer": "**لم تتجاوز النسبة الحد الأقصى 0.80%.**\n\nنسبة الاعتراض: **0.46%** (35 من 7,622)\n\n- الحد الأقصى 0.80% · الإنذار المبكر 0.65% (لم تتجاوز النسبة حد الإنذار) · يسري من 2025-01-01\n- الفترة: 2025-04-01 إلى 2025-06-30\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.1\n- بيان_الرغبة_في_المخاطر_2025.docx §2\n- RMD_Memo_2025-031.pdf §2",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "RMD_Memo_2025-031.pdf",
@@ -286,7 +286,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1368.68
+      "latency_ms": 716.02
     },
     {
       "id": "B6",
@@ -304,7 +304,7 @@
         "بيان_الرغبة_في_المخاطر_2025.docx",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "Sla compliance 90.43% (3,704 of 4,096) Meets the limit. minimum 90.00%. Early warning 92.00% (below warning level). Effective 2025-01-01. Date-based estimate. The dataset omits extension flags. [2025-01-01 – 2025-12-31]\ncomplaints.csv · KPI_Definitions_Handbook_v3.1.docx §3.2 · سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5–5.1 · بيان_الرغبة_في_المخاطر_2025.docx §4",
+      "answer": "**No breach** — meets the 90.00% minimum.\n\nSLA compliance: **90.43%** (3,704 of 4,096)\n\n- Minimum 90.00% · Early warning 92.00% (below warning level) · Effective 2025-01-01\n- Date-based estimate. The dataset omits extension flags.\n- Period: 2025-01-01 to 2025-12-31\n\n**Sources:**\n- complaints.csv\n- KPI_Definitions_Handbook_v3.1.docx §3.2\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5–5.1\n- بيان_الرغبة_في_المخاطر_2025.docx §4",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "بيان_الرغبة_في_المخاطر_2025.docx",
@@ -329,7 +329,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3521.81
+      "latency_ms": 851.73
     },
     {
       "id": "B8",
@@ -347,7 +347,7 @@
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "International fee SAR 22,413.80 (Count 723) Excluding VAT. Base SAR 896,552.14 2026-01-01 – 2026-03-31 2.50% × SAR 896,552.14 [2026-01-01 – 2026-03-31] COMPLETED\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "answer": "International fee revenue: **SAR 22,413.80** (Count 723)\n\n- Excluding VAT. Base SAR 896,552.14\n- 2026-01-01 – 2026-03-31: 2.50% × SAR 896,552.14\n- Period: 2026-01-01 to 2026-03-31\n- Scope: completed\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx Appendix A\n- Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
       "returned_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx",
@@ -370,7 +370,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2037.73
+      "latency_ms": 1088.0
     },
     {
       "id": "U2",
@@ -380,7 +380,7 @@
       "gold_answer": "لا تتوفر بيانات لعام 2024؛ تبدأ بيانات الشكاوى من 1 يناير 2025.",
       "key_values": {},
       "expected_sources": [],
-      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -393,7 +393,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1378.98
+      "latency_ms": 870.68
     }
   ]
 }

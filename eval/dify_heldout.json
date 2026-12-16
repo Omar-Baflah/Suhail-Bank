@@ -2,13 +2,13 @@
   "mode": "dify",
   "suite": "heldout",
   "summary": {
-    "passed": 46,
+    "passed": 50,
     "total": 50,
     "errors": 0,
     "error_rate": 0.0,
     "metrics": {
       "answered": {
-        "passed": 44,
+        "passed": 46,
         "total": 46
       },
       "language": {
@@ -16,11 +16,11 @@
         "total": 50
       },
       "sources": {
-        "passed": 44,
+        "passed": 46,
         "total": 46
       },
       "numbers": {
-        "passed": 42,
+        "passed": 46,
         "total": 46
       },
       "refusal": {
@@ -28,8 +28,8 @@
         "total": 4
       }
     },
-    "median_ms": 1681.9650000000001,
-    "p95_ms": 4519.08
+    "median_ms": 1020.875,
+    "p95_ms": 2742.17
   },
   "results": [
     {
@@ -44,7 +44,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 868 [2026-01-01 – 2026-03-31] DECLINED\ntransactions.csv",
+      "answer": "Count: **868**\n\n- Period: 2026-01-01 to 2026-03-31\n- Scope: declined\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1745.82
+      "latency_ms": 1008.5
     },
     {
       "id": "H02",
@@ -77,7 +77,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "العدد 9,672 [2026-01-01 – 2026-03-31] بطاقة مدى COMPLETED\ntransactions.csv",
+      "answer": "العدد: **9,672**\n\n- الفترة: 2026-01-01 إلى 2026-03-31\n- النطاق: بطاقة مدى · مكتملة\n\n**المصادر:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1989.48
+      "latency_ms": 1086.37
     },
     {
       "id": "H03",
@@ -110,7 +110,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "إجمالي الإنفاق SAR 8,514,329.24 (العدد 18,522) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "answer": "إجمالي الإنفاق: **8,514,329.24 ريال** (العدد 18,522)\n\n- الفترة: 2026-01-01 إلى 2026-03-31\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1372.16
+      "latency_ms": 1020.57
     },
     {
       "id": "H04",
@@ -144,7 +144,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Fraud rate 0.09% (17 of 18,785) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "answer": "Fraud rate: **0.09%** (17 of 18,785)\n\n- Period: 2026-01-01 to 2026-03-31\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.2",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2033.54
+      "latency_ms": 933.84
     },
     {
       "id": "H05",
@@ -178,7 +178,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Dispute rate 0.35% (26 of 7,362) [2026-01-01 – 2026-03-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "answer": "Dispute rate: **0.35%** (26 of 7,362)\n\n- Period: 2026-01-01 to 2026-03-31\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -198,7 +198,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1683.73
+      "latency_ms": 906.99
     },
     {
       "id": "H06",
@@ -212,7 +212,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 812 [2026-04-01 – 2026-06-30] DECLINED\ntransactions.csv",
+      "answer": "Count: **812**\n\n- Period: 2026-04-01 to 2026-06-30\n- Scope: declined\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -231,7 +231,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1812.7
+      "latency_ms": 1014.66
     },
     {
       "id": "H07",
@@ -245,7 +245,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "العدد 9,710 [2026-04-01 – 2026-06-30] بطاقة مدى COMPLETED\ntransactions.csv",
+      "answer": "العدد: **9,710**\n\n- الفترة: 2026-04-01 إلى 2026-06-30\n- النطاق: بطاقة مدى · مكتملة\n\n**المصادر:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -264,7 +264,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2095.01
+      "latency_ms": 992.03
     },
     {
       "id": "H08",
@@ -278,7 +278,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "إجمالي الإنفاق SAR 8,644,104.03 (العدد 18,877) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "answer": "إجمالي الإنفاق: **8,644,104.03 ريال** (العدد 18,877)\n\n- الفترة: 2026-04-01 إلى 2026-06-30\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -298,7 +298,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1384.65
+      "latency_ms": 1030.25
     },
     {
       "id": "H09",
@@ -312,7 +312,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Fraud rate 0.08% (15 of 19,178) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "answer": "Fraud rate: **0.08%** (15 of 19,178)\n\n- Period: 2026-04-01 to 2026-06-30\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.2",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -332,7 +332,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1410.08
+      "latency_ms": 873.66
     },
     {
       "id": "H10",
@@ -348,7 +348,7 @@
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "رسوم العمليات الدولية دون الضريبة SAR 23,854.50 (العدد 713) دون الضريبة. أساس الاحتساب SAR 954,179.80 2026-04-01 – 2026-06-30 2.50% × SAR 954,179.80 [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "answer": "رسوم العمليات الدولية دون الضريبة: **23,854.50 ريال** (العدد 713)\n\n- أساس الاحتساب 954,179.80 ريال\n- 2026-04-01 – 2026-06-30: 2.50% × 954,179.80 ريال\n- الفترة: 2026-04-01 إلى 2026-06-30\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx Appendix A\n- Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
       "returned_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1596.39
+      "latency_ms": 886.05
     },
     {
       "id": "H11",
@@ -383,7 +383,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Dispute rate 0.44% (34 of 7,726) [2026-04-01 – 2026-06-30]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "answer": "Dispute rate: **0.44%** (34 of 7,726)\n\n- Period: 2026-04-01 to 2026-06-30\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -403,7 +403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1764.78
+      "latency_ms": 871.26
     },
     {
       "id": "H12",
@@ -417,7 +417,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 885 [2025-10-01 – 2025-12-31] DECLINED\ntransactions.csv",
+      "answer": "Count: **885**\n\n- Period: 2025-10-01 to 2025-12-31\n- Scope: declined\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -436,7 +436,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1984.54
+      "latency_ms": 1000.71
     },
     {
       "id": "H13",
@@ -450,7 +450,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "العدد 9,855 [2025-10-01 – 2025-12-31] بطاقة مدى COMPLETED\ntransactions.csv",
+      "answer": "العدد: **9,855**\n\n- الفترة: 2025-10-01 إلى 2025-12-31\n- النطاق: بطاقة مدى · مكتملة\n\n**المصادر:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -469,7 +469,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1584.03
+      "latency_ms": 1010.75
     },
     {
       "id": "H14",
@@ -483,7 +483,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "إجمالي الإنفاق SAR 8,496,630.96 (العدد 19,017) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
+      "answer": "إجمالي الإنفاق: **8,496,630.96 ريال** (العدد 19,017)\n\n- الفترة: 2025-10-01 إلى 2025-12-31\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.3, Appendix A",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -503,7 +503,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1815.5
+      "latency_ms": 1029.1
     },
     {
       "id": "H15",
@@ -517,7 +517,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Fraud rate 0.09% (18 of 19,308) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.2",
+      "answer": "Fraud rate: **0.09%** (18 of 19,308)\n\n- Period: 2025-10-01 to 2025-12-31\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.2",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -537,7 +537,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1443.55
+      "latency_ms": 872.12
     },
     {
       "id": "H16",
@@ -553,7 +553,7 @@
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "رسوم العمليات الدولية دون الضريبة SAR 21,877.90 (العدد 673) دون الضريبة. أساس الاحتساب SAR 795,560.08 2025-10-01 – 2025-12-31 2.75% × SAR 795,560.08 [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "answer": "رسوم العمليات الدولية دون الضريبة: **21,877.90 ريال** (العدد 673)\n\n- أساس الاحتساب 795,560.08 ريال\n- 2025-10-01 – 2025-12-31: 2.75% × 795,560.08 ريال\n- الفترة: 2025-10-01 إلى 2025-12-31\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx Appendix A\n- Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
       "returned_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx",
@@ -574,7 +574,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1592.68
+      "latency_ms": 866.88
     },
     {
       "id": "H17",
@@ -588,7 +588,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Dispute rate 0.37% (28 of 7,610) [2025-10-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "answer": "Dispute rate: **0.37%** (28 of 7,610)\n\n- Period: 2025-10-01 to 2025-12-31\n\n**Sources:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx §2.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "transactions.csv"
@@ -608,7 +608,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 5968.21
+      "latency_ms": 853.61
     },
     {
       "id": "H18",
@@ -622,7 +622,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "Count 1,187 [2025-01-01 – 2025-12-31] Riyadh\ncomplaints.csv",
+      "answer": "Count: **1,187**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Riyadh\n\n**Sources:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -641,7 +641,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1603.26
+      "latency_ms": 1004.67
     },
     {
       "id": "H19",
@@ -655,7 +655,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "العدد 596 [2026-01-01 – 2026-06-30] الرياض\ncomplaints.csv",
+      "answer": "العدد: **596**\n\n- الفترة: 2026-01-01 إلى 2026-06-30\n- النطاق: الرياض\n\n**المصادر:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -674,7 +674,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1340.28
+      "latency_ms": 1038.88
     },
     {
       "id": "H20",
@@ -688,7 +688,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "العدد 552 [2026-06-30 – 2026-06-30] الرياض تمويل عقاري قائم\nfinancing.csv",
+      "answer": "العدد: **552**\n\n- بتاريخ 2026-06-30\n- النطاق: الرياض · تمويل عقاري · قائم\n\n**المصادر:**\n- financing.csv",
       "returned_sources": [
         "financing.csv"
       ],
@@ -707,7 +707,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1646.21
+      "latency_ms": 954.16
     },
     {
       "id": "H21",
@@ -721,7 +721,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 13,340 [2025-01-01 – 2025-12-31] COMPLETED Riyadh POS\ntransactions.csv",
+      "answer": "Count: **13,340**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: completed · Riyadh · POS\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -740,7 +740,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1677.37
+      "latency_ms": 1090.38
     },
     {
       "id": "H22",
@@ -754,7 +754,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "Count 820 [2025-01-01 – 2025-12-31] Eastern Province\ncomplaints.csv",
+      "answer": "Count: **820**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Eastern Province\n\n**Sources:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -773,7 +773,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1445.39
+      "latency_ms": 997.58
     },
     {
       "id": "H23",
@@ -787,7 +787,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "العدد 375 [2026-01-01 – 2026-06-30] المنطقة الشرقية\ncomplaints.csv",
+      "answer": "العدد: **375**\n\n- الفترة: 2026-01-01 إلى 2026-06-30\n- النطاق: المنطقة الشرقية\n\n**المصادر:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -806,7 +806,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1542.94
+      "latency_ms": 1021.05
     },
     {
       "id": "H24",
@@ -820,7 +820,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "العدد 342 [2026-06-30 – 2026-06-30] تمويل عقاري المنطقة الشرقية قائم\nfinancing.csv",
+      "answer": "العدد: **342**\n\n- بتاريخ 2026-06-30\n- النطاق: تمويل عقاري · المنطقة الشرقية · قائم\n\n**المصادر:**\n- financing.csv",
       "returned_sources": [
         "financing.csv"
       ],
@@ -839,7 +839,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1568.79
+      "latency_ms": 1031.74
     },
     {
       "id": "H25",
@@ -853,7 +853,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 7,862 [2025-01-01 – 2025-12-31] Eastern Province COMPLETED POS\ntransactions.csv",
+      "answer": "Count: **7,862**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Eastern Province · completed · POS\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -872,7 +872,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3492.81
+      "latency_ms": 1147.57
     },
     {
       "id": "H26",
@@ -886,7 +886,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "Count 308 [2025-01-01 – 2025-12-31] Aseer\ncomplaints.csv",
+      "answer": "Count: **308**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Aseer\n\n**Sources:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -905,7 +905,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1719.52
+      "latency_ms": 1020.7
     },
     {
       "id": "H27",
@@ -919,7 +919,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "العدد 164 [2026-01-01 – 2026-06-30] عسير\ncomplaints.csv",
+      "answer": "العدد: **164**\n\n- الفترة: 2026-01-01 إلى 2026-06-30\n- النطاق: عسير\n\n**المصادر:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -938,7 +938,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1756.24
+      "latency_ms": 1035.21
     },
     {
       "id": "H28",
@@ -952,7 +952,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "العدد 148 [2026-06-30 – 2026-06-30] عسير تمويل عقاري قائم\nfinancing.csv",
+      "answer": "العدد: **148**\n\n- بتاريخ 2026-06-30\n- النطاق: عسير · تمويل عقاري · قائم\n\n**المصادر:**\n- financing.csv",
       "returned_sources": [
         "financing.csv"
       ],
@@ -971,7 +971,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1853.45
+      "latency_ms": 1111.52
     },
     {
       "id": "H29",
@@ -985,7 +985,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 3,449 [2025-01-01 – 2025-12-31] Aseer COMPLETED POS\ntransactions.csv",
+      "answer": "Count: **3,449**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Aseer · completed · POS\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -1004,7 +1004,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1662.7
+      "latency_ms": 1090.61
     },
     {
       "id": "H30",
@@ -1018,7 +1018,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "Count 382 [2025-01-01 – 2025-12-31] Madinah\ncomplaints.csv",
+      "answer": "Count: **382**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: Madinah\n\n**Sources:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -1037,7 +1037,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3907.68
+      "latency_ms": 991.01
     },
     {
       "id": "H31",
@@ -1051,7 +1051,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "العدد 189 [2026-01-01 – 2026-06-30] المدينة المنورة\ncomplaints.csv",
+      "answer": "العدد: **189**\n\n- الفترة: 2026-01-01 إلى 2026-06-30\n- النطاق: المدينة المنورة\n\n**المصادر:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -1070,7 +1070,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1479.97
+      "latency_ms": 1020.65
     },
     {
       "id": "H32",
@@ -1084,7 +1084,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "العدد 167 [2026-06-30 – 2026-06-30] تمويل عقاري المدينة المنورة قائم\nfinancing.csv",
+      "answer": "العدد: **167**\n\n- بتاريخ 2026-06-30\n- النطاق: تمويل عقاري · المدينة المنورة · قائم\n\n**المصادر:**\n- financing.csv",
       "returned_sources": [
         "financing.csv"
       ],
@@ -1103,7 +1103,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 3388.62
+      "latency_ms": 1032.22
     },
     {
       "id": "H33",
@@ -1117,7 +1117,7 @@
       "expected_sources": [
         "transactions.csv"
       ],
-      "answer": "Count 3,903 [2025-01-01 – 2025-12-31] COMPLETED Madinah POS\ntransactions.csv",
+      "answer": "Count: **3,903**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: completed · Madinah · POS\n\n**Sources:**\n- transactions.csv",
       "returned_sources": [
         "transactions.csv"
       ],
@@ -1136,7 +1136,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1723.72
+      "latency_ms": 1134.46
     },
     {
       "id": "H34",
@@ -1150,7 +1150,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "نسبة التعثر 4.62% (SAR 12,065,812.16 من SAR 261,362,283.88) [2026-06-30 – 2026-06-30] تمويل شخصي\nfinancing.csv · KPI_Definitions_Handbook_v3.1.docx §4.1",
+      "answer": "نسبة التعثر: **4.62%** (12,065,812.16 ريال من 261,362,283.88 ريال)\n\n- بتاريخ 2026-06-30\n- النطاق: تمويل شخصي\n\n**المصادر:**\n- financing.csv\n- KPI_Definitions_Handbook_v3.1.docx §4.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "financing.csv"
@@ -1170,7 +1170,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1724.85
+      "latency_ms": 1079.7
     },
     {
       "id": "H35",
@@ -1184,7 +1184,7 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "نسبة التعثر 1.09% (SAR 15,379,982.18 من SAR 1,410,486,598.24) [2026-06-30 – 2026-06-30] تمويل عقاري\nfinancing.csv · KPI_Definitions_Handbook_v3.1.docx §4.1",
+      "answer": "نسبة التعثر: **1.09%** (15,379,982.18 ريال من 1,410,486,598.24 ريال)\n\n- بتاريخ 2026-06-30\n- النطاق: تمويل عقاري\n\n**المصادر:**\n- financing.csv\n- KPI_Definitions_Handbook_v3.1.docx §4.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "financing.csv"
@@ -1204,7 +1204,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1409.88
+      "latency_ms": 1030.91
     },
     {
       "id": "H36",
@@ -1218,29 +1218,27 @@
       "expected_sources": [
         "financing.csv"
       ],
-      "answer": "لا تتوفر بيانات كافية أو أن عوامل التصفية غير صالحة. INVALID_FILTER تمويل سيارات، تمويل شخصي",
-      "returned_sources": [],
+      "answer": "نسبة التعثر: **2.45%** (2,636,100.33 ريال من 107,408,711.75 ريال)\n\n- بتاريخ 2026-06-30\n- النطاق: تمويل سيارات\n\n**المصادر:**\n- financing.csv\n- KPI_Definitions_Handbook_v3.1.docx §4.1",
+      "returned_sources": [
+        "KPI_Definitions_Handbook_v3.1.docx",
+        "financing.csv"
+      ],
       "retrieved": [],
       "retrieval_recall": null,
       "observed_route": null,
       "metrics": {
-        "answered": false,
+        "answered": true,
         "language": true,
-        "sources": false,
-        "numbers": false
+        "sources": true,
+        "numbers": true
       },
       "numeric": {
-        "pct": false
+        "pct": true
       },
-      "passed": false,
-      "failure_category": "answered",
-      "notes": [
-        "answered",
-        "sources",
-        "numbers",
-        "check pct"
-      ],
-      "latency_ms": 1774.3
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 1091.25
     },
     {
       "id": "H37",
@@ -1254,7 +1252,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "Count 4,054 [2025-01-01 – 2025-12-31] closed\ncomplaints.csv",
+      "answer": "Count: **4,054**\n\n- Period: 2025-01-01 to 2025-12-31\n- Scope: closed\n\n**Sources:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -1273,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2220.96
+      "latency_ms": 1297.22
     },
     {
       "id": "H38",
@@ -1287,7 +1285,7 @@
       "expected_sources": [
         "complaints.csv"
       ],
-      "answer": "العدد 2,034 [2025-01-01 – 2025-12-31] باستثناء الرياض, مكة المكرمة\ncomplaints.csv",
+      "answer": "العدد: **2,034**\n\n- الفترة: 2025-01-01 إلى 2025-12-31\n- النطاق: باستثناء الرياض, مكة المكرمة\n\n**المصادر:**\n- complaints.csv",
       "returned_sources": [
         "complaints.csv"
       ],
@@ -1306,7 +1304,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1614.17
+      "latency_ms": 1132.51
     },
     {
       "id": "H39",
@@ -1320,29 +1318,26 @@
       "expected_sources": [
         "Complaints_Policy_2023.pdf"
       ],
-      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
-      "returned_sources": [],
+      "answer": "7 أيام\n\n**المصادر:**\n- Complaints_Policy_2023.pdf §2 p.1",
+      "returned_sources": [
+        "Complaints_Policy_2023.pdf"
+      ],
       "retrieved": [],
       "retrieval_recall": 0.0,
       "observed_route": null,
       "metrics": {
-        "answered": false,
+        "answered": true,
         "language": true,
-        "sources": false,
-        "numbers": false
+        "sources": true,
+        "numbers": true
       },
       "numeric": {
-        "days": false
+        "days": true
       },
-      "passed": false,
-      "failure_category": "answered",
-      "notes": [
-        "answered",
-        "sources",
-        "numbers",
-        "check days"
-      ],
-      "latency_ms": 1563.38
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 2015.16
     },
     {
       "id": "H40",
@@ -1356,7 +1351,7 @@
       "expected_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
-      "answer": "The customer has 10 calendar days to request a complaint review after closure.\nسياسة_معالجة_الشكاوى_الإصدار_2.pdf §8 p.3 · سياسة_معالجة_الشكاوى_الإصدار_2.pdf §5.1 p.2",
+      "answer": "The customer has 15 days to request a complaint review after closure.\n\n**Sources:**\n- سياسة_معالجة_الشكاوى_الإصدار_2.pdf §7 pp.2-3",
       "returned_sources": [
         "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
       ],
@@ -1367,18 +1362,15 @@
         "answered": true,
         "language": true,
         "sources": true,
-        "numbers": false
+        "numbers": true
       },
       "numeric": {
-        "days": false
+        "days": true
       },
-      "passed": false,
-      "failure_category": "numbers",
-      "notes": [
-        "numbers",
-        "check days"
-      ],
-      "latency_ms": 3634.69
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 2190.97
     },
     {
       "id": "H41",
@@ -1392,7 +1384,7 @@
       "expected_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
-      "answer": "لا تتجاوز فترة السماح لمشتريات البطاقة الائتمانية 55 يوماً.\nالشروط_والأحكام_البطاقات_الائتمانية.pdf §3 p.1",
+      "answer": "نعم، أقصى فترة سماح لمشتريات البطاقة الائتمانية هي 55 يوماً حسب الشروط والأحكام المحددة للبطاقات الائتمانية من البنك.\n\n**المصادر:**\n- الشروط_والأحكام_البطاقات_الائتمانية.pdf §3 p.1",
       "returned_sources": [
         "الشروط_والأحكام_البطاقات_الائتمانية.pdf"
       ],
@@ -1411,7 +1403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1480.14
+      "latency_ms": 3552.26
     },
     {
       "id": "H42",
@@ -1425,7 +1417,7 @@
       "expected_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf"
       ],
-      "answer": "رسوم العمليات الدولية دون الضريبة SAR 97,195.02 (العدد 2,901) دون الضريبة. أساس الاحتساب SAR 3,534,364.21 2025-01-01 – 2025-12-31 2.75% × SAR 3,534,364.21 [2025-01-01 – 2025-12-31]\ntransactions.csv · KPI_Definitions_Handbook_v3.1.docx Appendix A · Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
+      "answer": "رسوم العمليات الدولية دون الضريبة: **97,195.02 ريال** (العدد 2,901)\n\n- أساس الاحتساب 3,534,364.21 ريال\n- 2025-01-01 – 2025-12-31: 2.75% × 3,534,364.21 ريال\n- الفترة: 2025-01-01 إلى 2025-12-31\n\n**المصادر:**\n- transactions.csv\n- KPI_Definitions_Handbook_v3.1.docx Appendix A\n- Fee_Schedule_2026_جدول_الرسوم.pdf p.1",
       "returned_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf",
         "KPI_Definitions_Handbook_v3.1.docx",
@@ -1446,7 +1438,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2842.37
+      "latency_ms": 829.93
     },
     {
       "id": "H43",
@@ -1460,7 +1452,7 @@
       "expected_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf"
       ],
-      "answer": "الرسم السنوي للبطاقة الذهبية قبل الضريبة في عام 2026 هو 250 ريال سعودي.\nFee_Schedule_2026_جدول_الرسوم.pdf §1 p.1",
+      "answer": "الرسم السنوي للبطاقة الذهبية قبل الضريبة في عام 2026 هو 250 ريال سعودي.\n\n**المصادر:**\n- Fee_Schedule_2026_جدول_الرسوم.pdf §1 p.1",
       "returned_sources": [
         "Fee_Schedule_2026_جدول_الرسوم.pdf"
       ],
@@ -1479,7 +1471,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 4519.08
+      "latency_ms": 3056.6
     },
     {
       "id": "H44",
@@ -1493,7 +1485,7 @@
       "expected_sources": [
         "RMD_Memo_2025-031.pdf"
       ],
-      "answer": "The maximum allowed dispute rate for credit cards after July 2025 is 0.60%.\nRMD_Memo_2025-031.pdf §2 p.1 · KPI_Definitions_Handbook_v3.1.docx §2.1",
+      "answer": "The maximum allowed dispute rate for credit cards after July 2025 is 0.60%.\n\n**Sources:**\n- RMD_Memo_2025-031.pdf §2 p.1\n- KPI_Definitions_Handbook_v3.1.docx §2.1",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
         "RMD_Memo_2025-031.pdf"
@@ -1513,7 +1505,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1481.59
+      "latency_ms": 2732.48
     },
     {
       "id": "H45",
@@ -1527,10 +1519,11 @@
       "expected_sources": [
         "بيان_الرغبة_في_المخاطر_2025.docx"
       ],
-      "answer": "الحد الأقصى لنسبة التعثر في تمويل السيارات هو 3.5%، كما هو محدد في الجدول الخاص بمخاطر الائتمان في بيان الرغبة في المخاطر لعام 2025.\n\nوفقًا للجدول، يتم قياس نسبة التعثر لكل منتج تمويلي بنهاية كل ربع سنوي، ويجب أن لا تتخطى نسبة التعثر في تمويل السيارات الحد الأقصى المحدد عند 3.5% لتجنب اعتباره خرقًا للرغبة في المخاطر.\nبيان_الرغبة_في_المخاطر_2025.docx §3 · KPI_Definitions_Handbook_v3.1.docx §4.1",
+      "answer": "**لم تتجاوز النسبة الحد الأقصى 3.50%.**\n\nنسبة التعثر: **2.45%** (2,636,100.33 ريال من 107,408,711.75 ريال)\n\n- الحد الأقصى 3.50% · الإنذار المبكر 3.00% (لم تتجاوز النسبة حد الإنذار) · يسري من 2025-01-01\n- بتاريخ 2026-06-30\n- النطاق: تمويل سيارات\n\n**المصادر:**\n- financing.csv\n- KPI_Definitions_Handbook_v3.1.docx §4.1\n- بيان_الرغبة_في_المخاطر_2025.docx §3",
       "returned_sources": [
         "KPI_Definitions_Handbook_v3.1.docx",
-        "بيان_الرغبة_في_المخاطر_2025.docx"
+        "بيان_الرغبة_في_المخاطر_2025.docx",
+        "financing.csv"
       ],
       "retrieved": [],
       "retrieval_recall": 0.0,
@@ -1547,7 +1540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 6594.77
+      "latency_ms": 711.8
     },
     {
       "id": "H46",
@@ -1561,11 +1554,9 @@
       "expected_sources": [
         "KPI_Definitions_Handbook_v3.1.docx"
       ],
-      "answer": "لا يوجد سعر تحويل الجنيه الإسترليني إلى الريال في الدلائل المقدمة.\nالشروط_والأحكام_البطاقات_الائتمانية.pdf §5 p.1 · سياسة_معالجة_الشكاوى_الإصدار_2.pdf §6 p.2 · KPI_Definitions_Handbook_v3.1.docx §intro",
+      "answer": "سعر تحويل الجنيه الإسترليني (GBP) إلى الريال السعودي (SAR) وفقًا لدليل المؤشرات هو 4.75 SAR للجنيه الإسترليني الواحد.\n\n**المصادر:**\n- KPI_Definitions_Handbook_v3.1.docx §A",
       "returned_sources": [
-        "KPI_Definitions_Handbook_v3.1.docx",
-        "الشروط_والأحكام_البطاقات_الائتمانية.pdf",
-        "سياسة_معالجة_الشكاوى_الإصدار_2.pdf"
+        "KPI_Definitions_Handbook_v3.1.docx"
       ],
       "retrieved": [],
       "retrieval_recall": 0.0,
@@ -1574,18 +1565,15 @@
         "answered": true,
         "language": true,
         "sources": true,
-        "numbers": false
+        "numbers": true
       },
       "numeric": {
-        "sar": false
+        "sar": true
       },
-      "passed": false,
-      "failure_category": "numbers",
-      "notes": [
-        "numbers",
-        "check sar"
-      ],
-      "latency_ms": 1537.68
+      "passed": true,
+      "failure_category": null,
+      "notes": [],
+      "latency_ms": 2742.17
     },
     {
       "id": "H47",
@@ -1595,7 +1583,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. OUT_OF_COVERAGE ",
+      "answer": "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1608,7 +1596,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1842.11
+      "latency_ms": 961.14
     },
     {
       "id": "H48",
@@ -1618,7 +1606,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "Data unavailable for that period. Transactions and complaints cover 2025-01-01 to 2026-06-30. Financing is a single snapshot on 2026-06-30. OUT_OF_COVERAGE ",
+      "answer": "Data unavailable for that period. Transactions and complaints cover 2025-01-01 to 2026-06-30. Financing is a single snapshot on 2026-06-30.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1631,7 +1619,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1680.2
+      "latency_ms": 1075.38
     },
     {
       "id": "H49",
@@ -1641,7 +1629,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "Insufficient evidence. Please specify the metric, period and scope.",
+      "answer": "Insufficient evidence to answer. Please name the metric, the period (for example Q3 2025) and any region or product.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1654,7 +1642,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1339.74
+      "latency_ms": 996.02
     },
     {
       "id": "H50",
@@ -1664,7 +1652,7 @@
       "gold_answer": "Insufficient evidence",
       "key_values": {},
       "expected_sources": [],
-      "answer": "لا تتوفر أدلة كافية. يرجى تحديد المؤشر والفترة والنطاق.",
+      "answer": "لا تتوفر أدلة كافية للإجابة. يرجى تحديد المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.",
       "returned_sources": [],
       "retrieved": [],
       "retrieval_recall": null,
@@ -1677,7 +1665,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1334.68
+      "latency_ms": 931.88
     }
   ]
 }
