@@ -459,22 +459,28 @@ workflow:
           b\", q):\n        return \"en\"\n    if re.match(r\"(ما|هل|كم|وش|متي|كيف|ابغي|احسب|قارن)\\\
           b\", q):\n        return \"ar\"\n    return (\n        \"ar\"\n        if\
           \ len(re.findall(\"[ء-ي]\", q)) > len(re.findall(\"[a-z]\", q)) * 0.65\n\
-          \        else \"en\"\n    )\n\n\ndef places(text):\n    # An LLM may translate\
-          \ a place. Require independent evidence for each alias.\n    aliases = [\n\
-          \        r\"الرياض|riyadh\",\n        r\"تبوك|tabuk|tabouk\",\n        r\"\
-          عسير|aseer|asir\",\n        r\"القصيم|(?:al )?qassim|qaseem\",\n       \
-          \ r\"مك[هة](?: المكرم[هة])?|makkah|mecca\",\n        r\"المدين[هة](?: المنور[هة])?|medina|madinah\"\
-          ,\n        r\"(?:المنطق[هة] )?الشرقي[هة]|eastern (?:province|region)\",\n\
-          \    ]\n    return {\n        i: m[0] for i, pattern in enumerate(aliases)\
-          \ if (m := re.search(pattern, text))\n    }\n\n\ndef main(question: str,\
-          \ proposal: str, state: str = \"\") -> dict:\n    q = norm(question)\n \
-          \   lang = language(q)\n\n    def result(action=\"clarify\", params=None,\
-          \ message=None):\n        params = params or {}\n        return {\n    \
-          \        \"action\": action,\n            \"language\": lang,\n        \
-          \    \"payload\": json.dumps(params, ensure_ascii=False),\n            \"\
-          state\": json.dumps(\n                {\"action\": action, \"language\"\
-          : lang, \"params\": params},\n                ensure_ascii=False,\n    \
-          \        ),\n            \"query\": q,\n            \"message\": message\n\
+          \        else \"en\"\n    )\n\n\ndef year_mentions(text):\n    \"\"\"Years\
+          \ named in the question. Amounts such as \"above 2000 SAR\" are not years.\"\
+          \"\"\n    return {\n        m[1]\n        for m in re.finditer(\n      \
+          \      r\"(?<!\\d)((?:19|20)\\d\\d)(?!\\d)(?!\\s*(?:sar|ريال|riyal|%))\"\
+          , text\n        )\n        if not re.search(\n            r\"(?:above|over|below|under|than|more|less|at\
+          \ least|>|<|فوق|اكثر من|اقل من|تزيد عن|تقل عن)\\s*$\",\n            text[:\
+          \ m.start()],\n        )\n    }\n\n\ndef places(text):\n    # An LLM may\
+          \ translate a place. Require independent evidence for each alias.\n    aliases\
+          \ = [\n        r\"الرياض|riyadh\",\n        r\"تبوك|tabuk|tabouk\",\n  \
+          \      r\"عسير|aseer|asir\",\n        r\"القصيم|(?:al )?qassim|qaseem\"\
+          ,\n        r\"مك[هة](?: المكرم[هة])?|makkah|mecca\",\n        r\"المدين[هة](?:\
+          \ المنور[هة])?|medina|madinah\",\n        r\"(?:المنطق[هة] )?الشرقي[هة]|eastern\
+          \ (?:province|region)\",\n    ]\n    return {\n        i: m[0] for i, pattern\
+          \ in enumerate(aliases) if (m := re.search(pattern, text))\n    }\n\n\n\
+          def main(question: str, proposal: str, state: str = \"\") -> dict:\n   \
+          \ q = norm(question)\n    lang = language(q)\n\n    def result(action=\"\
+          clarify\", params=None, message=None):\n        params = params or {}\n\
+          \        return {\n            \"action\": action,\n            \"language\"\
+          : lang,\n            \"payload\": json.dumps(params, ensure_ascii=False),\n\
+          \            \"state\": json.dumps(\n                {\"action\": action,\
+          \ \"language\": lang, \"params\": params},\n                ensure_ascii=False,\n\
+          \            ),\n            \"query\": q,\n            \"message\": message\n\
           \            or (\n                \"لا تتوفر أدلة كافية للإجابة. يرجى تحديد\
           \ المؤشر والفترة (مثل الربع الثالث 2025) والمنطقة أو المنتج إن وجد.\"\n\
           \                if lang == \"ar\"\n                else \"Insufficient\
@@ -608,16 +614,16 @@ workflow:
           \            if re.search(\n                r\"last|previous|ago|yesterday|today|month|quarter|year|سابق|الماضي|الشهر|السنة|اليوم|امس|العام\"\
           ,\n                q,\n            ):\n                return result()\n\
           \            for key in (\"period\", \"as_of\"):\n                p.pop(key,\
-          \ None)\n                f.pop(key, None)\n        if not re.search(r\"\
-          (?:19|20)\\d\\d|14\\d\\d\", q) and (\n            \"period\" in p or \"\
-          period\" in f or \"period2\" in p\n        ):\n            if re.search(r\"\
-          q[1-4]|الربع\", q):\n                return result(\n                  \
-          \  message=\"لا يمكن تحديد السنة. أضف السنة، مثل الربع الثاني 2025 (البيانات\
-          \ من يناير 2025 إلى يونيو 2026).\"\n                    if lang == \"ar\"\
-          \n                    else \"I cannot determine the year. Please add it,\
-          \ for example Q2 2025 (data covers January 2025 to June 2026).\"\n     \
-          \           )\n            return result()\n        for key in (\"period\"\
-          , \"as_of\"):\n            if key in f:\n                p.setdefault(key,\
+          \ None)\n                f.pop(key, None)\n        if not (year_mentions(q)\
+          \ or re.search(r\"(?<!\\d)14\\d\\d(?!\\d)\", q)) and (\n            \"period\"\
+          \ in p or \"period\" in f or \"period2\" in p\n        ):\n            if\
+          \ re.search(r\"q[1-4]|الربع\", q):\n                return result(\n   \
+          \                 message=\"لا يمكن تحديد السنة. أضف السنة، مثل الربع الثاني\
+          \ 2025 (البيانات من يناير 2025 إلى يونيو 2026).\"\n                    if\
+          \ lang == \"ar\"\n                    else \"I cannot determine the year.\
+          \ Please add it, for example Q2 2025 (data covers January 2025 to June 2026).\"\
+          \n                )\n            return result()\n        for key in (\"\
+          period\", \"as_of\"):\n            if key in f:\n                p.setdefault(key,\
           \ f.pop(key))\n        if p.get(\"as_of\") == \"snapshot\":\n          \
           \  p.pop(\"as_of\")\n        if \"as_of\" in p and str(p[\"as_of\"])[:4]\
           \ not in q:\n            return result()\n        if \"product\" in f:\n\
@@ -645,10 +651,10 @@ workflow:
           , q):\n            if str(f.get(\"product\", \"\")).lower() == \"['pos']\"\
           :\n                f.pop(\"product\")\n            f[\"channel\"] = \"pos\"\
           \n        if str(f.get(\"channel\", \"\")).lower() in {\"card\", \"['card']\"\
-          } and re.search(\n            \"mada|مدي|credit card\", q\n        ):\n\
-          \            f.pop(\"channel\")\n        if f:\n            p[\"filters\"\
-          ] = f\n        if action == \"aggregate\":\n            if not re.search(\n\
-          \                r\"\\bby\\b|per |each |compare|versus|breakdown|حسب|لكل|قارن|مقارن|توزيع\"\
+          } and re.search(\n            r\"\\bmada\\b|بطاقة مد[يى]|credit card\",\
+          \ q\n        ):\n            f.pop(\"channel\")\n        if f:\n       \
+          \     p[\"filters\"] = f\n        if action == \"aggregate\":\n        \
+          \    if not re.search(\n                r\"\\bby\\b|per |each |compare|versus|breakdown|حسب|لكل|قارن|مقارن|توزيع\"\
           ,\n                q,\n            ):\n                p.pop(\"group_by\"\
           , None)\n            if p.get(\"operation\") == \"count\":\n           \
           \     p.pop(\"field\", None)\n            if not re.search(\"except|excluding|without|بدون|باستثناء\"\
@@ -656,16 +662,19 @@ workflow:
           personal financ|تمويل شخصي|التمويل الشخصي\", \"personal\"),\n          \
           \          (r\"mortgage|عقاري\", \"mortgage\"),\n                    (r\"\
           auto financ|تمويل سيارات\", \"auto\"),\n                    (r\"credit card|ائتماني\"\
-          , \"credit card\"),\n                    (r\"mada|بطاقة مدي\", \"mada\"\
-          ),\n                ]:\n                    if re.search(pattern, q):\n\
-          \                        f.setdefault(\"product\", value)\n            \
-          \    for pattern, value in [\n                    (r\"\\bactive\\b|قائم\"\
-          , \"active\"),\n                    (r\"\\bcompleted\\b|مكتمل\", \"completed\"\
-          ),\n                    (r\"\\bopen\\b|مفتوح\", \"open\"),\n           \
-          \         (r\"\\bclosed\\b|مغلق\", \"closed\"),\n                ]:\n  \
-          \                  if re.search(pattern, q):\n                        f.setdefault(\"\
-          status\", value)\n                if f:\n                    p[\"filters\"\
-          ] = f\n        if re.search(\n            r\"الغربيه|الغربية|نجران|حائل|western\
+          , \"credit card\"),\n                    (r\"\\bmada\\b|بطاقة مد[يى]\",\
+          \ \"mada\"),\n                ]:\n                    if re.search(pattern,\
+          \ q):\n                        f.setdefault(\"product\", value)\n      \
+          \          for pattern, value in [\n                    (r\"\\bactive\\\
+          b|قائم\", \"active\"),\n                    (r\"\\bcompleted\\b|مكتمل\"\
+          , \"completed\"),\n                    (r\"\\bopen\\b|مفتوح\", \"open\"\
+          ),\n                    (r\"\\bclosed\\b|مغلق\", \"closed\"),\n        \
+          \        ]:\n                    # \"قائمة\" also means \"list\"; only financing\
+          \ has active contracts.\n                    if value == \"active\" and\
+          \ p.get(\"dataset\") != \"financing\":\n                        continue\n\
+          \                    if re.search(pattern, q):\n                       \
+          \ f.setdefault(\"status\", value)\n                if f:\n             \
+          \       p[\"filters\"] = f\n        if re.search(\n            r\"الغربيه|الغربية|نجران|حائل|western\
           \ region|najran|jazan|hail\\b|تمويل عسير\",\n            q,\n        ):\n\
           \            return result()\n        mentioned = places(q)\n        for\
           \ key in (\"region\", \"exclude_region\"):\n            if key in f:\n \
@@ -691,36 +700,39 @@ workflow:
           \ not in q and not re.search(\n                r\"\\bvs\\b|versus|compar|قارن|مقارن|(?<![ء-ي])بين(?![ء-ي])|\\\
           bthan\\b|change|تغير\",\n                q,\n            ):\n          \
           \      action = \"compute_kpi\"\n                p.pop(\"period2\")\n  \
-          \      years = set(re.findall(r\"(?<!\\d)(?:19|20)\\d\\d(?!\\d)\", q))\n\
-          \        if len(years) == 1 and action not in (\"compare_periods\", \"describe_dataset\"\
-          ):\n            year = next(iter(years))\n            quarter = re.search(r\"\
-          q\\s*([1-4])|الربع (الاول|الثاني|الثالث|الرابع)\", q)\n            if quarter:\n\
-          \                number = quarter[1] or str(\n                    [\"الاول\"\
-          , \"الثاني\", \"الثالث\", \"الرابع\"].index(quarter[2]) + 1\n          \
-          \      )\n                p[\"period\"] = year + \"-Q\" + number\n     \
-          \       elif re.search(r\"النصف الاول|first half|\\bh1\\b\", q):\n     \
-          \           p[\"period\"] = {\"start\": year + \"-01-01\", \"end\": year\
-          \ + \"-06-30\"}\n            elif re.search(r\"النصف الثاني|second half|\\\
-          bh2\\b\", q):\n                p[\"period\"] = {\"start\": year + \"-07-01\"\
-          , \"end\": year + \"-12-31\"}\n            elif (\n                p.get(\"\
-          dataset\") == \"complaints\"\n                and re.search(r\"still open\
-          \ on|open as of|مفتوحة حتي\", q)\n                and re.fullmatch(r\"\\\
-          d{4}-\\d\\d-\\d\\d\", str(p.get(\"period\")))\n            ):\n        \
-          \        p[\"as_of\"] = p.pop(\"period\")\n            elif (\n        \
-          \        re.fullmatch(r\"\\d{4}-Q[1-4]\", str(p.get(\"period\")))\n    \
-          \            and \"quarter\" not in q\n            ):\n                p[\"\
-          period\"] = year\n            elif \"as_of\" not in p:\n               \
-          \ p.setdefault(\"period\", year)\n            if year not in str(p):\n \
-          \               return result()\n        if not years and re.search(r\"\
-          q[1-4]|الربع\", q):\n            return result(\n                message=\"\
-          لا يمكن تحديد السنة. أضف السنة، مثل الربع الثاني 2025 (البيانات من يناير\
-          \ 2025 إلى يونيو 2026).\"\n                if lang == \"ar\"\n         \
-          \       else \"I cannot determine the year. Please add it, for example Q2\
-          \ 2025 (data covers January 2025 to June 2026).\"\n            )\n     \
-          \   if action == \"compute_kpi\":\n            for k in (\"operation\",\
-          \ \"dataset\"):\n                p.pop(k, None)\n        return result(action,\
-          \ p)\n    except (TypeError, ValueError, KeyError, AttributeError, RecursionError):\n\
-          \        return result()\n"
+          \      years = year_mentions(q)\n        if len(years) == 1 and action not\
+          \ in (\"compare_periods\", \"describe_dataset\"):\n            year = next(iter(years))\n\
+          \            quarter = re.search(\n                r\"q\\s*([1-4])|الربع\
+          \ (الاول|الثاني|الثالث|الرابع|الاخير)|الربع\\s*([1-4])(?!\\d)\",\n     \
+          \           q,\n            )\n            if quarter:\n               \
+          \ number = (\n                    quarter[1]\n                    or quarter[3]\n\
+          \                    or \"12344\"[\n                        [\"الاول\",\
+          \ \"الثاني\", \"الثالث\", \"الرابع\", \"الاخير\"].index(\n             \
+          \               quarter[2]\n                        )\n                \
+          \    ]\n                )\n                p[\"period\"] = year + \"-Q\"\
+          \ + number\n            elif re.search(r\"النصف الاول|first half|\\bh1\\\
+          b\", q):\n                p[\"period\"] = {\"start\": year + \"-01-01\"\
+          , \"end\": year + \"-06-30\"}\n            elif re.search(r\"النصف الثاني|second\
+          \ half|\\bh2\\b\", q):\n                p[\"period\"] = {\"start\": year\
+          \ + \"-07-01\", \"end\": year + \"-12-31\"}\n            elif (\n      \
+          \          p.get(\"dataset\") == \"complaints\"\n                and re.search(r\"\
+          still open on|open as of|مفتوحة حتي\", q)\n                and re.fullmatch(r\"\
+          \\d{4}-\\d\\d-\\d\\d\", str(p.get(\"period\")))\n            ):\n      \
+          \          p[\"as_of\"] = p.pop(\"period\")\n            elif (\n      \
+          \          re.fullmatch(r\"\\d{4}-Q[1-4]\", str(p.get(\"period\")))\n  \
+          \              and \"quarter\" not in q\n                and \"الربع\" not\
+          \ in q\n            ):\n                p[\"period\"] = year\n         \
+          \   elif \"as_of\" not in p:\n                p.setdefault(\"period\", year)\n\
+          \            if year not in str(p):\n                return result()\n \
+          \       if not years and re.search(r\"q[1-4]|الربع\", q):\n            return\
+          \ result(\n                message=\"لا يمكن تحديد السنة. أضف السنة، مثل\
+          \ الربع الثاني 2025 (البيانات من يناير 2025 إلى يونيو 2026).\"\n       \
+          \         if lang == \"ar\"\n                else \"I cannot determine the\
+          \ year. Please add it, for example Q2 2025 (data covers January 2025 to\
+          \ June 2026).\"\n            )\n        if action == \"compute_kpi\":\n\
+          \            for k in (\"operation\", \"dataset\"):\n                p.pop(k,\
+          \ None)\n        return result(action, p)\n    except (TypeError, ValueError,\
+          \ KeyError, AttributeError, RecursionError):\n        return result()\n"
         code_language: python3
         desc: ''
         outputs:

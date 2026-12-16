@@ -28,8 +28,8 @@
         "total": 4
       }
     },
-    "median_ms": 940.755,
-    "p95_ms": 1896.1
+    "median_ms": 943.2049999999999,
+    "p95_ms": 1877.07
   },
   "results": [
     {
@@ -63,7 +63,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 901.3
+      "latency_ms": 958.48
     },
     {
       "id": "H02",
@@ -96,7 +96,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 957.47
+      "latency_ms": 983.32
     },
     {
       "id": "H03",
@@ -130,7 +130,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 938.91
+      "latency_ms": 946.18
     },
     {
       "id": "H04",
@@ -164,7 +164,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 838.07
+      "latency_ms": 797.5
     },
     {
       "id": "H05",
@@ -198,7 +198,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 845.02
+      "latency_ms": 813.01
     },
     {
       "id": "H06",
@@ -231,7 +231,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 908.32
+      "latency_ms": 951.67
     },
     {
       "id": "H07",
@@ -264,7 +264,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 958.5
+      "latency_ms": 957.56
     },
     {
       "id": "H08",
@@ -298,7 +298,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 919.63
+      "latency_ms": 907.89
     },
     {
       "id": "H09",
@@ -332,7 +332,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 806.58
+      "latency_ms": 842.33
     },
     {
       "id": "H10",
@@ -369,7 +369,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 831.35
+      "latency_ms": 852.78
     },
     {
       "id": "H11",
@@ -403,7 +403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 828.71
+      "latency_ms": 783.19
     },
     {
       "id": "H12",
@@ -436,7 +436,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 938.67
+      "latency_ms": 909.58
     },
     {
       "id": "H13",
@@ -469,7 +469,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 982.1
+      "latency_ms": 962.22
     },
     {
       "id": "H14",
@@ -503,7 +503,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 946.43
+      "latency_ms": 940.23
     },
     {
       "id": "H15",
@@ -537,7 +537,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 799.48
+      "latency_ms": 791.54
     },
     {
       "id": "H16",
@@ -574,7 +574,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 787.28
+      "latency_ms": 783.88
     },
     {
       "id": "H17",
@@ -608,7 +608,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 820.57
+      "latency_ms": 788.13
     },
     {
       "id": "H18",
@@ -641,7 +641,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 931.21
+      "latency_ms": 903.16
     },
     {
       "id": "H19",
@@ -674,7 +674,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 963.84
+      "latency_ms": 986.79
     },
     {
       "id": "H20",
@@ -707,7 +707,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 888.04
+      "latency_ms": 935.99
     },
     {
       "id": "H21",
@@ -740,7 +740,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 985.54
+      "latency_ms": 1044.98
     },
     {
       "id": "H22",
@@ -773,7 +773,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 893.83
+      "latency_ms": 886.77
     },
     {
       "id": "H23",
@@ -806,7 +806,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 937.55
+      "latency_ms": 919.93
     },
     {
       "id": "H24",
@@ -839,7 +839,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 935.79
+      "latency_ms": 936.84
     },
     {
       "id": "H25",
@@ -872,7 +872,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1035.48
+      "latency_ms": 1024.43
     },
     {
       "id": "H26",
@@ -905,7 +905,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 909.87
+      "latency_ms": 925.34
     },
     {
       "id": "H27",
@@ -938,7 +938,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 940.62
+      "latency_ms": 934.53
     },
     {
       "id": "H28",
@@ -971,7 +971,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 994.25
+      "latency_ms": 981.5
     },
     {
       "id": "H29",
@@ -1004,7 +1004,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1001.43
+      "latency_ms": 1000.34
     },
     {
       "id": "H30",
@@ -1037,7 +1037,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 974.71
+      "latency_ms": 921.33
     },
     {
       "id": "H31",
@@ -1070,7 +1070,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1553.72
+      "latency_ms": 917.86
     },
     {
       "id": "H32",
@@ -1103,7 +1103,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 940.89
+      "latency_ms": 953.11
     },
     {
       "id": "H33",
@@ -1136,7 +1136,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1006.6
+      "latency_ms": 1043.29
     },
     {
       "id": "H34",
@@ -1170,7 +1170,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 986.35
+      "latency_ms": 985.99
     },
     {
       "id": "H35",
@@ -1204,7 +1204,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 958.14
+      "latency_ms": 1045.12
     },
     {
       "id": "H36",
@@ -1238,7 +1238,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 952.99
+      "latency_ms": 975.18
     },
     {
       "id": "H37",
@@ -1271,7 +1271,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1070.63
+      "latency_ms": 1061.88
     },
     {
       "id": "H38",
@@ -1304,7 +1304,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 973.66
+      "latency_ms": 971.12
     },
     {
       "id": "H39",
@@ -1337,7 +1337,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1461.46
+      "latency_ms": 1449.72
     },
     {
       "id": "H40",
@@ -1370,7 +1370,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1531.84
+      "latency_ms": 1534.91
     },
     {
       "id": "H41",
@@ -1403,7 +1403,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 2229.88
+      "latency_ms": 2221.29
     },
     {
       "id": "H42",
@@ -1438,7 +1438,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 754.78
+      "latency_ms": 741.36
     },
     {
       "id": "H43",
@@ -1471,7 +1471,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1896.1
+      "latency_ms": 1877.07
     },
     {
       "id": "H44",
@@ -1505,7 +1505,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1833.7
+      "latency_ms": 1799.87
     },
     {
       "id": "H45",
@@ -1540,7 +1540,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 784.02
+      "latency_ms": 679.26
     },
     {
       "id": "H46",
@@ -1573,7 +1573,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 1958.68
+      "latency_ms": 1951.96
     },
     {
       "id": "H47",
@@ -1596,7 +1596,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 860.3
+      "latency_ms": 847.73
     },
     {
       "id": "H48",
@@ -1619,7 +1619,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 939.16
+      "latency_ms": 935.17
     },
     {
       "id": "H49",
@@ -1642,7 +1642,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 951.55
+      "latency_ms": 970.12
     },
     {
       "id": "H50",
@@ -1665,7 +1665,7 @@
       "passed": true,
       "failure_category": null,
       "notes": [],
-      "latency_ms": 834.79
+      "latency_ms": 851.5
     }
   ]
 }

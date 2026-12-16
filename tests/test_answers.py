@@ -374,3 +374,54 @@ def test_closed_by_date_becomes_a_status_cutoff():
         planner,
     )
     assert dispatch(d["action"], {"payload": d["payload"]})["value"] == 4054
+
+
+def test_amounts_are_not_years():
+    plan = {
+        "action": "aggregate",
+        "params": {
+            "dataset": "transactions",
+            "operation": "count",
+            "filters": {"amount_sar": {"gt": 2000}},
+        },
+    }
+    d = route.main("How many transactions above 2000 SAR?", json.dumps(plan))
+    assert "period" not in json.loads(d["payload"])
+
+
+def test_substrings_do_not_add_filters():
+    ramadan = {
+        "action": "aggregate",
+        "params": {"dataset": "transactions", "operation": "count", "period": "2025"},
+    }
+    d = route.main("How many transactions during Ramadan 2025?", json.dumps(ramadan))
+    assert "filters" not in json.loads(d["payload"])
+    listing = {
+        "action": "aggregate",
+        "params": {
+            "dataset": "complaints",
+            "operation": "count",
+            "period": "2025",
+            "group_by": "region",
+        },
+    }
+    d = route.main("اعطني قائمة الشكاوى حسب المنطقة في 2025", json.dumps(listing))
+    assert "filters" not in json.loads(d["payload"])
+
+
+def test_arabic_quarter_forms_keep_the_quarter():
+    for q, expected in [
+        ("كم عدد العمليات في الربع 3 من 2025", "2025-Q3"),
+        ("كم عدد العمليات في الربع الأخير 2025", "2025-Q4"),
+    ]:
+        plan = {
+            "action": "aggregate",
+            "params": {
+                "dataset": "transactions",
+                "operation": "count",
+                "period": expected,
+            },
+        }
+        assert (
+            json.loads(route.main(q, json.dumps(plan))["payload"])["period"] == expected
+        )

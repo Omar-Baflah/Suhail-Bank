@@ -34,6 +34,20 @@ def language(q):
     )
 
 
+def year_mentions(text):
+    """Years named in the question. Amounts such as "above 2000 SAR" are not years."""
+    return {
+        m[1]
+        for m in re.finditer(
+            r"(?<!\d)((?:19|20)\d\d)(?!\d)(?!\s*(?:sar|ريال|riyal|%))", text
+        )
+        if not re.search(
+            r"(?:above|over|below|under|than|more|less|at least|>|<|فوق|اكثر من|اقل من|تزيد عن|تقل عن)\s*$",
+            text[: m.start()],
+        )
+    }
+
+
 def places(text):
     # An LLM may translate a place. Require independent evidence for each alias.
     aliases = [
@@ -272,7 +286,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             for key in ("period", "as_of"):
                 p.pop(key, None)
                 f.pop(key, None)
-        if not re.search(r"(?:19|20)\d\d|14\d\d", q) and (
+        if not (year_mentions(q) or re.search(r"(?<!\d)14\d\d(?!\d)", q)) and (
             "period" in p or "period" in f or "period2" in p
         ):
             if re.search(r"q[1-4]|الربع", q):
@@ -323,7 +337,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                 f.pop("product")
             f["channel"] = "pos"
         if str(f.get("channel", "")).lower() in {"card", "['card']"} and re.search(
-            "mada|مدي|credit card", q
+            r"\bmada\b|بطاقة مد[يى]|credit card", q
         ):
             f.pop("channel")
         if f:
@@ -342,7 +356,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                     (r"mortgage|عقاري", "mortgage"),
                     (r"auto financ|تمويل سيارات", "auto"),
                     (r"credit card|ائتماني", "credit card"),
-                    (r"mada|بطاقة مدي", "mada"),
+                    (r"\bmada\b|بطاقة مد[يى]", "mada"),
                 ]:
                     if re.search(pattern, q):
                         f.setdefault("product", value)
@@ -352,6 +366,9 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                     (r"\bopen\b|مفتوح", "open"),
                     (r"\bclosed\b|مغلق", "closed"),
                 ]:
+                    # "قائمة" also means "list"; only financing has active contracts.
+                    if value == "active" and p.get("dataset") != "financing":
+                        continue
                     if re.search(pattern, q):
                         f.setdefault("status", value)
                 if f:
@@ -399,13 +416,22 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             ):
                 action = "compute_kpi"
                 p.pop("period2")
-        years = set(re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", q))
+        years = year_mentions(q)
         if len(years) == 1 and action not in ("compare_periods", "describe_dataset"):
             year = next(iter(years))
-            quarter = re.search(r"q\s*([1-4])|الربع (الاول|الثاني|الثالث|الرابع)", q)
+            quarter = re.search(
+                r"q\s*([1-4])|الربع (الاول|الثاني|الثالث|الرابع|الاخير)|الربع\s*([1-4])(?!\d)",
+                q,
+            )
             if quarter:
-                number = quarter[1] or str(
-                    ["الاول", "الثاني", "الثالث", "الرابع"].index(quarter[2]) + 1
+                number = (
+                    quarter[1]
+                    or quarter[3]
+                    or "12344"[
+                        ["الاول", "الثاني", "الثالث", "الرابع", "الاخير"].index(
+                            quarter[2]
+                        )
+                    ]
                 )
                 p["period"] = year + "-Q" + number
             elif re.search(r"النصف الاول|first half|\bh1\b", q):
@@ -421,6 +447,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             elif (
                 re.fullmatch(r"\d{4}-Q[1-4]", str(p.get("period")))
                 and "quarter" not in q
+                and "الربع" not in q
             ):
                 p["period"] = year
             elif "as_of" not in p:
