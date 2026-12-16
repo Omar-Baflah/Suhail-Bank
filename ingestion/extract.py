@@ -156,7 +156,18 @@ def audit():
             ),
             encoding="utf8",
         )
-        if sum(map(len, pages.values())) != 9 or any(
+        # Every method must see as many pages as the reviewed transcription.
+        expected = {
+            key: len(
+                re.findall(
+                    r"^## (?:Page|صفحة) \d+",
+                    (ROOT / "reviewed" / f"{key}.md").read_text(encoding="utf8"),
+                    re.MULTILINE,
+                )
+            )
+            for key in paths
+        }
+        if {k: len(v) for k, v in pages.items()} != expected or any(
             not clean(p) for ps in pages.values() for p in ps
         ):
             raise ValueError("Unexpected page count or empty page")
