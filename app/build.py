@@ -1,4 +1,3 @@
-
 import argparse
 from pathlib import Path
 from uuid import UUID
@@ -284,9 +283,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", type=UUID)
     args = parser.parse_args()
-    name = (
-        Path(".local/unbound.yml") if not args.dataset else Path(".local/bound.yml")
-    )
+    name = Path(".local/unbound.yml") if not args.dataset else Path(".local/bound.yml")
     name.parent.mkdir(exist_ok=True)
     name.write_text(
         yaml.safe_dump(

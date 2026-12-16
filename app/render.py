@@ -24,7 +24,11 @@ def main(text: str, language: str, query: str = "") -> dict:
             )
         suggestions = error.get("suggestions", [])
         if suggestions:
-            message += t(" Did you mean: ", " هل تقصد: ") + "، ".join(suggestions) + t("?", "؟")
+            message += (
+                t(" Did you mean: ", " هل تقصد: ")
+                + "، ".join(suggestions)
+                + t("?", "؟")
+            )
         return {"route": "unanswerable", "answer": message}
     # Only issue a risk judgment for an explicit policy question. Portfolio
     # thresholds can be misleading on a partial period or a filtered slice.
@@ -94,14 +98,26 @@ def main(text: str, language: str, query: str = "") -> dict:
         limit = quantity(r["minimum" if floor else "maximum"], "%")
         if floor:
             return (
-                t(f"**Breach** — below the {limit} minimum.", f"**انخفضت النسبة دون الحد الأدنى {limit}.**")
+                t(
+                    f"**Breach** — below the {limit} minimum.",
+                    f"**انخفضت النسبة دون الحد الأدنى {limit}.**",
+                )
                 if r["breach"]
-                else t(f"**No breach** — meets the {limit} minimum.", f"**حققت النسبة الحد الأدنى {limit}.**")
+                else t(
+                    f"**No breach** — meets the {limit} minimum.",
+                    f"**حققت النسبة الحد الأدنى {limit}.**",
+                )
             )
         return (
-            t(f"**Breach** — above the {limit} maximum.", f"**تجاوزت النسبة الحد الأقصى {limit}.**")
+            t(
+                f"**Breach** — above the {limit} maximum.",
+                f"**تجاوزت النسبة الحد الأقصى {limit}.**",
+            )
             if r["breach"]
-            else t(f"**No breach** — within the {limit} maximum.", f"**لم تتجاوز النسبة الحد الأقصى {limit}.**")
+            else t(
+                f"**No breach** — within the {limit} maximum.",
+                f"**لم تتجاوز النسبة الحد الأقصى {limit}.**",
+            )
         )
 
     def limits(r):
@@ -115,7 +131,9 @@ def main(text: str, language: str, query: str = "") -> dict:
             if r["warning_crossed"]
             else t(
                 "not triggered",
-                "لم تنخفض دون مستوى الإنذار" if floor else "لم تتجاوز النسبة حد الإنذار",
+                "لم تنخفض دون مستوى الإنذار"
+                if floor
+                else "لم تتجاوز النسبة حد الإنذار",
             )
         )
         return (
@@ -128,11 +146,16 @@ def main(text: str, language: str, query: str = "") -> dict:
         metric = r.get("metric", "")
         label = names.get(metric, ("", ""))[1 if ar else 0]
         if not label:
-            label = t("Count", "العدد") if r["unit"] == "count" else t("Result", "النتيجة")
+            label = (
+                t("Count", "العدد") if r["unit"] == "count" else t("Result", "النتيجة")
+            )
         line = f"{label}: **{quantity(r['value'], r['unit'])}**"
         if r["unit"] == "%" and "numerator" in r:
             if metric == "npl_ratio":
-                part, whole = quantity(r["numerator"], "SAR"), quantity(r["denominator"], "SAR")
+                part, whole = (
+                    quantity(r["numerator"], "SAR"),
+                    quantity(r["denominator"], "SAR"),
+                )
             else:
                 part, whole = f"{r['numerator']:,}", f"{r['denominator']:,}"
             line += f" ({part} {t('of', 'من')} {whole})"
@@ -177,9 +200,13 @@ def main(text: str, language: str, query: str = "") -> dict:
         for s in r.get("segments", []):
             span = s["start"] + " – " + s["end"] + ": "
             if "rate_pct" in s:
-                lines.append(span + f"{s['rate_pct']:.2f}% × " + quantity(s["base_sar"], "SAR"))
+                lines.append(
+                    span + f"{s['rate_pct']:.2f}% × " + quantity(s["base_sar"], "SAR")
+                )
             elif "value" in s:
-                lines.append(span + quantity(s["value"], "%") + " · " + limits(s["policy"]))
+                lines.append(
+                    span + quantity(s["value"], "%") + " · " + limits(s["policy"])
+                )
             else:
                 lines.append(span + t("No records", "لا توجد سجلات"))
         if r.get("note") and r.get("metric") == "npl_ratio":
@@ -201,7 +228,9 @@ def main(text: str, language: str, query: str = "") -> dict:
             top.append(status(r["policy"]))
         top.append(figure(r))
         rest = details(r)
-        return "\n\n".join(top) + ("\n\n" + "\n".join("- " + d for d in rest) if rest else "")
+        return "\n\n".join(top) + (
+            "\n\n" + "\n".join("- " + d for d in rest) if rest else ""
+        )
 
     def compact(r):
         line = figure(r)
@@ -241,12 +270,17 @@ def main(text: str, language: str, query: str = "") -> dict:
         )
     elif "datasets" in obj:
         answer = "\n".join(
-            f"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: " + ", ".join(v["columns"])
+            f"- **{k}.csv** — {v['rows']:,} {t('rows', 'صف')}: "
+            + ", ".join(v["columns"])
             for k, v in obj["datasets"].items()
         )
     else:
         answer = single(obj)
     sources = obj.get("sources", [])
     if sources:
-        answer += "\n\n" + t("**Sources:**", "**المصادر:**") + "".join("\n- " + s for s in sources)
+        answer += (
+            "\n\n"
+            + t("**Sources:**", "**المصادر:**")
+            + "".join("\n- " + s for s in sources)
+        )
     return {"answer": answer, "route": "both" if combined else "tool"}
