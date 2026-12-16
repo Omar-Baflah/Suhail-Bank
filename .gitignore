@@ -29,3 +29,5 @@ Thumbs.db
 plugin/data/
 .local/
 *.tmp
+_to_delete/
+.claude/
