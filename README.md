@@ -34,7 +34,7 @@ No breach — 0.37% (28 of 7,610), within the 0.60% maximum.
 ```
 
 > [!IMPORTANT]
-> **Published app:** [https://customized-mambo-emma-amanda.trycloudflare.com/chat/QvKm8WBZdMxqk9hT](https://customized-mambo-emma-amanda.trycloudflare.com/chat/QvKm8WBZdMxqk9hT) · **DSL:** [app/ask_suhail_bank.yml](app/ask_suhail_bank.yml)
+> **Published app:** [https://sydney-templates-surgeons-depends.trycloudflare.com/chat/QvKm8WBZdMxqk9hT](https://sydney-templates-surgeons-depends.trycloudflare.com/chat/QvKm8WBZdMxqk9hT) · **DSL:** [app/ask_suhail_bank.yml](app/ask_suhail_bank.yml)
 >
 > The app runs on self-hosted Dify 1.21.0 and stays online until the evaluation is confirmed.
 
