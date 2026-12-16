@@ -2,30 +2,27 @@
 
 An Arabic and English assistant for seven banking documents and three synthetic retail datasets. The Python engine computes amounts and ratios. Qwen interprets questions and explains retrieved clauses. Source files are preserved under `documents/` and `data/`.
 
-**Verified locally** on Dify 1.21.0 with Ollama and the signed plugin. See the [Studio export](app/suhail-export.yml), [live API results](eval/failure_analysis.md), [debug logs](docs/debug-evidence.json) and [traceability matrix](docs/review.md). Public HTTPS access awaits approval.
+**December 16 Studio draft** · [Node-by-node guide](docs/studio-guide.md) · [Actual draft export](app/suhail-export.yml) · [Policy checks](docs/semantic.md) · [Plugin audit](docs/plugin-audit.md). The new draft has isolated tests and configuration readback only. The installed plugin, remote debug evidence and API results refer to the December 15 release. The revised flow awaits manual testing and publication.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  U[Question] --> G[Input guard]
-  G --> Q[Qwen2.5 14B via Ollama]
-  Q --> R[Validate intent and entities]
-  S[Conversation request] --> R
-  R --> S
-  R -->|Documents| K[Expand query and retrieve sections]
-  K --> V[Check hashes and policy editions]
-  V --> L[Qwen explanation]
-  L --> C[Validate numbers and citations]
-  R -->|Data or combined| T[Four Dify tools]
-  T --> P[Strict schemas and pandas]
-  D[CSV snapshots] --> P
-  B[Reviewed policy rules] --> P
-  P --> F[Bilingual templates and citations]
-  R -->|Unsupported| X[Refuse or clarify]
+  U[User] --> S[Screen input] --> G{Interpretation needed?}
+  G -->|Social, unsafe or unclear| R[Local response]
+  G -->|Explicit rule or follow-up| J[Select input]
+  G -->|Other| P[Qwen extracts JSON] --> J
+  J --> V[Validate and resolve context] --> D{Required evidence}
+  D -->|Clarify| C[Ask for clarification]
+  D -->|Historical financing| H[Keep pending choice] --> C
+  D -->|Analytics or risk comparison| T[One of four tools] --> F[Shared formatter] --> A[Save on success and reply]
+  D -->|Policy| K[Expand and retrieve] --> E[Verify and select clauses]
+  E -->|Exact rule or missing evidence| M[Select response]
+  E -->|Explanation| L[Qwen explains] --> B[Validate draft] --> M
+  M --> W[Remember cited topic and reply]
 ```
 
-- [Chatflow](app/README.md) explicitly selects a tool or document retrieval. Financial comparisons use reviewed dated rules with source sections. They do not require another model call or a live similarity search for each threshold. This trades manual rule maintenance for stable comparisons. Unmodeled mixed questions are limited. The two model nodes run sequentially only on the document path.
+- [Chatflow](app/README.md) explicitly selects a tool or document retrieval. Financial comparisons use reviewed dated rules with source sections. They do not require another model call or a live similarity search for each threshold. This trades manual rule maintenance for stable comparisons. Unmodeled mixed questions are limited. Simple social turns use neither model node. Free-form document requests can use both.
 - [Analytics](plugin/README.md) uses pandas for auditable, vectorized operations on 137,261 rows and Pydantic for bounded request schemas. Currency uses integer minor units and Decimal arithmetic. The engine compares before rounding. A larger dataset could replace the storage layer with a parameterized database.
 - [Data quality](docs/data.md) explains the single financing snapshot, missing complaint extension flag, 32 open complaints and 262 balances above principal. Calendar quarters use Gregorian dates. The Hijri lookup covers only verified dates in the supplied range.
 - [Retrieval](docs/rag.md) uses 53 reviewed, checksum-pinned sections. Arabic glyph order and table corrections are verified separately. Local glossary BM25 reached 17/18 target sections at five on development probes, versus 4/18 with Nomic alone. Dify full-text retrieval requires its own benchmark.

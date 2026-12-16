@@ -4,13 +4,25 @@ import json
 import re
 
 
-def main(text: str, language: str, query: str = "") -> dict:
+def render(text: str, language: str, query: str = "") -> dict:
     ar = language == "ar"
 
     def t(a, b):
         return b if ar else a
 
-    obj = json.loads(text)
+    try:
+        obj = json.loads(text)
+        if not isinstance(obj, dict) or not isinstance(obj.get("ok"), bool):
+            raise TypeError
+    except (TypeError, ValueError):
+        return {
+            "route": "unanswerable",
+            "answer": t(
+                "I couldn’t verify the calculation. Please retry.",
+                "تعذر التحقق من نتيجة الحساب. حاول مرة أخرى.",
+            ),
+        }
+
     if not obj["ok"]:
         error = obj["error"]
         message = t(
@@ -22,18 +34,34 @@ def main(text: str, language: str, query: str = "") -> dict:
                 "Data unavailable for that period. Transactions and complaints cover 2025-01-01 to 2026-06-30. Financing is a single snapshot on 2026-06-30. ",
                 "لا تتوفر بيانات للفترة المطلوبة. تبدأ بيانات العمليات والشكاوى في 2025-01-01 وتنتهي في 2026-06-30، والتمويل لقطة في 2026-06-30 فقط. ",
             )
+        messages = {
+            "UNKNOWN_REGION": t(
+                "Which administrative region do you mean?", "أي منطقة إدارية تقصد؟"
+            ),
+            "INVALID_FILTER": t(
+                "That filter doesn’t match this measure. Which product or category do you mean?",
+                "عامل التصفية لا يناسب المؤشر. أي منتج أو فئة تقصد؟",
+            ),
+            "NO_MATCHING_RECORDS": t(
+                "No matching records. Try a broader period or fewer filters.",
+                "لا توجد سجلات مطابقة. جرّب فترة أوسع أو شروطًا أقل.",
+            ),
+            "ZERO_DENOMINATOR": t(
+                "This ratio is undefined because its denominator is zero.",
+                "لا يمكن حساب النسبة لأن المقام يساوي صفرًا.",
+            ),
+        }
+        suggestions = error.get("suggestions", [])
         return {
             "route": "unanswerable",
-            "answer": message
-            + error["code"]
-            + " "
-            + "، ".join(error.get("suggestions", [])),
+            "answer": messages.get(error["code"], message)
+            + (" " + "، ".join(suggestions) if suggestions else ""),
         }
     # Only issue a risk judgment for an explicit policy question. Portfolio
     # thresholds can be misleading on a partial period or a filtered slice.
     assess = not query or bool(
         re.search(
-            r"limit|threshold|appetite|warning|breach|minimum|maximum|meet|exceed|risk|target|حد|تجاوز|انذار|مخاطر|مستهدف|ادني|اقصي|^q[1-4][?؟]?$",
+            r"limit|threshold|appetite|warning|breach|minimum|maximum|meet|exceed|risk|target|حد|تجاوز|انذار|مخاطر|مستهدف|ادني|اقصي",
             query,
         )
     )
@@ -62,7 +90,7 @@ def main(text: str, language: str, query: str = "") -> dict:
             return f"{v:.2f} " + t("days", "يوم")
         return f"{unit} {v:,.2f}"
 
-    def policy(r):
+    def policy(r, scope):
         if not r:
             return ""
         floor = "minimum" in r
@@ -72,6 +100,29 @@ def main(text: str, language: str, query: str = "") -> dict:
             if r["breach"]
             else t("Meets the limit", "ضمن الحد المسموح")
         )
+        if obj.get("metric") in {"dispute_rate", "fraud_rate"} or scope.get(
+            "metric"
+        ) in {"dispute_rate", "fraud_rate"}:
+            start, end = scope.get("start", ""), scope.get("end", "")
+            quarter = {
+                "01-01": "03-31",
+                "04-01": "06-30",
+                "07-01": "09-30",
+                "10-01": "12-31",
+            }
+            if (
+                start[:4] != end[:4]
+                or quarter.get(start[5:]) != end[5:]
+                or obj.get("filters")
+                or scope.get("filters")
+            ):
+                return (
+                    t(
+                        "Indicative only. Check each full portfolio quarter separately. Maximum ",
+                        "للاسترشاد فقط. يجب فحص كل ربع كامل للمحفظة على حدة. الحد الأعلى ",
+                    )
+                    + f"{r[key]:.2f}%"
+                )
         warning = (
             t(
                 "below warning level" if floor else "above warning level",
@@ -112,13 +163,13 @@ def main(text: str, language: str, query: str = "") -> dict:
                 + f" SAR {r['base_sar']:,.2f}"
             )
         if r.get("policy") and assess:
-            parts.append(policy(r["policy"]))
+            parts.append(policy(r["policy"], r))
         for s in r.get("segments", []):
             parts.append(s["start"] + " – " + s["end"])
             if "rate_pct" in s:
                 parts.append(f"{s['rate_pct']:.2f}% × SAR {s['base_sar']:,.2f}")
             elif "value" in s:
-                parts.append(quantity(s["value"], "%") + " " + policy(s["policy"]))
+                parts.append(quantity(s["value"], "%") + " " + policy(s["policy"], s))
             else:
                 parts.append(t("No records", "لا توجد سجلات"))
         if r.get("note") and metric == "npl_ratio":
@@ -212,3 +263,14 @@ def main(text: str, language: str, query: str = "") -> dict:
         "answer": answer + "\n" + " · ".join(obj.get("sources", [])),
         "route": "both" if combined else "tool",
     }
+
+
+def main(
+    text: str, language: str, query: str = "", candidate: str = "", previous: str = ""
+) -> dict:
+    try:
+        output = render(text, language, query)
+    except (TypeError, KeyError, ValueError, AttributeError, IndexError):
+        output = render("", language, query)
+    output["state"] = previous if output["route"] == "unanswerable" else candidate
+    return output

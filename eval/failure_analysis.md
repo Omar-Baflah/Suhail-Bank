@@ -1,5 +1,7 @@
 # Failure analysis
 
+These historical results predate the December 16 Studio draft. The revised routing, memory and source controls have isolated tests only. See the [review](../docs/studio-guide.md).
+
 ## Installed Dify 1.21.0 API, December 15
 
 | Suite | Passed | Median / p95 seconds |

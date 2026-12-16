@@ -68,6 +68,32 @@ def main(context: str, draft: str, language: str) -> dict:
             return set(re.findall(r"\d+(?:[.,]\d+)*%?", s))
 
         passages = re.split(r"(?m)^\[[^\]\n]+\]", context)[1:]
+        # A valid duration in a second cited clause cannot authorize an
+        # unrelated event. Bind review windows to the escalation clause.
+        normalized = "".join(
+            str(ud.decimal(c)) if c.isdecimal() else c for c in answer.casefold()
+        )
+        windows = re.findall(
+            r"(\d+)\s*(?:calendar\s+|business\s+)?(?:days?\b|يوم|أيام)", normalized
+        )
+        if windows and re.search(
+            r"complaint review|review within|request (?:a )?review|مراجعة الشكوى",
+            normalized,
+        ):
+            review = " ".join(
+                passages[i - 1] for i in ids if "§7 pp.2-3" in refs[i - 1]
+            )
+            bound = re.search(
+                r"طلب مراجعة الشكوى.*?خلال (\d+) يوما من تاريخ الإغلاق", review
+            )
+            if (
+                not bound
+                or windows != [bound[1]]
+                or re.search(
+                    r"business days|أيام عمل|from opening|من تاريخ الفتح", normalized
+                )
+            ):
+                return fallback
         if numbers(answer) - numbers(
             " ".join(re.sub(r"^ Passage \d+", "", passages[i - 1]) for i in ids)
         ):

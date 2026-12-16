@@ -2,72 +2,69 @@
 
 import json
 import re
-import unicodedata as ud
 
-
-def norm(s):
-    s = ud.normalize("NFKC", s).casefold()
-    return " ".join(
-        "".join(
-            str(ud.decimal(c)) if c.isdecimal() else c
-            for c in s
-            if ud.category(c) not in ("Mn", "Cf")
-        )
-        .translate(str.maketrans("أإآیى٫٪", "ااايي.%", "ـ"))
-        .split()
-    )
-
-
-def language(q):
-    if re.search(r"\b(in arabic|بالعربي[هة]?)\b", q):
-        return "ar"
-    if re.search(r"\b(in english|بالانجليزي[هة]?)\b", q):
-        return "en"
-    if re.match(r"(how|tell|what|show|did|when|is|compare|does|are|which|can)\b", q):
-        return "en"
-    if re.match(r"(ما|هل|كم|وش|متي|كيف|ابغي|احسب|قارن)\b", q):
-        return "ar"
-    return (
-        "ar"
-        if len(re.findall("[ء-ي]", q)) > len(re.findall("[a-z]", q)) * 0.65
-        else "en"
-    )
-
-
-def places(text):
-    # An LLM may translate a place. Require independent evidence for each alias.
-    aliases = [
-        r"الرياض|riyadh",
-        r"تبوك|tabuk|tabouk",
-        r"عسير|aseer|asir",
-        r"القصيم|(?:al )?qassim|qaseem",
-        r"مك[هة](?: المكرم[هة])?|makkah|mecca",
-        r"المدين[هة](?: المنور[هة])?|medina|madinah",
-        r"(?:المنطق[هة] )?الشرقي[هة]|eastern (?:province|region)",
-    ]
-    return {
-        i: m[0] for i, pattern in enumerate(aliases) if (m := re.search(pattern, text))
-    }
+from app.context import (
+    PRODUCTS,
+    amendment,
+    historical_snapshot,
+    history,
+    language,
+    norm,
+    places,
+    policy_intent,
+    revise,
+)
 
 
 def main(question: str, proposal: str, state: str = "") -> dict:
     q = norm(question)
     lang = language(q)
 
+    previous = history(state)
+    risk_requested = bool(
+        re.search(
+            r"limit|threshold|appetite|warning|breach|meet|exceed|risk|target|حد|تجاوز|انذار|مخاطر|مستهدف",
+            q,
+        )
+    )
+    hint = (
+        "هل تقصد سياسة البنك أو رقمًا من البيانات؟ حدّد الموضوع والفترة إن أمكن."
+        if lang == "ar"
+        else "Do you mean a bank policy or a figure from the data? Which topic and period should I use?"
+    )
+
     def result(action="clarify", params=None):
         params = params or {}
+        record = {"action": action, "language": lang, "params": params}
+        if risk_requested and action in ("compute_kpi", "compare_periods"):
+            record["risk"] = True
+        message = hint
+        if action == "rag":
+            record["topic"] = q
+        elif action == "clarify":
+            record = previous
+        elif historical_snapshot(params):
+            action = "snapshot"
+            record = {**previous, "pending": record}
+            message = (
+                "المتاح للتمويل لقطة بتاريخ 30 يونيو 2026 فقط. لا يمكن استنتاج أرصدة الفترة المطلوبة منها. هل تريد استخدام اللقطة؟ اكتب «استخدم اللقطة»."
+                if lang == "ar"
+                else "Financing balances are available only on 30 June 2026. I can’t reconstruct that period. Reply “use snapshot” to calculate with the available balances."
+            )
+            period = params.get("period")
+            if re.fullmatch(r"[0-9]{4}(?:-Q[1-4])?", str(period)):
+                message = (
+                    f"الفترة المطلوبة {period}. "
+                    if lang == "ar"
+                    else f"Requested period {period}. "
+                ) + message
         return {
             "action": action,
             "language": lang,
             "payload": json.dumps(params, ensure_ascii=False),
-            "state": json.dumps(
-                {"action": action, "language": lang, "params": params},
-                ensure_ascii=False,
-            ),
+            "state": json.dumps(record, ensure_ascii=False),
             "query": q,
-            "message": "لا تتوفر أدلة كافية. يرجى تحديد المؤشر والفترة والنطاق."
-            if lang == "ar"
-            else "Insufficient evidence. Please specify the metric, period and scope.",
+            "message": message,
         }
 
     if (
@@ -80,7 +77,37 @@ def main(question: str, proposal: str, state: str = "") -> dict:
     ):
         return result()
     try:
-        follow = re.fullmatch(r"(?:and |و?\s*)?q([1-4])[?؟]?", q)
+        change = amendment(q, places(q))
+        if change and change[0] == "cancel":
+            previous.pop("pending", None)
+            hint = (
+                "حسنًا، لن أغيّر الفترة. كيف أقدر أساعدك؟"
+                if lang == "ar"
+                else "Okay, I’ll leave the period unchanged. What would you like to check?"
+            )
+            return {**result(), "action": "snapshot"}
+        if change:
+            if not previous:
+                hint = (
+                    "أي مؤشر أو موضوع تقصد؟"
+                    if lang == "ar"
+                    else "Which metric or policy should I apply that to?"
+                )
+                return result()
+            action, p, lang, topic = revise(
+                previous,
+                change,
+                lang,
+                bool(re.fullmatch(r"(?:q[1-4]|[0-9]{4})[?؟]?", q)),
+            )
+            risk_requested = previous.get("pending", previous).get("risk", False)
+            if topic:
+                q = topic
+            elif risk_requested:
+                q += " risk"
+            return result(action, p)
+        if policy_intent(q):
+            return result("rag")
 
         def unique(pairs):
             if len(dict(pairs)) != len(pairs):
@@ -88,9 +115,7 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             return dict(pairs)
 
         obj = json.loads(
-            state
-            if follow
-            else proposal.strip()
+            proposal.strip()
             .removeprefix("\x60\x60\x60json")
             .removesuffix("\x60\x60\x60"),
             object_pairs_hook=unique,
@@ -99,29 +124,37 @@ def main(question: str, proposal: str, state: str = "") -> dict:
         p = obj.get("params", {})
         if not isinstance(p, dict):
             return result()
-        if follow:
-            old = p.get("period", "")
-            if (
-                not re.fullmatch(r"\d{4}-Q[1-4]", old)
-                or action == "compare_periods"
-                or "as_of" in p
-            ):
+        npl = bool(re.search(r"\bnpl\b|تعثر", q)) and bool(
+            re.search(r"ratio|rate|نسب|معدل|تعثر التمويل", q)
+        )
+        if npl and not re.search(
+            "definition|formula|calculated|كيف|تعريف|حدود|threshold|limit for", q
+        ):
+            if action != "compute_kpi" or p.get("metric") != "npl_ratio":
+                p = {"metric": "npl_ratio", "filters": p.get("filters", {})}
+                action = "compute_kpi"
+            selected = [
+                value for value, pattern in PRODUCTS.items() if re.search(pattern, q)
+            ]
+            if selected and isinstance(p.get("filters", {}), dict):
+                p.pop("product", None)
+                p.setdefault("filters", {})["product"] = selected
+            elif p.get("product") or p.get("filters", {}).get("product"):
                 return result()
-            lang = obj["language"]
-            p["period"] = old[:6] + follow[1]
-            return result(action, p)
         if re.search(
             r"(?:كم عدد|count|how many).*(?:الممدد|extended complaints|extensions)|payroll|رواتب",
             q,
         ):
             return result()
-        if re.search(
-            r"مهلة|deadline|how many days.*(?:can|must)|تعريف|definition|how is .* calculated",
-            q,
-        ):
+        if action == "rag":
             return result("rag")
-        if action in ("rag", "clarify"):
-            return result("rag")
+        if action == "nonbank":
+            hint = (
+                "أختص بسياسات بنك سهيل ومؤشراته. ما الموضوع البنكي اللي يهمّك؟"
+                if lang == "ar"
+                else "I specialize in Suhail Bank’s policies and performance. Which banking topic can I help with?"
+            )
+            return result()
         if action not in {
             "aggregate",
             "compute_kpi",
@@ -137,6 +170,11 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                 return result()
             f["product"] = p.pop("product")
         snapshot = p.get("dataset") == "financing" or p.get("metric") == "npl_ratio"
+        if snapshot and len(set(re.findall(r"(?:19|20)\d\d", q))) > 1:
+            return result()
+        if snapshot and re.search(r"q[1-4]|الربع", q):
+            p.pop("as_of", None)
+            f.pop("as_of", None)
         if snapshot and not re.search(r"\d{4}", q):
             if re.search(
                 r"last|previous|ago|yesterday|today|month|quarter|year|سابق|الماضي|الشهر|السنة|اليوم|امس|العام",
@@ -176,6 +214,8 @@ def main(question: str, proposal: str, state: str = "") -> dict:
             f.pop("channel")
         if f:
             p["filters"] = f
+        elif isinstance(p.get("filters"), dict):
+            p.pop("filters")
         if action == "aggregate":
             if not re.search(
                 r"\bby\b|per |each |compare|versus|breakdown|حسب|لكل|قارن|مقارن|توزيع",
@@ -224,6 +264,15 @@ def main(question: str, proposal: str, state: str = "") -> dict:
                         if len(mapped) != 1 or not mapped.keys() <= mentioned.keys():
                             return result()
         selected = places(norm(str(f.get("region", []) + f.get("exclude_region", []))))
+        if (
+            mentioned
+            and not selected
+            and len(mentioned) == 1
+            and not re.search("except|exclude|without|بدون|باستثناء|لا تشمل", q)
+        ):
+            f["region"] = list(mentioned.values())
+            p["filters"] = f
+            selected = mentioned
         if selected.keys() != mentioned.keys():
             return result()
         if re.search(
